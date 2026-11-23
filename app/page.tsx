@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import ProjectArtwork from "@/components/ProjectArtwork";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, BookOpenText, Check, Code2,
-  Compass, Heart, House, Layers3, Mail, Menu, Mountain,
-  ShoppingBag, Sparkles, Users, WandSparkles, X,
+  ArrowDown, ArrowRight, ArrowUpRight, BookOpenText,
+  Compass, Heart, House, Layers3, Mail, Menu,
+  ShoppingBag, Sparkles, X,
 } from "lucide-react";
 import { CONTACT_EMAIL, portfolio, type PortfolioCategory, type PortfolioItem } from "@/lib/portfolio";
 
@@ -33,65 +35,18 @@ function BrandIcon({ id, size = "regular" }: { id: string; size?: "regular" | "l
   }
 }
 
-function ProjectArtwork({ item }: { item: PortfolioItem }) {
-  switch (item.id) {
-    case "linkmarry":
-      return <div className="stage-art actual-linkmarry">
-        <span className="actual-label">LINKMARRY · OFFICIAL</span>
-        <img className="actual-linkmarry-phone" src="https://www.linkmarry.com/home/section1-phone1.png"
-          alt="링크메리 공식 홈페이지에 게시된 실제 모바일 청첩장 화면" loading="lazy"/>
-        <span className="actual-bottom-note">링크메리 공식 사이트 이미지</span>
-      </div>;
-    case "highland":
-      return <div className="stage-art actual-highland">
-        <img className="actual-highland-photo" src="/showcase/highland-private-lounge.webp"
-          alt="HIGHLAND 공식 웹사이트에서 사용하는 프라이빗 라운지 브랜드 이미지" loading="lazy"/>
-        <span className="actual-highland-shade" aria-hidden="true"/>
-        <img className="actual-highland-symbol" src="/showcase/highland-monogram.svg"
-          alt="HIGHLAND 공식 모노그램" loading="lazy"/>
-        <strong className="actual-highland-tagline">Not everyone.<br/><em>The right ones.</em></strong>
-        <span className="actual-highland-note">HIGHLAND / ACTUAL BRAND ASSETS</span>
-      </div>;
-    case "mimo":
-      return <div className="stage-art actual-unpublished actual-mimo">
-        <span className="actual-label">MIMO / EXPERIENCE</span>
-        <div className="actual-mimo-wordmark">mimo<span>♥</span></div>
-        <p>서로를 알아가는 새로운 경험</p>
-        <span className="actual-bottom-note">실제 서비스 화면 공개 준비 중</span>
-      </div>;
-    case "commerce":
-      return <div className="stage-art actual-commerce">
-        <div className="actual-commerce-title"><strong>SANDA MALL</strong><span>실제 개발 프리뷰</span></div>
-        <div className="actual-commerce-stage">
-          <iframe src="https://sanda-mall-preview-1yc50p1w1-highland4.vercel.app/"
-            className="actual-commerce-iframe" title="SANDA 몰 개발 프리뷰 · 실제 결제 불가"
-            loading="lazy" tabIndex={-1}/>
-        </div>
-        <span className="actual-commerce-note">실제 SANDA 몰 화면 · 테스트 데이터 / 결제 불가</span>
-      </div>;
-    case "education":
-      return <div className="stage-art actual-unpublished actual-education">
-        <span className="actual-label">SANDA EDUCATION / ONLINE COURSES</span>
-        <div className="actual-edu-card">
-          <strong>Learn.<br/>Build.<br/><em>Repeat.</em></strong>
-          <span>SPRING · KOTLIN · BACKEND</span>
-        </div>
-        <span className="actual-bottom-note">실제 인프런 강의 연결 · 강의 이미지 미확보</span>
-      </div>;
-    default:
-      return <div className="stage-art actual-unpublished actual-stay">
-        <span className="actual-label">SANDA / HOSPITALITY</span>
-        <div className="actual-stay-title">SANDA<br/><em>STAY</em></div>
-        <p>머무는 시간을 더 편안하게</p>
-        <span className="actual-bottom-note">실제 숙소 이미지와 예약 링크 연결 준비 중</span>
-      </div>;
-  }
-}
-
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
   const [selectedId, setSelectedId] = useState("linkmarry");
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
 
   const visibleProjects = portfolio.filter(p => activeFilter === "all" || p.categories.includes(activeFilter));
   const selectedProject = visibleProjects.find(p => p.id === selectedId) ?? visibleProjects[0];
@@ -126,13 +81,15 @@ export default function Home() {
         <div className="hero-aurora" aria-hidden="true"><div className="aurora-main"/><div className="aurora-shadow"/><div className="aurora-edge"/></div>
         <div className="shell hero-body">
           <div className="hero-copy">
+            <div className="hero-studio-mark"><span className="studio-mark-pulse" /> INDEPENDENT PRODUCT STUDIO <span>·</span> EST. 2024</div>
             <p className="hero-kicker">라이프스타일을 더 나은 경험으로</p>
             <h1 id="hero-title">일상의 중요한 순간을<br /><span>더 쉽고, 더 특별하게.</span></h1>
             <p className="hero-description">SANDA는 사람들의 삶에 가까운 문제를 발견하고,<br/>기술과 서비스로 더 나은 일상을 만드는<br className="optional-break"/> 프로덕트 스튜디오입니다.</p>
-            <a className="pill-button hero-button" href="#business">우리의 사업 보기 <ArrowRight size={19}/></a>
+            <div className="hero-action-row"><a className="pill-button hero-button" href="#business">우리의 사업 보기 <ArrowRight size={19}/></a><a className="hero-secondary-link" href="#about">우리에 대해 알아보기 <ArrowUpRight size={17}/></a></div>
           </div>
           <a className="hero-scroll" href="#business"><ArrowDown size={17}/> EXPLORE SANDA</a>
         </div>
+        <div className="hero-watermark" aria-hidden="true">SANDA / STUDIO</div>
         <div className="shell brand-line-wrap">
           <div className="hero-brands" aria-label="SANDA 브랜드">
             {portfolio.map(p=><a href={"#business"} key={p.id} onClick={()=>{setActiveFilter("all");setSelectedId(p.id)}} className="hero-brand">
@@ -159,7 +116,7 @@ export default function Home() {
             <div className="business-list" aria-label="사업 선택">
               {visibleProjects.map(p=><button type="button" key={p.id} className={"business-tile"+(selectedProject.id===p.id?" business-tile-selected":"")} aria-pressed={selectedProject.id===p.id} onClick={()=>setSelectedId(p.id)}>
                 <BrandIcon id={p.id}/><span className="tile-text"><strong>{p.name}</strong><small>{p.id==="linkmarry"?"결혼을 더 특별하게":p.id==="highland"?"깊이 있는 관계를 위해":p.id==="mimo"?"함께 알아가는 우리":p.id==="commerce"?"산지부터 일상까지":p.id==="education"?"실무를 배우는 경험":"더 편안한 머무름"}</small></span>
-                <span className="tile-arrow"><ArrowUpRight size={17}/></span>
+                <span className="tile-arrow" aria-hidden="true"><ArrowUpRight size={17}/></span>
               </button>)}
               <div className="business-list-note"><Sparkles size={18}/><span>서로 다른 사업, 하나의 지향점.<br/><strong>더 좋은 일상을 만드는 경험.</strong></span></div>
             </div>
@@ -172,13 +129,22 @@ export default function Home() {
                 <p className="featured-headline">{selectedProject.headline}</p>
                 <p className="featured-description">{selectedProject.description}</p>
                 <div className="featured-bottom">
+                  <Link className="featured-story-link" href={"/projects/" + selectedProject.id}>브랜드 이야기 <ArrowRight size={16}/></Link>
                   {selectedProject.href?<a href={selectedProject.href} target="_blank" rel="noopener noreferrer" className="featured-visit">{selectedProject.linkLabel ?? "서비스 방문하기"} <ArrowUpRight size={17}/></a>:<span className="featured-pending"><Sparkles size={16}/> 실제 서비스 주소 공개 준비 중</span>}
-                  <span className="featured-index">{String(portfolio.indexOf(selectedProject)+1).padStart(2,"0")} / 06</span>
+                  <span className="featured-index">{String(portfolio.indexOf(selectedProject)+1).padStart(2,"0")} / {String(portfolio.length).padStart(2,"0")}</span>
                 </div>
               </div>
             </article>
           </div>
-          <div className="business-footnote">※ 링크메리·하이랜드는 실제 공개/운영 중인 사이트의 브랜드 자산을 사용합니다. SANDA 몰은 결제할 수 없는 개발 프리뷰이며, 다른 서비스의 실화면은 공개 자료가 확보되면 연결합니다.</div>
+          <div className="business-footnote">※ 링크메리·하이랜드는 각 서비스의 실제 공개 브랜드 자산을 사용합니다. SANDA 몰은 결제가 불가능한 개발 데모이며, MIMO·Education·Stay는 확인되지 않은 화면을 실제 화면처럼 표시하지 않습니다.</div>
+        </div>
+      </section>
+
+      <section className="editorial-bridge" aria-labelledby="bridge-title">
+        <div className="shell editorial-bridge-inner">
+          <span className="editorial-index">SANDA — WHY WE BUILD</span>
+          <h2 id="bridge-title">하나의 분야에 머무르지 않는 이유.<br/><em>더 좋은 일상은 어디에나 있으니까.</em></h2>
+          <Link className="editorial-cta" href="/projects/linkmarry">우리가 만든 첫 번째 경험 보기 <ArrowUpRight size={18}/></Link>
         </div>
       </section>
 
