@@ -1,28 +1,44 @@
-# SANDA — Digital Product & Experience Studio
+# SANDA — Corporate Website
 
-SANDA의 브랜드와 운영·준비 중인 사업들을 소개하는 공식 포트폴리오 웹사이트입니다.
+SANDA의 디지털 서비스, 라이프스타일, 커머스, 교육, 숙박 사업을 소개하는 브랜드 홈페이지입니다.
+
+## Design
+
+- Dark cinematic hero with blue/purple aurora visuals
+- Light company portfolio, selectable brand tiles, project detail stage
+- About, process, contact and responsive navigation
+- All portfolio cards show **real operating vs. in-development status** (not fabricated traction statistics)
+- Reference: [flex.team](https://flex.team/) for layout direction, with original SANDA styling
 
 ## Stack
 
-Next.js App Router + TypeScript + CSS + Lucide icons.
+- Next.js 16 (App Router), React 19, TypeScript, CSS, Lucide
+- No database or server environment variables required
 
-## Local development
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Visit http://localhost:3000
 
-## Deployment
+```bash
+npm run typecheck
+npm run build
+```
 
-Connect `highland-kr/homepage` to Vercel and choose the Next.js framework preset. No database or runtime secrets are required.
+## Content
 
-## Content & contact
+Edit **`lib/portfolio.ts`** for business descriptions, status labels, external service links and the public contact address.
 
-Portfolio entries and their release states live in `lib/portfolio.ts`. The public contact email is currently the existing Linkmarry operations mailbox; replace `CONTACT_EMAIL` in that file before adopting a dedicated SANDA corporate mailbox.
+The product art in the portfolio is **CSS/HTML illustration**, not actual in-app screenshots. Replace with brand-owned assets when available.
 
-## Legal details
+## Legal / contact details
 
-The public-facing website uses **SANDA** as a brand name. A corporation name, director, registered office, registration number, and tax identifiers must only be added after their final registration information is verified. Do not treat the brand page as proof of incorporation.
+SANDA is presented as the brand name; do not add unverified corporation registration data, registered-office addresses or representative names. The contact email currently routes to the existing Linkmarry operations mailbox as a placeholder; confirm an official SANDA mailbox before public launch.
+
+## Deploy
+
+Import `highland-kr/homepage` in Vercel (Next.js preset), deploy the `main` branch, then attach the confirmed SANDA domain. Do not use placeholder URLs for the live public contact or corporate registration details.

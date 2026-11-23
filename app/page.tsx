@@ -2,256 +2,246 @@
 
 import { useState } from "react";
 import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Code2,
-  Compass,
-  Heart,
-  Layers3,
-  Mail,
-  Menu,
-  MoveUpRight,
-  Sparkles,
-  X,
+  ArrowDown, ArrowRight, ArrowUpRight, BookOpenText, Check, Code2,
+  Compass, Heart, House, Layers3, Mail, Menu, Mountain,
+  ShoppingBag, Sparkles, Users, WandSparkles, X,
 } from "lucide-react";
 import { CONTACT_EMAIL, portfolio, type PortfolioCategory, type PortfolioItem } from "@/lib/portfolio";
 
 type Filter = "all" | PortfolioCategory;
 
-const filters: { value: Filter; label: string }[] = [
-  { value: "all", label: "전체" },
-  { value: "digital", label: "디지털 & 교육" },
-  { value: "commerce", label: "커머스" },
-  { value: "lifestyle", label: "라이프스타일" },
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "전체" },
+  { id: "lifestyle", label: "라이프스타일" },
+  { id: "digital", label: "디지털 · 교육" },
+  { id: "commerce", label: "커머스" },
 ];
 
-function Logo({ inverted = false }: { inverted?: boolean }) {
-  return (
-    <a href="#top" className={"brand" + (inverted ? " brand-light" : "")} aria-label="SANDA 홈으로">
-      <span className="brand-symbol" aria-hidden="true"><i /><i /></span>
-      <span>SANDA<span className="brand-period">.</span></span>
-    </a>
-  );
+function Brand({ light = false }: { light?: boolean }) {
+  return <a className={"brand-word" + (light ? " brand-light" : "")} href="#top" aria-label="SANDA 홈페이지 상단으로">SANDA<span>.</span></a>;
 }
 
-function ProjectVisual({ item }: { item: PortfolioItem }) {
-  switch (item.id) {
-    case "linkmarry":
-      return (
-        <div className="project-art art-wedding" aria-hidden="true">
-          <div className="art-topline">THE ART OF INVITATION <span>✳</span></div>
-          <div className="wedding-card">
-            <span className="wedding-kicker">Together, always</span>
-            <span className="wedding-ornament">✶</span>
-            <strong>Our story<br />begins here.</strong>
-            <span className="wedding-date">INVITATION · 2026</span>
-          </div>
-          <div className="art-bottomline">LINKMARRY / MADE FOR YOUR MOMENT</div>
-        </div>
-      );
-    case "highland":
-      return (
-        <div className="project-art art-highland" aria-hidden="true">
-          <div className="highland-frame">
-            <span className="highland-small">THE PRIVATE CONNECTION</span>
-            <strong>H<span className="highland-star">✳</span></strong>
-            <span className="highland-title">HIGHLAND</span>
-            <span className="highland-sub">BEYOND ORDINARY CONNECTIONS</span>
-          </div>
-          <div className="highland-circle highland-circle-a" />
-          <div className="highland-circle highland-circle-b" />
-        </div>
-      );
-    case "mimo":
-      return (
-        <div className="project-art art-mimo" aria-hidden="true">
-          <div className="mimo-orbit orbit-one" />
-          <div className="mimo-orbit orbit-two" />
-          <div className="mimo-heart">♥</div>
-          <div className="mimo-type">mi<span>m</span>o</div>
-          <span className="mimo-caption">A LITTLE CLOSER, EVERY DAY.</span>
-        </div>
-      );
-    case "commerce":
-      return (
-        <div className="project-art art-commerce" aria-hidden="true">
-          <span className="commerce-top">GOOD THINGS. GOOD CHOICES.</span>
-          <span className="commerce-fruit">✳</span>
-          <div className="commerce-lockup">SANDA<br /><em>MARKET</em></div>
-          <span className="commerce-bottom">CURATED FOR EVERYDAY LIFE</span>
-        </div>
-      );
-    case "education":
-      return (
-        <div className="project-art art-education" aria-hidden="true">
-          <div className="education-code">
-            <div className="code-top"><span className="code-dots">● ● ●</span> learn.ts</div>
-            <div><span className="code-purple">const</span> growth = <span className="code-teal">{"{"}</span></div>
-            <div className="indented">curiosity: <span className="code-yellow">true</span>,</div>
-            <div className="indented">practice: <span className="code-yellow">"everyday"</span>,</div>
-            <div className="indented">limit: <span className="code-purple">Infinity</span></div>
-            <div><span className="code-teal">{"}"}</span>;</div>
-            <div className="code-output">→ keep building_</div>
-          </div>
-          <span className="education-sidenote">LEARN / BUILD / REPEAT</span>
-        </div>
-      );
-    default:
-      return (
-        <div className="project-art art-stay" aria-hidden="true">
-          <span className="stay-caption-top">SPACE TO FEEL AT HOME</span>
-          <div className="stay-arch"><div className="stay-sun" /><div className="stay-sill" /></div>
-          <div className="stay-title">SANDA<br /><em>STAY</em></div>
-          <span className="stay-caption-bottom">STAY WELL · LIVE EASY</span>
-        </div>
-      );
+function BrandIcon({ id, size = "regular" }: { id: string; size?: "regular" | "large" }) {
+  const cn = "brand-icon brand-icon-" + id + (size === "large" ? " brand-icon-large" : "");
+  switch (id) {
+    case "linkmarry": return <span className={cn}><Heart size={size === "large" ? 27 : 21} fill="currentColor" strokeWidth={1.7} /></span>;
+    case "highland": return <span className={cn}><Mountain size={size === "large" ? 29 : 23} strokeWidth={2.8} /></span>;
+    case "mimo": return <span className={cn}><span className="mimo-mark">M</span></span>;
+    case "commerce": return <span className={cn}><ShoppingBag size={size === "large" ? 26 : 21} fill="currentColor" strokeWidth={1.7} /></span>;
+    case "education": return <span className={cn}><BookOpenText size={size === "large" ? 29 : 22} fill="currentColor" strokeWidth={1.6} /></span>;
+    default: return <span className={cn}><House size={size === "large" ? 29 : 23} fill="currentColor" strokeWidth={1.8} /></span>;
   }
 }
 
-function ProjectCard({ item, index }: { item: PortfolioItem; index: number }) {
-  return (
-    <article className={"project-card project-" + item.accent}>
-      <div className="project-visual-wrap"><ProjectVisual item={item} /></div>
-      <div className="project-info">
-        <div className="project-overline">
-          <span>{String(index + 1).padStart(2, "0")} / {item.eyebrow}</span>
-          <span className={"status " + (item.status === "live" ? "status-live" : "status-building")}>
-            <span className="status-dot" />{item.statusLabel}
-          </span>
+function ProjectArtwork({ item }: { item: PortfolioItem }) {
+  switch (item.id) {
+    case "linkmarry":
+      return (
+        <div className="stage-art stage-wedding" aria-label="모바일 청첩장 서비스 Linkmarry의 스마트폰 UI 예시 일러스트">
+          <div className="pink-glow pink-glow-a" /><div className="pink-glow pink-glow-b" />
+          <div className="wedding-petal petal-one">✿</div><div className="wedding-petal petal-two">✿</div>
+          <div className="mock-phone phone-left">
+            <div className="phone-island" />
+            <div className="phone-content wedding-content">
+              <span className="phone-mini-brand">Linkmarry</span>
+              <span className="wedding-kicker">THE WEDDING OF</span>
+              <span className="wedding-amp">S <i>&amp;</i> J</span>
+              <span className="wedding-date">NOVEMBER · 2026</span>
+              <span className="wedding-flower">❀</span>
+              <span className="wedding-invitation">The beginning of our forever</span>
+              <span className="wedding-bottom-graphic" />
+            </div>
+          </div>
+          <div className="mock-phone phone-right">
+            <div className="phone-island" />
+            <div className="phone-content phone-calendar">
+              <span className="phone-mini-brand">Linkmarry</span><strong>Our Wedding Day</strong>
+              <div className="phone-calendar-date">November 2026</div>
+              <div className="calendar-grid">
+                {["S","M","T","W","T","F","S",...Array.from({length:30},(_,i)=>String(i+1))].map((s,i)=><span key={i} className={s==="21" ? "calendar-selected" : ""}>{s}</span>)}
+              </div>
+              <span className="calendar-place">With love, always.</span>
+              <span className="calendar-rule" />
+              <span className="calendar-text">We&apos;re getting married!</span>
+            </div>
+          </div>
+          <span className="art-deco-label">AN INVITATION TO REMEMBER</span>
         </div>
-        <div className="project-title-row">
-          <h3>{item.name}</h3>
-          {item.href ? (
-            <a className="project-go" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.name + " 서비스 방문"}>
-              <ArrowUpRight size={24} strokeWidth={1.6} />
-            </a>
-          ) : (
-            <span className="project-go project-go-disabled" aria-label="서비스 링크 준비 중"><ArrowUpRight size={24} strokeWidth={1.6} /></span>
-          )}
+      );
+    case "highland":
+      return <div className="stage-art stage-highland">
+        <span className="visual-corner-label">A PRIVATE SPACE FOR CONNECTION</span>
+        <div className="highland-rings"/><div className="highland-rings highland-rings-b"/>
+        <div className="highland-bigmark">H<span>.</span></div>
+        <div className="highland-wordmark">HIGHLAND</div>
+        <div className="highland-bottom-copy">BEYOND ORDINARY CONNECTIONS</div>
+      </div>;
+    case "mimo":
+      return <div className="stage-art stage-mimo">
+        <div className="mimo-circle mimo-circle-a"/><div className="mimo-circle mimo-circle-b"/>
+        <div className="mimo-icon">♥</div><div className="mimo-title">mi<span>m</span>o</div>
+        <div className="mimo-subtitle">A LITTLE CLOSER, EVERY DAY.</div>
+      </div>;
+    case "commerce":
+      return <div className="stage-art stage-commerce">
+        <span className="visual-corner-label">GOOD THINGS. GOOD CHOICES.</span>
+        <span className="commerce-flower">✳</span>
+        <div className="commerce-wordmark">SANDA<br /><em>MARKET</em></div>
+        <span className="commerce-tagline">CURATED FOR EVERYDAY LIFE</span>
+      </div>;
+    case "education":
+      return <div className="stage-art stage-education">
+        <span className="visual-corner-label">LEARN / BUILD / REPEAT</span>
+        <div className="code-window">
+          <div className="code-header"><span>● ● ●</span><span>growth.ts</span></div>
+          <div><b>const</b> growth = {"{"}</div>
+          <div className="indent">curiosity: <em>true</em>,</div>
+          <div className="indent">learning: <i>"everyday"</i>,</div>
+          <div className="indent">limit: <b>Infinity</b></div>
+          <div>{"}"};</div>
+          <div className="code-command">→ keep building_</div>
         </div>
-        <p className="project-headline">{item.headline}</p>
-        <p className="project-description">{item.description}</p>
-        {item.href ? (
-          <a href={item.href} target="_blank" rel="noopener noreferrer" className="project-link">서비스 방문하기 <ArrowUpRight size={15} /></a>
-        ) : <span className="project-link project-link-muted">곧 만나보실 수 있어요 <ArrowRight size={15} /></span>}
-      </div>
-    </article>
-  );
+      </div>;
+    default:
+      return <div className="stage-art stage-stay">
+        <span className="visual-corner-label">SPACE TO FEEL AT HOME</span>
+        <div className="stay-arch"><span className="stay-sun" /><span className="stay-floor" /></div>
+        <div className="stay-wordmark">SANDA<br /><em>STAY</em></div>
+        <span className="stay-tagline">STAY WELL · LIVE EASY</span>
+      </div>;
+  }
 }
 
 export default function Home() {
-  const [activeFilter, setActiveFilter] = useState<Filter>("all");
   const [menuOpen, setMenuOpen] = useState(false);
-  const visibleProjects = portfolio.filter((p) => activeFilter === "all" || p.categories.includes(activeFilter));
-  const closeMenu = () => setMenuOpen(false);
-  const contactHref = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("[SANDA] 사업 제휴 및 협업 문의");
+  const [activeFilter, setActiveFilter] = useState<Filter>("all");
+  const [selectedId, setSelectedId] = useState("linkmarry");
 
-  return (
-    <>
-      <div id="top" />
-      <header className="site-header">
-        <div className="header-inner container">
-          <Logo />
-          <nav className={"navigation" + (menuOpen ? " navigation-open" : "")} aria-label="주 메뉴">
-            <a href="#work" onClick={closeMenu}>Our Work</a>
-            <a href="#approach" onClick={closeMenu}>What We Do</a>
-            <a href="#about" onClick={closeMenu}>About</a>
-            <a className="mobile-nav-contact" href="#contact" onClick={closeMenu}>Contact <ArrowUpRight size={16} /></a>
-          </nav>
-          <a className="header-contact" href="#contact">Let&apos;s talk <ArrowUpRight size={17} /></a>
-          <button type="button" className="menu-toggle" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+  const visibleProjects = portfolio.filter(p => activeFilter === "all" || p.categories.includes(activeFilter));
+  const selectedProject = visibleProjects.find(p => p.id === selectedId) ?? visibleProjects[0];
+  const liveCount = portfolio.filter(p => p.status === "live").length;
+  const buildingCount = portfolio.length - liveCount;
+  const emailLink = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("[SANDA] 제휴 및 협업 문의");
+
+  const changeFilter = (value: Filter) => {
+    setActiveFilter(value);
+    const first = portfolio.find(p => value === "all" || p.categories.includes(value));
+    if (first) setSelectedId(first.id);
+  };
+
+  return <>
+    <div id="top" />
+    <header className="header">
+      <div className="shell header-inner">
+        <Brand light />
+        <nav className={"nav-links" + (menuOpen ? " nav-open" : "")} aria-label="주 메뉴">
+          <a onClick={() => setMenuOpen(false)} href="#business">사업 소개</a>
+          <a onClick={() => setMenuOpen(false)} href="#about">회사 소개</a>
+          <a onClick={() => setMenuOpen(false)} href="#approach">우리의 방식</a>
+          <a onClick={() => setMenuOpen(false)} href="#contact">문의</a>
+        </nav>
+        <a className="header-cta" href="#contact">문의하기 <ArrowRight size={16}/></a>
+        <button type="button" className="menu-button" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={23}/>:<Menu size={23}/>}</button>
+      </div>
+    </header>
+
+    <main>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-aurora" aria-hidden="true"><div className="aurora-main"/><div className="aurora-shadow"/><div className="aurora-edge"/></div>
+        <div className="shell hero-body">
+          <div className="hero-copy">
+            <p className="hero-kicker">라이프스타일을 더 나은 경험으로</p>
+            <h1 id="hero-title">일상의 중요한 순간을<br /><span>더 쉽고, 더 특별하게.</span></h1>
+            <p className="hero-description">SANDA는 사람들의 삶에 가까운 문제를 발견하고,<br/>기술과 서비스로 더 나은 일상을 만드는<br className="optional-break"/> 프로덕트 스튜디오입니다.</p>
+            <a className="pill-button hero-button" href="#business">우리의 사업 보기 <ArrowRight size={19}/></a>
+          </div>
+          <a className="hero-scroll" href="#business"><ArrowDown size={17}/> EXPLORE SANDA</a>
         </div>
-      </header>
-
-      <main>
-        <section className="hero" aria-labelledby="hero-heading">
-          <div className="hero-noise" aria-hidden="true" />
-          <div className="container hero-grid">
-            <div className="hero-content">
-              <div className="eyebrow"><span className="eyebrow-line" /> DIGITAL PRODUCT & EXPERIENCE STUDIO</div>
-              <h1 id="hero-heading">우리가 만드는<br />다음의 <span className="highlight-word">일상<span className="word-asterisk">✳</span></span></h1>
-              <p className="hero-description">사람들이 좋아하고, 다시 찾고, 오래 기억할 수 있도록.<br className="desktop-break" /> SANDA는 아이디어를 실제 제품과 경험으로 만듭니다.</p>
-              <div className="hero-actions">
-                <a className="button button-dark" href="#work">우리가 만드는 것 <ArrowUpRight size={19} /></a>
-                <a className="text-button" href="#about">SANDA 알아보기 <ArrowRight size={18} /></a>
-              </div>
-              <div className="hero-aside"><span className="hero-aside-line" /><span>DESIGNED TO MATTER.<br />BUILT TO LAST.</span></div>
-            </div>
-            <div className="hero-visual" aria-label="SANDA 브랜드 제품 소개 비주얼">
-              <div className="hero-visual-backdrop" />
-              <div className="hero-visual-label"><span>THE SANDA UNIVERSE</span><span>01 — 06</span></div>
-              <div className="hero-main-panel">
-                <div className="hero-main-panel-top"><span>YOUR EVERYDAY, REIMAGINED</span><Sparkles size={18} /></div>
-                <div className="hero-hero-shape"><span>S</span><div className="shape-ring shape-ring-one" /><div className="shape-ring shape-ring-two" /></div>
-                <div className="hero-main-panel-bottom"><strong>Good ideas.<br />Real impact.</strong><ArrowUpRight size={27} /></div>
-              </div>
-              <div className="float-card float-card-one"><span className="float-icon float-icon-heart"><Heart fill="currentColor" size={21} /></span><span><strong>LINKMARRY</strong><small>For the moments that matter</small></span></div>
-              <div className="float-card float-card-two"><span className="float-icon float-icon-mimo">✳</span><span><strong>MIMO</strong><small>Experience together</small></span></div>
-              <div className="float-card float-card-three"><span className="float-card-h">H.</span><span><strong>HIGHLAND</strong><small>Meaningful connections</small></span></div>
-              <span className="hero-visual-spark spark-one">✳</span><span className="hero-visual-spark spark-two">✴</span>
-            </div>
+        <div className="shell brand-line-wrap">
+          <div className="hero-brands" aria-label="SANDA 브랜드">
+            {portfolio.map(p=><a href={"#business"} key={p.id} onClick={()=>{setActiveFilter("all");setSelectedId(p.id)}} className="hero-brand">
+              <BrandIcon id={p.id} size="large"/>
+              <strong>{p.name}</strong>
+              <span>{p.id==="linkmarry"?"결혼을 더 기억하게":p.id==="highland"?"의미 있는 관계":p.id==="mimo"?"함께하는 새로운 경험":p.id==="commerce"?"좋은 상품의 연결":p.id==="education"?"배움을 더 가까이":"머무는 공간까지"}</span>
+            </a>)}
           </div>
-          <div className="hero-bottom container"><span>INDEPENDENT IDEAS. CONNECTED BY PURPOSE.</span><a href="#work" aria-label="프로젝트 섹션으로 이동"><ArrowDown size={24} /></a></div>
-        </section>
-
-        <div className="ticker" aria-hidden="true"><div className="ticker-track"><span>WE IMAGINE <i>✳</i> WE BUILD <i>✳</i> WE OPERATE <i>✳</i> WE GROW <i>✳</i></span><span>WE IMAGINE <i>✳</i> WE BUILD <i>✳</i> WE OPERATE <i>✳</i> WE GROW <i>✳</i></span></div></div>
-
-        <section className="work-section section-pad" id="work" aria-labelledby="work-heading">
-          <div className="container">
-            <div className="section-heading-row">
-              <div><div className="section-kicker"><span className="kicker-square" /> OUR PORTFOLIO / 01</div><h2 id="work-heading">서로 다른 영역,<br /><span className="text-soft">하나의 좋은 경험.</span></h2></div>
-              <p className="section-lead">결혼의 순간부터 새로운 관계, 배움과 소비, 머무는 공간까지.<br />일상 속 다양한 문제에 우리만의 답을 만듭니다.</p>
-            </div>
-            <div className="filter-row" role="group" aria-label="프로젝트 카테고리 필터">
-              {filters.map((filter) => <button type="button" key={filter.value} aria-pressed={activeFilter === filter.value} className={"filter-button" + (activeFilter === filter.value ? " filter-active" : "")} onClick={() => setActiveFilter(filter.value)}>{filter.label}<span className="filter-count">{filter.value === "all" ? portfolio.length : portfolio.filter((p) => p.categories.includes(filter.value as PortfolioCategory)).length}</span></button>)}
-            </div>
-            <div className="projects-grid">{visibleProjects.map((item) => <ProjectCard item={item} index={portfolio.indexOf(item)} key={item.id} />)}</div>
-            <div className="work-footnote"><span>※ 운영 및 개발 상태는 변경될 수 있습니다.</span><span>SANDA PORTFOLIO — 2026</span></div>
-          </div>
-        </section>
-
-        <section className="approach-section section-pad" id="approach" aria-labelledby="approach-heading">
-          <div className="container">
-            <div className="section-kicker kicker-light"><span className="kicker-square" /> OUR APPROACH / 02</div>
-            <div className="approach-heading-row"><h2 id="approach-heading">아이디어에서<br /><span>일상까지.</span></h2><p>보기 좋은 것에서 멈추지 않습니다.<br />직접 만들고 운영하며 더 나은 답을 찾습니다.</p></div>
-            <div className="approach-cards">
-              <div className="approach-card"><div className="approach-card-top"><span>01 / DISCOVER</span><Compass size={28} strokeWidth={1.4} /></div><div><h3>문제를 발견하고</h3><p>누군가의 일상 속에서 진짜 필요한 것이 무엇인지 찾습니다. 모든 시작은 사람에게서 비롯됩니다.</p></div><div className="approach-card-symbol">↗</div></div>
-              <div className="approach-card"><div className="approach-card-top"><span>02 / CREATE</span><Layers3 size={28} strokeWidth={1.4} /></div><div><h3>경험을 설계하고</h3><p>기술, 디자인, 비즈니스를 연결해 작동하는 제품과 기억에 남는 경험을 구현합니다.</p></div><div className="approach-card-symbol approach-card-symbol-middle">✳</div></div>
-              <div className="approach-card"><div className="approach-card-top"><span>03 / EVOLVE</span><Code2 size={28} strokeWidth={1.4} /></div><div><h3>계속 발전시킵니다</h3><p>출시가 끝이 아니라 시작입니다. 직접 운영하며 사용자의 목소리로 다음 버전을 만듭니다.</p></div><div className="approach-card-symbol">∞</div></div>
-            </div>
-            <div className="approach-footer"><span>MADE WITH INTENTION. OPERATED WITH CARE.</span><span>✳</span></div>
-          </div>
-        </section>
-
-        <section className="about-section section-pad" id="about" aria-labelledby="about-heading">
-          <div className="container about-grid">
-            <div className="about-left"><div className="section-kicker"><span className="kicker-square" /> ABOUT SANDA / 03</div><h2 id="about-heading">우리가 믿는 건<br /><span>가능성의 실현.</span></h2><p className="about-intro">SANDA는 기술을 위한 기술보다, 사람의 일상을 실제로 바꾸는 제품을 믿습니다.</p><p className="about-copy">하나의 분야에 머무르지 않고 디지털 서비스, 커머스, 교육, 라이프스타일을 넘나듭니다. 다른 사업처럼 보일지라도 우리가 던지는 질문은 같습니다. <strong>“이 경험을 더 좋게 만들 수 없을까?”</strong></p><a href="#contact" className="about-link">함께 이야기하기 <ArrowUpRight size={18} /></a></div>
-            <div className="about-right" aria-hidden="true"><div className="about-emblem"><span className="about-emblem-top">SANDA / ALWAYS IN PROGRESS</span><div className="about-emblem-logo">S<span>✳</span></div><span className="about-emblem-bottom">CREATE MORE.<br />CARE MORE.</span></div><div className="about-side-mark">THINK BIG. START SMALL. KEEP GOING.</div></div>
-          </div>
-        </section>
-
-        <section className="contact-section" id="contact" aria-labelledby="contact-heading">
-          <div className="container contact-inner">
-            <div className="section-kicker kicker-light"><span className="kicker-square" /> GET IN TOUCH / 04</div>
-            <h2 id="contact-heading">다음의 가능성,<br /><span>함께 만들어볼까요?</span></h2>
-            <p>프로젝트, 제휴, 새로운 아이디어까지.<br />좋은 대화는 언제나 환영합니다.</p>
-            <a className="contact-cta" href={contactHref}>문의 메일 보내기 <MoveUpRight size={32} strokeWidth={1.6} /></a>
-            <span className="contact-email"><Mail size={17} /> {CONTACT_EMAIL}</span>
-            <div className="contact-decor" aria-hidden="true">✳</div>
-          </div>
-        </section>
-      </main>
-      <footer className="site-footer">
-        <div className="container footer-top">
-          <div><Logo inverted /><p>좋은 아이디어를 현실의 경험으로.<br />SANDA는 계속 만들고, 운영하고, 발전시킵니다.</p></div>
-          <div className="footer-links"><div><strong>EXPLORE</strong><a href="#work">Our Work</a><a href="#approach">What We Do</a><a href="#about">About SANDA</a></div><div><strong>CONNECT</strong><a href={contactHref}>Business Inquiry <ArrowUpRight size={13} /></a><a href="https://www.linkmarry.com/" target="_blank" rel="noopener noreferrer">Linkmarry <ArrowUpRight size={13} /></a></div></div>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} SANDA. ALL RIGHTS RESERVED.</span><span>MADE WITH CURIOSITY <span className="footer-spark">✳</span></span></div>
-      </footer>
-    </>
-  );
+      </section>
+
+      <section className="business-section light-section" id="business" aria-labelledby="business-title">
+        <div className="shell">
+          <div className="section-head">
+            <div><p className="overline">OUR BUSINESS</p><h2 id="business-title">우리의 사업<span className="mint-period">.</span></h2><p className="section-description">SANDA가 만들고 운영하는 다양한 서비스들을 만나보세요.<br/>일상과 가까운 여러 영역에서, 더 나은 경험을 만들어가고 있습니다.</p></div>
+            <span className="section-number">01 / OUR WORK</span>
+          </div>
+
+          <div className="filter-tabs" role="group" aria-label="사업 분야 필터">
+            {filters.map(f=><button key={f.id} type="button" className={"filter-tab"+(activeFilter===f.id?" is-active":"")} aria-pressed={activeFilter===f.id} onClick={()=>changeFilter(f.id)}>{f.label}</button>)}
+          </div>
+
+          <div className="business-layout">
+            <div className="business-list" aria-label="사업 선택">
+              {visibleProjects.map(p=><button type="button" key={p.id} className={"business-tile"+(selectedProject.id===p.id?" business-tile-selected":"")} aria-pressed={selectedProject.id===p.id} onClick={()=>setSelectedId(p.id)}>
+                <BrandIcon id={p.id}/><span className="tile-text"><strong>{p.name}</strong><small>{p.id==="linkmarry"?"결혼을 더 특별하게":p.id==="highland"?"깊이 있는 관계를 위해":p.id==="mimo"?"함께 알아가는 우리":p.id==="commerce"?"산지부터 일상까지":p.id==="education"?"실무를 배우는 경험":"더 편안한 머무름"}</small></span>
+                <span className="tile-arrow"><ArrowUpRight size={17}/></span>
+              </button>)}
+              <div className="business-list-note"><Sparkles size={18}/><span>서로 다른 사업, 하나의 지향점.<br/><strong>더 좋은 일상을 만드는 경험.</strong></span></div>
+            </div>
+
+            <article className="featured-project" aria-live="polite">
+              <ProjectArtwork item={selectedProject} />
+              <div className="featured-copy">
+                <div className="featured-top"><span className="project-eyebrow">{selectedProject.eyebrow}</span><span className={"project-status "+(selectedProject.status==="live"?"status-live":"status-building")}><span className="tiny-dot"/>{selectedProject.statusLabel}</span></div>
+                <h3>{selectedProject.name}</h3>
+                <p className="featured-headline">{selectedProject.headline}</p>
+                <p className="featured-description">{selectedProject.description}</p>
+                <div className="featured-bottom">
+                  {selectedProject.href?<a href={selectedProject.href} target="_blank" rel="noopener noreferrer" className="featured-visit">서비스 방문하기 <ArrowUpRight size={17}/></a>:<span className="featured-pending"><Sparkles size={16}/> 새로운 경험을 준비하고 있어요</span>}
+                  <span className="featured-index">{String(portfolio.indexOf(selectedProject)+1).padStart(2,"0")} / 06</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div className="business-footnote">※ 사업별 운영 및 출시 상태는 변경될 수 있습니다.</div>
+        </div>
+      </section>
+
+      <section className="about-section" id="about" aria-labelledby="about-title">
+        <div className="shell about-inner">
+          <div className="about-copy"><p className="overline">ABOUT SANDA</p><h2 id="about-title">SANDA는<br/>일상을 더 나은 경험으로 만드는<br/>프로덕트 스튜디오입니다.</h2><p className="about-statement">사람들이 정말 좋아하고 오래 기억할 서비스를 만듭니다.</p><p className="about-text">우리는 사람들의 삶에 가까운 문제를 발견하고, 기술과 서비스로 실질적인 가치를 만들어냅니다. 결혼, 관계, 경험, 커머스, 교육, 숙박까지 — 서로 다른 분야지만 “이 경험을 더 좋게 만들 수 없을까?”라는 하나의 질문에서 시작합니다.</p><a href="#approach" className="inline-link">우리가 일하는 방식 <ArrowUpRight size={18}/></a></div>
+          <div className="about-panel">
+            <div className="about-art" aria-hidden="true"><div className="about-abstract about-block-a"/><div className="about-abstract about-block-b"/><div className="about-abstract about-block-c"/><span>S<span className="about-symbol">✳</span></span></div>
+            <div className="about-stats">
+              <div><strong>{portfolio.length}<small>개</small></strong><span>소개하는 사업</span></div>
+              <div><strong>{liveCount}<small>개</small></strong><span>운영 중인 사업</span></div>
+              <div><strong>{buildingCount}<small>개</small></strong><span>준비·개발 중</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="approach-section" id="approach" aria-labelledby="approach-title">
+        <div className="shell">
+          <div className="approach-top"><div><p className="overline">OUR APPROACH</p><h2 id="approach-title">사람의 일상을 깊이 이해하고,<br/>지속 가능한 서비스로 해결합니다.</h2></div><span className="approach-deco">✳</span></div>
+          <div className="approach-grid">
+            <div className="approach-item"><span className="approach-icon"><Compass size={30}/></span><span className="approach-num">01 — DISCOVER</span><h3>실제 문제에서 출발해요</h3><p>사람들이 일상에서 겪는 불편과 니즈를 직접 찾고, 경험으로 해결합니다.</p></div>
+            <div className="approach-item"><span className="approach-icon"><Layers3 size={30}/></span><span className="approach-num">02 — BUILD</span><h3>빠르게 시도하고, 개선해요</h3><p>작게 시작해 빠르게 검증하고, 사용자 피드백으로 더 나은 경험을 만듭니다.</p></div>
+            <div className="approach-item"><span className="approach-icon"><Heart size={30}/></span><span className="approach-num">03 — OPERATE</span><h3>오래 사랑받는 서비스를 만들어요</h3><p>단기적인 성과보다, 시간이 지나도 계속 쓰이는 서비스를 지향합니다.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact" aria-labelledby="contact-title">
+        <div className="shell contact-inner">
+          <div className="contact-orbit orbit-one"/><div className="contact-orbit orbit-two"/>
+          <div className="contact-content"><p className="overline">CONTACT</p><h2 id="contact-title">함께 만들어가요<span className="mint-period">.</span></h2><p>사업 제휴, 협업, 새로운 제안까지.<br/>다양한 이야기를 언제든지 환영합니다.</p><a className="contact-button" href={emailLink}><Mail size={19}/> 문의 메일 보내기 <ArrowRight size={20}/></a><span className="contact-address">{CONTACT_EMAIL}</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer className="footer">
+      <div className="shell footer-inner"><div><Brand/><p>더 나은 일상을 위한 제품과 경험.<br/>우리는 계속 만들어갑니다.</p></div><nav aria-label="하단 메뉴"><a href="#business">사업 소개</a><a href="#about">회사 소개</a><a href="#approach">우리의 방식</a><a href="#contact">문의</a></nav></div>
+      <div className="shell footer-bottom"><span>© {new Date().getFullYear()} SANDA. All rights reserved.</span><span>BUILDING BETTER EVERYDAYS.</span></div>
+    </footer>
+  </>;
 }
