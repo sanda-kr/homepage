@@ -16,13 +16,13 @@ export default function OpenGraphImage() {
       <div style={{ position: "absolute", right: "-80px", bottom: "-470px", width: "830px", height: "830px",
         borderRadius: "50%", background: "linear-gradient(145deg,#f1c4ff,#8174db,#111628)", transform: "rotate(-25deg)" }}/>
       <div style={{ display: "flex", alignItems: "center", gap: "15px", fontSize: "48px", fontWeight: 800,
-        letterSpacing: "-0.06em", zIndex: 2 }}>SANDA<span style={{ color: "#b4a2ff" }}>.</span></div>
+        letterSpacing: "-0.06em" }}>SANDA<span style={{ color: "#b4a2ff" }}>.</span></div>
       <div style={{ display: "flex", marginTop: "110px", fontSize: "69px", lineHeight: 1.25,
-        fontWeight: 800, letterSpacing: "-0.045em", zIndex: 2 }}>일상의 중요한 순간을<br/>더 쉽고, 더 특별하게.</div>
+        fontWeight: 800, letterSpacing: "-0.045em" }}>일상의 중요한 순간을<br/>더 쉽고, 더 특별하게.</div>
       <div style={{ display: "flex", marginTop: "38px", fontSize: "21px",
-        color: "#d2c9e5", zIndex: 2 }}>PRODUCTS · EXPERIENCES · EVERYDAY LIFE</div>
+        color: "#d2c9e5" }}>PRODUCTS · EXPERIENCES · EVERYDAY LIFE</div>
       <div style={{ display: "flex", marginTop: "auto", fontSize: "16px", fontWeight: 700,
-        color: "#a8a4bf", letterSpacing: "0.12em", zIndex: 2 }}>SANDA — INDEPENDENT PRODUCT STUDIO</div>
+        color: "#a8a4bf", letterSpacing: "0.12em" }}>SANDA — INDEPENDENT PRODUCT STUDIO</div>
     </div>,
     size,
   );

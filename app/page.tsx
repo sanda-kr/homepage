@@ -61,18 +61,19 @@ export default function Home() {
   };
 
   return <>
+    <a className="skip-link" href="#business">사업 소개로 바로가기</a>
     <div id="top" />
     <header className="header">
       <div className="shell header-inner">
         <Brand light />
-        <nav className={"nav-links" + (menuOpen ? " nav-open" : "")} aria-label="주 메뉴">
+        <nav id="main-navigation" className={"nav-links" + (menuOpen ? " nav-open" : "")} aria-label="주 메뉴">
           <a onClick={() => setMenuOpen(false)} href="#business">사업 소개</a>
           <a onClick={() => setMenuOpen(false)} href="#about">회사 소개</a>
           <a onClick={() => setMenuOpen(false)} href="#approach">우리의 방식</a>
           <a onClick={() => setMenuOpen(false)} href="#contact">문의</a>
         </nav>
         <a className="header-cta" href="#contact">문의하기 <ArrowRight size={16}/></a>
-        <button type="button" className="menu-button" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={23}/>:<Menu size={23}/>}</button>
+        <button type="button" className="menu-button" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-controls="main-navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={23}/>:<Menu size={23}/>}</button>
       </div>
     </header>
 
@@ -81,7 +82,7 @@ export default function Home() {
         <div className="hero-aurora" aria-hidden="true"><div className="aurora-main"/><div className="aurora-shadow"/><div className="aurora-edge"/></div>
         <div className="shell hero-body">
           <div className="hero-copy">
-            <div className="hero-studio-mark"><span className="studio-mark-pulse" /> INDEPENDENT PRODUCT STUDIO <span>·</span> EST. 2024</div>
+            <div className="hero-studio-mark"><span className="studio-mark-pulse" /> INDEPENDENT PRODUCT STUDIO <span>·</span> DIGITAL & BEYOND</div>
             <p className="hero-kicker">라이프스타일을 더 나은 경험으로</p>
             <h1 id="hero-title">일상의 중요한 순간을<br /><span>더 쉽고, 더 특별하게.</span></h1>
             <p className="hero-description">SANDA는 사람들의 삶에 가까운 문제를 발견하고,<br/>기술과 서비스로 더 나은 일상을 만드는<br className="optional-break"/> 프로덕트 스튜디오입니다.</p>

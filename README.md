@@ -1,44 +1,42 @@
-# SANDA — Corporate Website
+# SANDA — Product & Experience Studio
 
-SANDA의 디지털 서비스, 라이프스타일, 커머스, 교육, 숙박 사업을 소개하는 브랜드 홈페이지입니다.
+SANDA의 여섯 사업과 실제 제품을 소개하는 Next.js 16 기반 기업 브랜드 홈페이지입니다.
 
-## Design
+## Features
 
-- Dark cinematic hero with blue/purple aurora visuals
-- Light company portfolio, selectable brand tiles, project detail stage
-- About, process, contact and responsive navigation
-- All portfolio cards show **real operating vs. in-development status** (not fabricated traction statistics)
-- Reference: [flex.team](https://flex.team/) for layout direction, with original SANDA styling
+- Dark cinematic hero, responsive portfolio selector, editorial about/contact sections
+- Six standalone brand story routes under /projects/{slug}
+- Owned HIGHLAND imagery, official Linkmarry product imagery and a real SANDA Commerce development preview
+- Operating/preparing statuses shown transparently; never pretend typography is a product screenshot
+- Open Graph artwork per brand, sitemap, robots, accessible navigation and 404
 
-## Stack
+## Local development
 
-- Next.js 16 (App Router), React 19, TypeScript, CSS, Lucide
-- No database or server environment variables required
+Run npm install, npm run typecheck, npm run build, then npm run dev.
 
-## Development
+## Service sources
 
-```bash
-npm install
-npm run dev
-```
+| Brand | Artwork and link | State |
+| --- | --- | --- |
+| Linkmarry | Product images from the official site; linkmarry.com | Operating |
+| HIGHLAND | Source-owned brand images and monogram from highland-frontend; restricted preview link | Preparing |
+| MIMO | Typographic identity, not a product screenshot; no public URL | Development |
+| SANDA Commerce | Live Vercel development preview; no actual checkout | Development |
+| SANDA Education | Typographic identity; creator-published Inflearn course link | Operating |
+| SANDA Stay | Typographic identity, not a property photograph; booking link pending | Operating |
 
-Visit http://localhost:3000
+Project links and status live in lib/portfolio.ts. Brand storytelling lives in lib/brand-stories.ts.
+Product visuals live in components/ProjectArtwork.tsx.
 
-```bash
-npm run typecheck
-npm run build
-```
+## Deployment
 
-## Content
+GitHub highland-kr/homepage main deploys to Vercel team highland4 project sanda-homepage.
+Current canonical staging URL is https://sanda-homepage-tau.vercel.app/ (protected by Vercel authentication).
+Update metadataBase, canonical and sitemap after connecting the final official domain.
 
-Edit **`lib/portfolio.ts`** for business descriptions, status labels, external service links and the public contact address.
+## Launch readiness
 
-The product art in the portfolio is **CSS/HTML illustration**, not actual in-app screenshots. Replace with brand-owned assets when available.
-
-## Legal / contact details
-
-SANDA is presented as the brand name; do not add unverified corporation registration data, registered-office addresses or representative names. The contact email currently routes to the existing Linkmarry operations mailbox as a placeholder; confirm an official SANDA mailbox before public launch.
-
-## Deploy
-
-Import `highland-kr/homepage` in Vercel (Next.js preset), deploy the `main` branch, then attach the confirmed SANDA domain. Do not use placeholder URLs for the live public contact or corporate registration details.
+Review docs/release-checklist.md. The SANDA name is used as a brand; do not add unverified
+incorporation data, registered office, or representative details. The contact mail is currently
+a temporary existing Linkmarry operations mailbox.
+Commercial production use requires checking Vercel plan eligibility; no paid-plan change is automatic.

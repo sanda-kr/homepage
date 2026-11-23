@@ -26,10 +26,22 @@ export const viewport: Viewport = {
   themeColor: "#08090e",
 };
 
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "SANDA",
+  url: "https://sanda-homepage-tau.vercel.app/",
+  description: "기술과 서비스로 일상의 경험을 만드는 독립 프로덕트 스튜디오",
+  sameAs: ["https://www.linkmarry.com/"],
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        {children}
+      </body>
     </html>
   );
 }
