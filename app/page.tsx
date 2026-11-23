@@ -25,7 +25,7 @@ function BrandIcon({ id, size = "regular" }: { id: string; size?: "regular" | "l
   const cn = "brand-icon brand-icon-" + id + (size === "large" ? " brand-icon-large" : "");
   switch (id) {
     case "linkmarry": return <span className={cn}><Heart size={size === "large" ? 27 : 21} fill="currentColor" strokeWidth={1.7} /></span>;
-    case "highland": return <span className={cn}><Mountain size={size === "large" ? 29 : 23} strokeWidth={2.8} /></span>;
+    case "highland": return <span className={cn}><img className="actual-highland-small-mark" src="/showcase/highland-monogram.svg" alt="" /></span>;
     case "mimo": return <span className={cn}><span className="mimo-mark">M</span></span>;
     case "commerce": return <span className={cn}><ShoppingBag size={size === "large" ? 26 : 21} fill="currentColor" strokeWidth={1.7} /></span>;
     case "education": return <span className={cn}><BookOpenText size={size === "large" ? 29 : 22} fill="currentColor" strokeWidth={1.6} /></span>;
@@ -36,78 +36,54 @@ function BrandIcon({ id, size = "regular" }: { id: string; size?: "regular" | "l
 function ProjectArtwork({ item }: { item: PortfolioItem }) {
   switch (item.id) {
     case "linkmarry":
-      return (
-        <div className="stage-art stage-wedding" aria-label="모바일 청첩장 서비스 Linkmarry의 스마트폰 UI 예시 일러스트">
-          <div className="pink-glow pink-glow-a" /><div className="pink-glow pink-glow-b" />
-          <div className="wedding-petal petal-one">✿</div><div className="wedding-petal petal-two">✿</div>
-          <div className="mock-phone phone-left">
-            <div className="phone-island" />
-            <div className="phone-content wedding-content">
-              <span className="phone-mini-brand">Linkmarry</span>
-              <span className="wedding-kicker">THE WEDDING OF</span>
-              <span className="wedding-amp">S <i>&amp;</i> J</span>
-              <span className="wedding-date">NOVEMBER · 2026</span>
-              <span className="wedding-flower">❀</span>
-              <span className="wedding-invitation">The beginning of our forever</span>
-              <span className="wedding-bottom-graphic" />
-            </div>
-          </div>
-          <div className="mock-phone phone-right">
-            <div className="phone-island" />
-            <div className="phone-content phone-calendar">
-              <span className="phone-mini-brand">Linkmarry</span><strong>Our Wedding Day</strong>
-              <div className="phone-calendar-date">November 2026</div>
-              <div className="calendar-grid">
-                {["S","M","T","W","T","F","S",...Array.from({length:30},(_,i)=>String(i+1))].map((s,i)=><span key={i} className={s==="21" ? "calendar-selected" : ""}>{s}</span>)}
-              </div>
-              <span className="calendar-place">With love, always.</span>
-              <span className="calendar-rule" />
-              <span className="calendar-text">We&apos;re getting married!</span>
-            </div>
-          </div>
-          <span className="art-deco-label">AN INVITATION TO REMEMBER</span>
-        </div>
-      );
+      return <div className="stage-art actual-linkmarry">
+        <span className="actual-label">LINKMARRY · OFFICIAL</span>
+        <img className="actual-linkmarry-phone" src="https://www.linkmarry.com/home/section1-phone1.png"
+          alt="링크메리 공식 홈페이지에 게시된 실제 모바일 청첩장 화면" loading="lazy"/>
+        <span className="actual-bottom-note">링크메리 공식 사이트 이미지</span>
+      </div>;
     case "highland":
-      return <div className="stage-art stage-highland">
-        <span className="visual-corner-label">A PRIVATE SPACE FOR CONNECTION</span>
-        <div className="highland-rings"/><div className="highland-rings highland-rings-b"/>
-        <div className="highland-bigmark">H<span>.</span></div>
-        <div className="highland-wordmark">HIGHLAND</div>
-        <div className="highland-bottom-copy">BEYOND ORDINARY CONNECTIONS</div>
+      return <div className="stage-art actual-highland">
+        <img className="actual-highland-photo" src="/showcase/highland-private-lounge.webp"
+          alt="HIGHLAND 공식 웹사이트에서 사용하는 프라이빗 라운지 브랜드 이미지" loading="lazy"/>
+        <span className="actual-highland-shade" aria-hidden="true"/>
+        <img className="actual-highland-symbol" src="/showcase/highland-monogram.svg"
+          alt="HIGHLAND 공식 모노그램" loading="lazy"/>
+        <strong className="actual-highland-tagline">Not everyone.<br/><em>The right ones.</em></strong>
+        <span className="actual-highland-note">HIGHLAND / ACTUAL BRAND ASSETS</span>
       </div>;
     case "mimo":
-      return <div className="stage-art stage-mimo">
-        <div className="mimo-circle mimo-circle-a"/><div className="mimo-circle mimo-circle-b"/>
-        <div className="mimo-icon">♥</div><div className="mimo-title">mi<span>m</span>o</div>
-        <div className="mimo-subtitle">A LITTLE CLOSER, EVERY DAY.</div>
+      return <div className="stage-art actual-unpublished actual-mimo">
+        <span className="actual-label">MIMO / EXPERIENCE</span>
+        <div className="actual-mimo-wordmark">mimo<span>♥</span></div>
+        <p>서로를 알아가는 새로운 경험</p>
+        <span className="actual-bottom-note">실제 서비스 화면 공개 준비 중</span>
       </div>;
     case "commerce":
-      return <div className="stage-art stage-commerce">
-        <span className="visual-corner-label">GOOD THINGS. GOOD CHOICES.</span>
-        <span className="commerce-flower">✳</span>
-        <div className="commerce-wordmark">SANDA<br /><em>MARKET</em></div>
-        <span className="commerce-tagline">CURATED FOR EVERYDAY LIFE</span>
+      return <div className="stage-art actual-commerce">
+        <div className="actual-commerce-title"><strong>SANDA MALL</strong><span>실제 개발 프리뷰</span></div>
+        <div className="actual-commerce-stage">
+          <iframe src="https://sanda-mall-preview-1yc50p1w1-highland4.vercel.app/"
+            className="actual-commerce-iframe" title="SANDA 몰 개발 프리뷰 · 실제 결제 불가"
+            loading="lazy" tabIndex={-1}/>
+        </div>
+        <span className="actual-commerce-note">실제 SANDA 몰 화면 · 테스트 데이터 / 결제 불가</span>
       </div>;
     case "education":
-      return <div className="stage-art stage-education">
-        <span className="visual-corner-label">LEARN / BUILD / REPEAT</span>
-        <div className="code-window">
-          <div className="code-header"><span>● ● ●</span><span>growth.ts</span></div>
-          <div><b>const</b> growth = {"{"}</div>
-          <div className="indent">curiosity: <em>true</em>,</div>
-          <div className="indent">learning: <i>"everyday"</i>,</div>
-          <div className="indent">limit: <b>Infinity</b></div>
-          <div>{"}"};</div>
-          <div className="code-command">→ keep building_</div>
+      return <div className="stage-art actual-unpublished actual-education">
+        <span className="actual-label">SANDA EDUCATION / ONLINE COURSES</span>
+        <div className="actual-edu-card">
+          <strong>Learn.<br/>Build.<br/><em>Repeat.</em></strong>
+          <span>SPRING · KOTLIN · BACKEND</span>
         </div>
+        <span className="actual-bottom-note">실제 인프런 강의 연결 · 강의 이미지 미확보</span>
       </div>;
     default:
-      return <div className="stage-art stage-stay">
-        <span className="visual-corner-label">SPACE TO FEEL AT HOME</span>
-        <div className="stay-arch"><span className="stay-sun" /><span className="stay-floor" /></div>
-        <div className="stay-wordmark">SANDA<br /><em>STAY</em></div>
-        <span className="stay-tagline">STAY WELL · LIVE EASY</span>
+      return <div className="stage-art actual-unpublished actual-stay">
+        <span className="actual-label">SANDA / HOSPITALITY</span>
+        <div className="actual-stay-title">SANDA<br/><em>STAY</em></div>
+        <p>머무는 시간을 더 편안하게</p>
+        <span className="actual-bottom-note">실제 숙소 이미지와 예약 링크 연결 준비 중</span>
       </div>;
   }
 }
@@ -196,13 +172,13 @@ export default function Home() {
                 <p className="featured-headline">{selectedProject.headline}</p>
                 <p className="featured-description">{selectedProject.description}</p>
                 <div className="featured-bottom">
-                  {selectedProject.href?<a href={selectedProject.href} target="_blank" rel="noopener noreferrer" className="featured-visit">서비스 방문하기 <ArrowUpRight size={17}/></a>:<span className="featured-pending"><Sparkles size={16}/> 새로운 경험을 준비하고 있어요</span>}
+                  {selectedProject.href?<a href={selectedProject.href} target="_blank" rel="noopener noreferrer" className="featured-visit">{selectedProject.linkLabel ?? "서비스 방문하기"} <ArrowUpRight size={17}/></a>:<span className="featured-pending"><Sparkles size={16}/> 실제 서비스 주소 공개 준비 중</span>}
                   <span className="featured-index">{String(portfolio.indexOf(selectedProject)+1).padStart(2,"0")} / 06</span>
                 </div>
               </div>
             </article>
           </div>
-          <div className="business-footnote">※ 사업별 운영 및 출시 상태는 변경될 수 있습니다.</div>
+          <div className="business-footnote">※ 링크메리·하이랜드는 실제 공개/운영 중인 사이트의 브랜드 자산을 사용합니다. SANDA 몰은 결제할 수 없는 개발 프리뷰이며, 다른 서비스의 실화면은 공개 자료가 확보되면 연결합니다.</div>
         </div>
       </section>
 

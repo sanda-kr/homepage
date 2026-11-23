@@ -10,6 +10,7 @@ export type PortfolioItem = {
   status: "live" | "building";
   statusLabel: string;
   href?: string;
+  linkLabel?: string;
   accent: string;
 };
 
@@ -27,6 +28,7 @@ export const portfolio: PortfolioItem[] = [
     status: "live",
     statusLabel: "운영 중",
     href: "https://www.linkmarry.com/",
+    linkLabel: "공식 서비스 방문하기",
     accent: "peach",
   },
   {
@@ -38,6 +40,8 @@ export const portfolio: PortfolioItem[] = [
     categories: ["digital", "lifestyle"],
     status: "building",
     statusLabel: "출시 준비 중",
+    href: "https://highland-frontend-yjz7.vercel.app/",
+    linkLabel: "개발 웹사이트 · 접근 제한",
     accent: "charcoal",
   },
   {
@@ -60,6 +64,8 @@ export const portfolio: PortfolioItem[] = [
     categories: ["commerce"],
     status: "building",
     statusLabel: "준비 중",
+    href: "https://sanda-mall-preview-1yc50p1w1-highland4.vercel.app/",
+    linkLabel: "개발 데모 보기 · 결제 불가",
     accent: "lime",
   },
   {
@@ -71,6 +77,8 @@ export const portfolio: PortfolioItem[] = [
     categories: ["digital"],
     status: "live",
     statusLabel: "운영 중",
+    href: "https://inf.run/4HLHM",
+    linkLabel: "인프런 대표 강의 보기",
     accent: "sky",
   },
   {

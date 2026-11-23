@@ -332,3 +332,61 @@ html{scroll-padding-top:67px}
 .footer-bottom{flex-direction:column;gap:8px;padding:18px 0;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* SANDA owned-service portfolio previews: genuine assets and verified product links */
+.brand-icon-highland{background:#202321}
+.actual-highland-small-mark{display:block;width:32px;height:32px;object-fit:contain}
+.brand-icon-large .actual-highland-small-mark{width:37px;height:37px}
+.actual-linkmarry{background:radial-gradient(ellipse at 50% 62%,#fff9fc 0%,#fce1ec 52%,#f4c9da 100%);display:flex;align-items:flex-end;justify-content:center}
+.actual-linkmarry:before{content:"";position:absolute;left:50%;bottom:-55px;transform:translateX(-50%);width:365px;height:365px;border-radius:50%;background:#fff5;filter:blur(40px)}
+.actual-linkmarry-phone{width:min(78%,340px);height:92%;position:relative;z-index:1;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 20px 20px #91607944)}
+.actual-label{position:absolute;left:22px;top:25px;font:800 10px "DM Sans","Noto Sans KR",sans-serif;letter-spacing:.13em;z-index:3}
+.actual-linkmarry .actual-label{color:#936a81}
+.actual-bottom-note{position:absolute;bottom:18px;left:18px;right:18px;text-align:center;font-size:9px;font-weight:750;letter-spacing:-.025em;z-index:3}
+.actual-linkmarry .actual-bottom-note{bottom:12px;left:auto;right:14px;border-radius:40px;color:#805874;background:#fff9;padding:7px 11px}
+.actual-highland{background:#242824;color:#f3eee3}
+.actual-highland-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% center}
+.actual-highland-shade{position:absolute;inset:0;background:linear-gradient(90deg,#161916cb 0%,#1f241f67 66%,#16191633 100%),linear-gradient(0deg,#121611bf 0%,transparent 65%)}
+.actual-highland-symbol{position:absolute;top:23px;left:23px;width:52px;height:52px;z-index:1;filter:drop-shadow(0 2px 6px #0009)}
+.actual-highland-tagline{position:absolute;z-index:2;left:24px;top:33%;right:24px;line-height:1.12;letter-spacing:-.045em;font:400 clamp(32px,3.3vw,49px)/1.14 Georgia,serif}
+.actual-highland-tagline em{color:#e6d3ae}
+.actual-highland-note{position:absolute;z-index:2;bottom:22px;left:24px;font:800 9px "DM Sans",sans-serif;letter-spacing:.18em;color:#e2cfab}
+.actual-commerce{background:linear-gradient(120deg,#f8f7f1,#e6e7db);color:#304033}
+.actual-commerce-title{position:absolute;z-index:2;left:18px;right:18px;top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.actual-commerce-title strong{font-size:15px;font-weight:850;letter-spacing:-.07em}
+.actual-commerce-title span{font-size:9px;font-weight:750;color:#677162}
+.actual-commerce-stage{position:absolute;top:55px;left:50%;width:440px;height:337px;transform:translateX(-50%);border-radius:12px;overflow:hidden;border:1px solid #d8ddd1;background:#f9faf5;box-shadow:0 17px 32px #4b56462d}
+.actual-commerce-stage:before{content:"SANDA MALL";position:absolute;inset:0;display:grid;place-items:center;color:#5d6655;font-size:34px;font-weight:800;opacity:.1}
+.actual-commerce-iframe{position:relative;z-index:1;display:block;width:960px;height:733px;transform:scale(.46);transform-origin:top left;border:0;background:transparent;pointer-events:none}
+.actual-commerce-note{position:absolute;bottom:0;left:0;right:0;z-index:3;background:#293a2b;color:#f5f4ee;padding:12px 10px;text-align:center;font-size:9px;font-weight:750}
+.actual-unpublished{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.actual-unpublished .actual-label{color:inherit}
+.actual-unpublished p{font-size:12px;font-weight:700;line-height:1.9;color:inherit;position:relative;z-index:2;margin:13px 0 0}
+.actual-mimo{background:radial-gradient(circle at 50% 45%,#f5eafe,#e0d2f4);color:#7c5ea5}
+.actual-mimo:before{content:"";height:260px;width:260px;border:1px solid #ffffffdb;border-radius:50%;transform:rotate(35deg) scaleY(.54);position:absolute;top:20%}
+.actual-mimo-wordmark{font:400 95px Georgia,serif;letter-spacing:-.09em;color:#745995;z-index:2;position:relative}
+.actual-mimo-wordmark span{position:absolute;color:#b18cdc;font:normal 26px sans-serif;right:-28px;top:4px}
+.actual-mimo .actual-bottom-note{color:#806f93}
+.actual-education{background:#c8dbe8;color:#3e5365}
+.actual-edu-card{transform:rotate(-5deg);width:71%;height:235px;padding:26px;background:#23373d;border-radius:10px;box-shadow:12px 14px 0 #7599b56b;display:flex;flex-direction:column;justify-content:space-between;color:#dcedeb;text-align:left}
+.actual-edu-card strong{font:400 39px/1.12 "DM Sans",sans-serif;letter-spacing:-.07em}
+.actual-edu-card strong em{font-style:normal;color:#a3deb6}
+.actual-edu-card>span{font:700 9px "DM Sans",sans-serif;letter-spacing:.14em;color:#a8bcbb}
+.actual-education .actual-bottom-note{color:#455c69}
+.actual-stay{background:linear-gradient(130deg,#e5d8c8,#c9b59f);color:#775f47}
+.actual-stay:before{content:"";width:65%;height:90%;position:absolute;bottom:0;border-radius:200px 200px 0 0;background:linear-gradient(150deg,#d1bdac,#b8a18c)}
+.actual-stay-title{font-size:72px;line-height:.91;letter-spacing:-.09em;color:#fff8ed;font-weight:900;text-shadow:0 5px 16px #6656413a;z-index:1}
+.actual-stay-title em{font-family:Georgia,serif;font-weight:400}
+.actual-stay .actual-bottom-note{color:#755d47}
+.featured-visit{line-height:1.5;gap:8px;min-width:0;flex-wrap:wrap;word-break:keep-all}
+.business-footnote{line-height:1.9;max-width:970px}
+@media(max-width:600px){
+ .actual-highland-tagline{font-size:35px}
+ .actual-commerce-stage{top:53px}
+ .actual-mimo-wordmark{font-size:79px}
+ .actual-stay-title{font-size:62px}
+ .actual-linkmarry-phone{width:69%;height:91%}
+ .actual-unpublished .actual-bottom-note{font-size:9px}
+ .actual-commerce-note{font-size:8px}
+}
