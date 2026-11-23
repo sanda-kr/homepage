@@ -10,6 +10,11 @@
 - [x] Project status labels, active external links, no fabricated testimonials
 - [x] Brand-specific Open Graph, sitemap, robots, 404 and keyboard navigation
 
+## CI runner / build visibility
+
+- [ ] Resolve GitHub Actions runner allocation: automatic runs failed with zero steps and no assigned runner; manual workflow is retained for later use
+- [x] Vercel build performs TypeScript and Next.js compilation with successful deployment
+
 ## Manual verification before public marketing
 
 - [ ] Inspect visually at 375, 390, 768, 1024 and 1440 pixels in a browser

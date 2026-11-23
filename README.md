@@ -40,3 +40,5 @@ Review docs/release-checklist.md. The SANDA name is used as a brand; do not add 
 incorporation data, registered office, or representative details. The contact mail is currently
 a temporary existing Linkmarry operations mailbox.
 Commercial production use requires checking Vercel plan eligibility; no paid-plan change is automatic.
+
+GitHub Actions remains manual-only because automatic runs in this private repository currently fail before step execution, with no allocated runner. Vercel's successful production build is the deployed quality gate until runner access is restored.
