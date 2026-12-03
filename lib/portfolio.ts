@@ -35,7 +35,7 @@ export const businessAreas: BusinessArea[] = [
     english: "TECHNOLOGY & PLATFORMS",
     description: "웹·모바일 제품과 AI 서비스, 온라인 플랫폼을 기획하고 개발합니다. 사람들의 필요를 기술로 구현하고, 사용 경험을 개선합니다.",
     focus: ["소프트웨어·SaaS", "AI 서비스", "온라인 플랫폼"],
-    brandIds: ["linkmarry", "highland", "mimo"],
+    brandIds: ["linkmarry", "highland", "mimo", "damsojeong", "mandeulbom", "routeone"],
   },
   {
     id: "commerce",
@@ -49,9 +49,9 @@ export const businessAreas: BusinessArea[] = [
     id: "education",
     name: "교육·콘텐츠",
     english: "EDUCATION & CONTENT",
-    description: "개발 실무를 온라인 교육과 디지털 콘텐츠로 전합니다. AI 활용 등 새로운 주제로 확장하며, 배운 내용을 실제 문제 해결에 연결합니다.",
-    focus: ["개발 실무 교육", "AI 활용 콘텐츠", "온라인 강의"],
-    brandIds: ["education"],
+    description: "온라인 교육, 신상품 매거진, 영상 콘텐츠를 통해 지식과 새로운 이야기를 전합니다.",
+    focus: ["개발 실무 교육", "디지털 매거진", "영상 콘텐츠"],
+    brandIds: ["education", "newzip", "media"],
   },
 ];
 
@@ -143,5 +143,89 @@ export const portfolio: PortfolioItem[] = [
     status: "building",
     statusLabel: "프로젝트 소개",
     accent: "sand",
+  },
+  {
+    "id": "newzip",
+    "name": "NEWZIP",
+    "shortName": "뉴집",
+    "summary": "새로운 상품과 일상을 발견하는 매거진",
+    "division": "education",
+    "eyebrow": "LIFESTYLE MEDIA",
+    "headline": "새로운 발견,\n일상의 작은 즐거움.",
+    "description": "편의점·카페·생활·뷰티 신상품을 소개하는 인스타그램 매거진입니다.",
+    "status": "live",
+    "statusLabel": "콘텐츠 운영 중",
+    "accent": "lime",
+    "categories": [
+      "education"
+    ]
+  },
+  {
+    "id": "media",
+    "name": "SANDA Media",
+    "shortName": "미디어·영상 콘텐츠",
+    "summary": "이야기를 영상으로 전하는 미디어",
+    "division": "education",
+    "eyebrow": "VIDEO & STORYTELLING",
+    "headline": "이야기를 발견하고,\n영상으로 전합니다.",
+    "description": "유튜브 채널 ‘소피아의 발견’을 중심으로 영상 콘텐츠를 기획하고 제작합니다.",
+    "status": "live",
+    "statusLabel": "채널 운영 중",
+    "accent": "sky",
+    "categories": [
+      "education"
+    ]
+  },
+  {
+    "id": "damsojeong",
+    "name": "담소정",
+    "shortName": "AI 캐릭터 대화",
+    "summary": "취향과 이야기를 나누는 AI 캐릭터",
+    "division": "digital",
+    "eyebrow": "AI CHARACTER EXPERIENCE",
+    "headline": "이야기하고 싶은 순간,\n담소정에서.",
+    "description": "한국어 AI 캐릭터와 취미와 일상을 이야기하며 다양한 가상의 대화 상황을 경험하는 서비스입니다.",
+    "status": "building",
+    "statusLabel": "무료 체험 공개 · 유료 준비 중",
+    "href": "https://damsojeong.vercel.app",
+    "linkLabel": "무료 체험 살펴보기",
+    "accent": "lavender",
+    "categories": [
+      "digital"
+    ]
+  },
+  {
+    "id": "mandeulbom",
+    "name": "만들봄",
+    "shortName": "AI 영상 작업실",
+    "summary": "사진과 이야기로 만드는 나만의 영상",
+    "division": "digital",
+    "eyebrow": "AI CREATIVE STUDIO",
+    "headline": "사진 한 장에서,\n새로운 이야기가 피어납니다.",
+    "description": "사진과 한국어 자막으로 짧은 영상을 만들고 공유하는 작업실입니다. AI 영상 제작 기능은 준비 중입니다.",
+    "status": "building",
+    "statusLabel": "무료 영상 체험 공개 · 유료 준비 중",
+    "href": "https://mandeulbom.vercel.app",
+    "linkLabel": "무료 영상 체험",
+    "accent": "peach",
+    "categories": [
+      "digital"
+    ]
+  },
+  {
+    "id": "routeone",
+    "name": "RouteOne",
+    "shortName": "AI API 게이트웨이",
+    "summary": "하나의 API로 연결하는 AI 개발 환경",
+    "division": "digital",
+    "eyebrow": "AI INFRASTRUCTURE",
+    "headline": "One API.\nEvery Model.",
+    "description": "개인 개발자와 팀을 위한 AI API 게이트웨이입니다. 모델 연결과 사용량·예산·팀 권한을 하나의 개발 환경에서 관리하는 제품을 개발 중입니다.",
+    "status": "building",
+    "statusLabel": "개발·데모 단계",
+    "accent": "charcoal",
+    "categories": [
+      "digital"
+    ]
   },
 ];
