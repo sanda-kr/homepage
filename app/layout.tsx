@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "SANDA — 일상을 더 나은 경험으로",
   description:
-    "SANDA는 기술과 서비스로 더 나은 일상을 만듭니다. Linkmarry, Highland, MIMO, SANDA Commerce, Education, Stay의 이야기를 만나보세요.",
+    "SANDA는 기술과 서비스로 더 나은 일상을 만듭니다. Linkmarry, Highland, MIMO, SANDA Connect, Education, Stay의 이야기를 만나보세요.",
   applicationName: "SANDA",
   keywords: ["SANDA", "산다", "링크메리", "Linkmarry", "Highland", "MIMO", "프로덕트 스튜디오", "커머스"],
   metadataBase: new URL("https://sanda-kr.github.io/homepage"),
@@ -32,7 +32,7 @@ const schema = {
   name: "SANDA",
   url: "https://sanda-kr.github.io/homepage/",
   description: "기술과 서비스로 일상의 경험을 만드는 독립 프로덕트 스튜디오",
-  sameAs: ["https://www.linkmarry.com/"],
+  email: "official.sanda.kr@gmail.com",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
