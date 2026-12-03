@@ -25,17 +25,12 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
         <span className="actual-label">MIMO / EXPERIENCE</span>
         <div className="actual-mimo-wordmark">mimo<span>♥</span></div>
         <p>서로를 알아가는 새로운 경험</p>
-        <span className="actual-bottom-note">실제 서비스 화면 공개 준비 중</span>
+        <span className="actual-bottom-note">서비스 출시 준비 중</span>
       </div>;
     case "commerce":
       return <div className="stage-art actual-commerce">
-        <div className="actual-commerce-title"><strong>SANDA MALL</strong><span>실제 개발 프리뷰</span></div>
-        <div className="actual-commerce-stage">
-          <iframe src="https://sanda-mall-preview-1yc50p1w1-highland4.vercel.app/"
-            className="actual-commerce-iframe" title="SANDA 몰 개발 프리뷰 · 실제 결제 불가"
-            loading="lazy" tabIndex={-1}/>
-        </div>
-        <span className="actual-commerce-note">SANDA 몰 개발 데모 · 실결제 불가</span>
+        <div className="actual-commerce-title"><strong>SANDA CONNECT</strong><span>COMMERCE & CURATION</span></div>
+        <div className="actual-commerce-stage" style={{display:"grid",placeItems:"center",background:"#e6efdb",color:"#243e2b",textAlign:"center",padding:24}}><div><strong style={{fontSize:"clamp(24px,4vw,48px)",letterSpacing:"-0.04em"}}>SANDA CONNECT</strong><p>좋은 상품과 사람을 잇는 커머스.</p></div></div><span className="actual-commerce-note">서비스 출시 준비 중</span>
       </div>;
     case "education":
       return <div className="stage-art actual-unpublished actual-education">
@@ -44,14 +39,14 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
           <strong>Learn.<br/>Build.<br/><em>Repeat.</em></strong>
           <span>SPRING · KOTLIN · BACKEND</span>
         </div>
-        <span className="actual-bottom-note">실제 인프런 강의 연결 · 강의 이미지 미확보</span>
+        <span className="actual-bottom-note">ONLINE LEARNING</span>
       </div>;
     default:
       return <div className="stage-art actual-unpublished actual-stay">
         <span className="actual-label">SANDA / HOSPITALITY</span>
         <div className="actual-stay-title">SANDA<br/><em>STAY</em></div>
         <p>머무는 시간을 더 편안하게</p>
-        <span className="actual-bottom-note">실제 숙소 이미지와 예약 링크 연결 준비 중</span>
+        <span className="actual-bottom-note">HOSPITALITY</span>
       </div>;
   }
 }
