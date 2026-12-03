@@ -19,7 +19,7 @@ The company website presents three core areas. These are communication categorie
 | Core area | Focus | Brands |
 | --- | --- | --- |
 | 디지털 제품·플랫폼 | Software, SaaS, AI services, and online platforms | Linkmarry, HIGHLAND, MIMO |
-| 커머스·유통 | Product curation, group purchases, and online distribution | SANDA Commerce |
+| 커머스·유통 | Product curation, group purchases, and online distribution | SANDA Connect |
 | 교육·콘텐츠 | Software development education and digital learning content | SANDA Education |
 
 SANDA Stay remains a related lifestyle project with its existing detail URL. It is not counted as a confirmed operating hospitality business. RouteOne is not added to the public portfolio in this revision because its public positioning and launch state were not verified from its repository. AI remains within the digital business description.
@@ -42,11 +42,11 @@ The internal `status` enum remains `live | building` for compatibility. Show `st
 | `linkmarry` | Linkmarry · 링크메리 | 서비스 공개 |
 | `highland` | HIGHLAND · 하이랜드 | 출시 준비 중 |
 | `mimo` | MIMO · 미모 | 개발 중 |
-| `commerce` | SANDA Commerce · 커머스·유통 | 준비 중 |
+| `commerce` | SANDA Connect · 커머스·유통 | 준비 중 |
 | `education` | SANDA Education | 콘텐츠 공개 |
 | `stay` | SANDA Stay | 프로젝트 소개 |
 
-The `commerce` route and the existing SANDA Commerce public name are retained. Keep the scope broad enough for different product categories and online distribution models. SANDA Mall is a development channel, not an additional public operating brand. Do not replace the public brand name with an initiative nickname until the owner explicitly approves it.
+The `commerce` route and the existing SANDA Connect public name are retained. Keep the scope broad enough for different product categories and online distribution models. SANDA Mall is a development channel, not an additional public operating brand. Do not replace the public brand name with an initiative nickname until the owner explicitly approves it.
 
 ## Editorial rules
 

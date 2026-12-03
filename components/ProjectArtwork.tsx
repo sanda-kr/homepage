@@ -26,7 +26,7 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
     case "commerce":
       return <div className="project-art art-commerce">
         <span className="art-label">CURATED FOR EVERYDAY</span><div className="commerce-shapes" aria-hidden="true"><span /><span /><span /></div>
-        <span className="commerce-art-title">Good things.<br /><em>Better days.</em></span><span className="art-caption">SANDA · COMMERCE</span>
+        <span className="commerce-art-title">Good things.<br /><em>Better days.</em></span><span className="art-caption">SANDA CONNECT</span>
       </div>;
     case "education":
       return <div className="project-art art-education">

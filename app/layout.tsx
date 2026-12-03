@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "SANDA INC(주식회사 산다)는 디지털 플랫폼, 커머스, 교육과 콘텐츠를 통해 더 나은 일상을 만듭니다. 회사소개, 사업영역, 브랜드 및 전자공고를 확인하세요.",
   applicationName: COMPANY_NAME,
-  keywords: ["SANDA INC", "주식회사 산다", "산다", "링크메리", "Linkmarry", "HIGHLAND", "MIMO", "SANDA Commerce", "SaaS", "커머스"],
+  keywords: ["SANDA INC", "주식회사 산다", "산다", "링크메리", "Linkmarry", "HIGHLAND", "MIMO", "SANDA Connect", "SaaS", "커머스"],
   metadataBase: new URL(SITE_URL + "/"),
   alternates: { canonical: absoluteUrl("/") },
   openGraph: {

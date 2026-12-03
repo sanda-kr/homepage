@@ -102,7 +102,7 @@ export const portfolio: PortfolioItem[] = [
   },
   {
     id: "commerce",
-    name: "SANDA Commerce",
+    name: "SANDA Connect",
     shortName: "커머스·유통",
     summary: "다양한 상품을 연결하는 온라인 유통",
     division: "commerce",
