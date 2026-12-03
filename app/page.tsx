@@ -1,190 +1,78 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import ProjectArtwork from "@/components/ProjectArtwork";
-import {
-  ArrowDown, ArrowRight, ArrowUpRight, BookOpenText,
-  Compass, Heart, House, Layers3, Mail, Menu,
-  ShoppingBag, Sparkles, X,
-} from "lucide-react";
-import { CONTACT_EMAIL, portfolio, type PortfolioCategory, type PortfolioItem } from "@/lib/portfolio";
-
-type Filter = "all" | PortfolioCategory;
-
-const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "전체" },
-  { id: "lifestyle", label: "라이프스타일" },
-  { id: "digital", label: "디지털 · 교육" },
-  { id: "commerce", label: "커머스" },
-];
-
-function Brand({ light = false }: { light?: boolean }) {
-  return <a className={"brand-word" + (light ? " brand-light" : "")} href="#top" aria-label="SANDA 홈페이지 상단으로">SANDA<span>.</span></a>;
-}
-
-function BrandIcon({ id, size = "regular" }: { id: string; size?: "regular" | "large" }) {
-  const cn = "brand-icon brand-icon-" + id + (size === "large" ? " brand-icon-large" : "");
-  switch (id) {
-    case "linkmarry": return <span className={cn}><Heart size={size === "large" ? 27 : 21} fill="currentColor" strokeWidth={1.7} /></span>;
-    case "highland": return <span className={cn}><img className="actual-highland-small-mark" src={ (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/showcase/highland-monogram.svg" } alt="" /></span>;
-    case "mimo": return <span className={cn}><span className="mimo-mark">M</span></span>;
-    case "commerce": return <span className={cn}><ShoppingBag size={size === "large" ? 26 : 21} fill="currentColor" strokeWidth={1.7} /></span>;
-    case "education": return <span className={cn}><BookOpenText size={size === "large" ? 29 : 22} fill="currentColor" strokeWidth={1.6} /></span>;
-    default: return <span className={cn}><House size={size === "large" ? 29 : 23} fill="currentColor" strokeWidth={1.8} /></span>;
-  }
-}
+import { ArrowDown, ArrowRight, ArrowUpRight, Layers3, ScanLine, Sparkles } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import BrandGlyph from "@/components/BrandGlyph";
+import PortfolioExplorer from "@/components/PortfolioExplorer";
+import ContactBanner from "@/components/ContactBanner";
+import { businessAreas, portfolio } from "@/lib/portfolio";
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeFilter, setActiveFilter] = useState<Filter>("all");
-  const [selectedId, setSelectedId] = useState("linkmarry");
-
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, []);
-
-  const visibleProjects = portfolio.filter(p => activeFilter === "all" || p.categories.includes(activeFilter));
-  const selectedProject = visibleProjects.find(p => p.id === selectedId) ?? visibleProjects[0];
-  const liveCount = portfolio.filter(p => p.status === "live").length;
-  const buildingCount = portfolio.length - liveCount;
-  const emailLink = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("[SANDA] 제휴 및 협업 문의");
-
-  const changeFilter = (value: Filter) => {
-    setActiveFilter(value);
-    const first = portfolio.find(p => value === "all" || p.categories.includes(value));
-    if (first) setSelectedId(first.id);
-  };
-
   return <>
-    <a className="skip-link" href="#business">사업 소개로 바로가기</a>
-    <div id="top" />
-    <header className="header">
-      <div className="shell header-inner">
-        <Brand light />
-        <nav id="main-navigation" className={"nav-links" + (menuOpen ? " nav-open" : "")} aria-label="주 메뉴">
-          <a onClick={() => setMenuOpen(false)} href="#business">사업 소개</a>
-          <a onClick={() => setMenuOpen(false)} href="#about">회사 소개</a>
-          <a onClick={() => setMenuOpen(false)} href="#approach">우리의 방식</a>
-          <Link onClick={() => setMenuOpen(false)} href="/notices">전자공고</Link><a onClick={() => setMenuOpen(false)} href="#contact">문의</a>
-        </nav>
-        <a className="header-cta" href="#contact">문의하기 <ArrowRight size={16}/></a>
-        <button type="button" className="menu-button" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-controls="main-navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={23}/>:<Menu size={23}/>}</button>
-      </div>
-    </header>
-
-    <main>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-aurora" aria-hidden="true"><div className="aurora-main"/><div className="aurora-shadow"/><div className="aurora-edge"/></div>
+    <SiteHeader />
+    <main id="main-content">
+      <section className="hero" aria-labelledby="hero-heading">
+        <div className="hero-aurora" aria-hidden="true"><div className="aurora-main" /><div className="aurora-shadow" /><div className="aurora-edge" /></div>
         <div className="shell hero-body">
           <div className="hero-copy">
-            <div className="hero-studio-mark"><span className="studio-mark-pulse" /> INDEPENDENT PRODUCT STUDIO <span>·</span> DIGITAL & BEYOND</div>
-            <p className="hero-kicker">라이프스타일을 더 나은 경험으로</p>
-            <h1 id="hero-title">일상의 중요한 순간을<br /><span>더 쉽고, 더 특별하게.</span></h1>
-            <p className="hero-description">SANDA는 사람들의 삶에 가까운 문제를 발견하고,<br/>기술과 서비스로 더 나은 일상을 만드는<br className="optional-break"/> 프로덕트 스튜디오입니다.</p>
-            <div className="hero-action-row"><a className="pill-button hero-button" href="#business">우리의 사업 보기 <ArrowRight size={19}/></a><a className="hero-secondary-link" href="#about">우리에 대해 알아보기 <ArrowUpRight size={17}/></a></div>
-          </div>
-          <a className="hero-scroll" href="#business"><ArrowDown size={17}/> EXPLORE SANDA</a>
-        </div>
-        <div className="hero-watermark" aria-hidden="true">SANDA / STUDIO</div>
-        <div className="shell brand-line-wrap">
-          <div className="hero-brands" aria-label="SANDA 브랜드">
-            {portfolio.map(p=><a href={"#business"} key={p.id} onClick={()=>{setActiveFilter("all");setSelectedId(p.id)}} className="hero-brand">
-              <BrandIcon id={p.id} size="large"/>
-              <strong>{p.name}</strong>
-              <span>{p.id==="linkmarry"?"결혼을 더 기억하게":p.id==="highland"?"의미 있는 관계":p.id==="mimo"?"함께하는 새로운 경험":p.id==="commerce"?"좋은 상품의 연결":p.id==="education"?"배움을 더 가까이":"머무는 공간까지"}</span>
-            </a>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="business-section light-section" id="business" aria-labelledby="business-title">
-        <div className="shell">
-          <div className="section-head">
-            <div><p className="overline">OUR BUSINESS</p><h2 id="business-title">우리의 사업<span className="mint-period">.</span></h2><p className="section-description">SANDA가 만들고 운영하는 다양한 서비스들을 만나보세요.<br/>일상과 가까운 여러 영역에서, 더 나은 경험을 만들어가고 있습니다.</p></div>
-            <span className="section-number">01 / OUR WORK</span>
-          </div>
-
-          <div className="filter-tabs" role="group" aria-label="사업 분야 필터">
-            {filters.map(f=><button key={f.id} type="button" className={"filter-tab"+(activeFilter===f.id?" is-active":"")} aria-pressed={activeFilter===f.id} onClick={()=>changeFilter(f.id)}>{f.label}</button>)}
-          </div>
-
-          <div className="business-layout">
-            <div className="business-list" aria-label="사업 선택">
-              {visibleProjects.map(p=><button type="button" key={p.id} className={"business-tile"+(selectedProject.id===p.id?" business-tile-selected":"")} aria-pressed={selectedProject.id===p.id} onClick={()=>setSelectedId(p.id)}>
-                <BrandIcon id={p.id}/><span className="tile-text"><strong>{p.name}</strong><small>{p.id==="linkmarry"?"결혼을 더 특별하게":p.id==="highland"?"깊이 있는 관계를 위해":p.id==="mimo"?"함께 알아가는 우리":p.id==="commerce"?"산지부터 일상까지":p.id==="education"?"실무를 배우는 경험":"더 편안한 머무름"}</small></span>
-                <span className="tile-arrow" aria-hidden="true"><ArrowUpRight size={17}/></span>
-              </button>)}
-              <div className="business-list-note"><Sparkles size={18}/><span>서로 다른 사업, 하나의 지향점.<br/><strong>더 좋은 일상을 만드는 경험.</strong></span></div>
-            </div>
-
-            <article className="featured-project" aria-live="polite">
-              <ProjectArtwork item={selectedProject} />
-              <div className="featured-copy">
-                <div className="featured-top"><span className="project-eyebrow">{selectedProject.eyebrow}</span><span className={"project-status "+(selectedProject.status==="live"?"status-live":"status-building")}><span className="tiny-dot"/>{selectedProject.statusLabel}</span></div>
-                <h3>{selectedProject.name}</h3>
-                <p className="featured-headline">{selectedProject.headline}</p>
-                <p className="featured-description">{selectedProject.description}</p>
-                <div className="featured-bottom">
-                  <Link className="featured-story-link" href={"/projects/" + selectedProject.id}>브랜드 이야기 <ArrowRight size={16}/></Link>
-                  {selectedProject.href?<a href={selectedProject.href} target="_blank" rel="noopener noreferrer" className="featured-visit">{selectedProject.linkLabel ?? "서비스 방문하기"} <ArrowUpRight size={17}/></a>:<span className="featured-pending"><Sparkles size={16}/> 실제 서비스 주소 공개 준비 중</span>}
-                  <span className="featured-index">{String(portfolio.indexOf(selectedProject)+1).padStart(2,"0")} / {String(portfolio.length).padStart(2,"0")}</span>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div className="business-footnote">※ 링크메리·하이랜드는 각 서비스의 실제 공개 브랜드 자산을 사용합니다. SANDA 몰은 결제가 불가능한 개발 데모이며, MIMO·Education·Stay는 확인되지 않은 화면을 실제 화면처럼 표시하지 않습니다.</div>
-        </div>
-      </section>
-
-      <section className="editorial-bridge" aria-labelledby="bridge-title">
-        <div className="shell editorial-bridge-inner">
-          <span className="editorial-index">SANDA — WHY WE BUILD</span>
-          <h2 id="bridge-title">하나의 분야에 머무르지 않는 이유.<br/><em>더 좋은 일상은 어디에나 있으니까.</em></h2>
-          <Link className="editorial-cta" href="/projects/linkmarry">우리가 만든 첫 번째 경험 보기 <ArrowUpRight size={18}/></Link>
-        </div>
-      </section>
-
-      <section className="about-section" id="about" aria-labelledby="about-title">
-        <div className="shell about-inner">
-          <div className="about-copy"><p className="overline">ABOUT SANDA</p><h2 id="about-title">SANDA는<br/>일상을 더 나은 경험으로 만드는<br/>프로덕트 스튜디오입니다.</h2><p className="about-statement">사람들이 정말 좋아하고 오래 기억할 서비스를 만듭니다.</p><p className="about-text">우리는 사람들의 삶에 가까운 문제를 발견하고, 기술과 서비스로 실질적인 가치를 만들어냅니다. 결혼, 관계, 경험, 커머스, 교육, 숙박까지 — 서로 다른 분야지만 “이 경험을 더 좋게 만들 수 없을까?”라는 하나의 질문에서 시작합니다.</p><a href="#approach" className="inline-link">우리가 일하는 방식 <ArrowUpRight size={18}/></a></div>
-          <div className="about-panel">
-            <div className="about-art" aria-hidden="true"><div className="about-abstract about-block-a"/><div className="about-abstract about-block-b"/><div className="about-abstract about-block-c"/><span>S<span className="about-symbol">✳</span></span></div>
-            <div className="about-stats">
-              <div><strong>{portfolio.length}<small>개</small></strong><span>소개하는 사업</span></div>
-              <div><strong>{liveCount}<small>개</small></strong><span>운영 중인 사업</span></div>
-              <div><strong>{buildingCount}<small>개</small></strong><span>준비·개발 중</span></div>
+            <p className="hero-eyebrow"><span /> SANDA INC <i /> 주식회사 산다</p>
+            <h1 id="hero-heading">일상의 중요한 순간을<br /><span>더 쉽고, 더 특별하게.</span></h1>
+            <p className="hero-description">소프트웨어와 커머스, 콘텐츠를 연결해<br />일상에 필요한 제품과 서비스를 만듭니다.</p>
+            <div className="hero-actions">
+              <Link className="button button-white" href="/business/">사업영역 살펴보기 <ArrowRight size={20} aria-hidden="true" /></Link>
+              <Link className="hero-about-link" href="/about/">회사소개 <ArrowUpRight size={19} aria-hidden="true" /></Link>
             </div>
           </div>
+          <span className="hero-watermark" aria-hidden="true">SANDA INC</span>
+          <a className="hero-scroll" href="#business"><ArrowDown size={16} aria-hidden="true" /> EXPLORE SANDA</a>
+        </div>
+        <div className="shell hero-brand-strip" aria-label="SANDA 브랜드">
+          {portfolio.map((item) => <Link className="hero-brand" href={`/projects/${item.id}/`} key={item.id}>
+            <BrandGlyph id={item.id} /><span><strong>{item.name}</strong><small>{item.shortName}</small></span>
+          </Link>)}
         </div>
       </section>
-
-      <section className="approach-section" id="approach" aria-labelledby="approach-title">
+      <section id="business" className="section business-overview" aria-labelledby="business-heading">
         <div className="shell">
-          <div className="approach-top"><div><p className="overline">OUR APPROACH</p><h2 id="approach-title">사람의 일상을 깊이 이해하고,<br/>지속 가능한 서비스로 해결합니다.</h2></div><span className="approach-deco">✳</span></div>
-          <div className="approach-grid">
-            <div className="approach-item"><span className="approach-icon"><Compass size={30}/></span><span className="approach-num">01 — DISCOVER</span><h3>실제 문제에서 출발해요</h3><p>사람들이 일상에서 겪는 불편과 니즈를 직접 찾고, 경험으로 해결합니다.</p></div>
-            <div className="approach-item"><span className="approach-icon"><Layers3 size={30}/></span><span className="approach-num">02 — BUILD</span><h3>빠르게 시도하고, 개선해요</h3><p>작게 시작해 빠르게 검증하고, 사용자 피드백으로 더 나은 경험을 만듭니다.</p></div>
-            <div className="approach-item"><span className="approach-icon"><Heart size={30}/></span><span className="approach-num">03 — OPERATE</span><h3>오래 사랑받는 서비스를 만들어요</h3><p>단기적인 성과보다, 시간이 지나도 계속 쓰이는 서비스를 지향합니다.</p></div>
+          <div className="section-heading">
+            <div><p className="eyebrow">OUR BUSINESS</p><h2 id="business-heading">다양한 사업,<br />하나의 지향점.</h2></div>
+            <div className="section-heading-aside"><p className="section-description">기술로 만들고, 연결로 넓히고, 콘텐츠로 전합니다.<br />서로 다른 사업이 더 나은 일상을 향합니다.</p><Link className="text-link" href="/business/">사업영역 전체 보기 <ArrowUpRight size={19} aria-hidden="true" /></Link></div>
+          </div>
+          <div className="business-area-grid">
+            {businessAreas.map((area, index) => <Link key={area.id} className="business-area" href={`/business/#${area.id}`}>
+              <div className="business-area-top"><span className="index-number">0{index + 1}</span>{index === 0 ? <Layers3 size={29} strokeWidth={1.3} aria-hidden="true" /> : index === 1 ? <ScanLine size={29} strokeWidth={1.3} aria-hidden="true" /> : <Sparkles size={29} strokeWidth={1.3} aria-hidden="true" />}</div>
+              <p className="eyebrow">{area.english}</p><h3>{area.name}</h3><p>{area.description}</p>
+              <div className="business-area-bottom"><span>{area.focus.slice(0, 2).join(" · ")}</span><ArrowUpRight size={23} aria-hidden="true" /></div>
+            </Link>)}
           </div>
         </div>
       </section>
-
-      <section className="contact-section" id="contact" aria-labelledby="contact-title">
-        <div className="shell contact-inner">
-          <div className="contact-orbit orbit-one"/><div className="contact-orbit orbit-two"/>
-          <div className="contact-content"><p className="overline">CONTACT</p><h2 id="contact-title">함께 만들어가요<span className="mint-period">.</span></h2><p>사업 제휴, 협업, 새로운 제안까지.<br/>다양한 이야기를 언제든지 환영합니다.</p><a className="contact-button" href={emailLink}><Mail size={19}/> 문의 메일 보내기 <ArrowRight size={20}/></a><span className="contact-address">{CONTACT_EMAIL}</span></div>
+      <section id="brands" className="section brands-section" aria-labelledby="brands-heading">
+        <div className="shell">
+          <div className="section-heading"><div><p className="eyebrow">OUR BRANDS</p><h2 id="brands-heading">생각을 서비스로,<br />서비스를 일상으로.</h2></div><p className="section-description">각자의 분야에서 새로운 경험을 만들어가는<br />SANDA INC의 브랜드와 프로젝트를 소개합니다.</p></div>
+          <PortfolioExplorer />
         </div>
       </section>
+      <section className="section company-section" aria-labelledby="company-heading">
+        <div className="shell company-split">
+          <div className="company-visual" aria-hidden="true"><div className="company-orbit orbit-a" /><div className="company-orbit orbit-b" /><div className="company-orbit orbit-c" /><span>SANDA<small>BUILDING BETTER EVERYDAYS.</small></span></div>
+          <div className="company-copy"><p className="eyebrow">ABOUT SANDA INC</p><h2 id="company-heading">좋은 아이디어를,<br />오래 쓰이는 서비스로.</h2><p className="section-description">SANDA INC는 사람들의 일상 가까이에 있는 문제에서 출발합니다. 제품의 기획과 개발, 콘텐츠 제작, 서비스 운영을 연결하며 각각의 사업에 맞는 경험을 만들어갑니다.</p><Link className="text-link" href="/about/">SANDA INC 알아보기 <ArrowUpRight size={19} aria-hidden="true" /></Link></div>
+        </div>
+      </section>
+      <section className="section approach-section" aria-labelledby="approach-heading"><div className="shell">
+        <div className="section-heading"><div><p className="eyebrow">HOW WE WORK</p><h2 id="approach-heading">필요에서 시작해,<br />경험으로 완성합니다.</h2></div><span className="approach-star" aria-hidden="true">✳</span></div>
+        <div className="approach-grid">
+          <article><span className="eyebrow">01 · UNDERSTAND</span><h3>필요에서 시작합니다.</h3><p>사람들이 마주하는 불편을 살피고, 실제로 도움이 되는 해결책을 찾습니다.</p></article>
+          <article><span className="eyebrow">02 · BUILD</span><h3>직접 만들며 검증합니다.</h3><p>기획과 기술을 연결해 아이디어를 제품으로 구현하고, 사용자의 경험으로 확인합니다.</p></article>
+          <article><span className="eyebrow">03 · IMPROVE</span><h3>운영하며 완성합니다.</h3><p>작은 피드백을 다음 개선으로 이어가며, 오래 쓰일 수 있는 서비스를 만들어갑니다.</p></article>
+        </div>
+      </div></section>
+      <section className="notice-preview" aria-labelledby="notice-heading"><div className="shell notice-preview-inner">
+        <div><p className="eyebrow">CORPORATE NOTICES</p><h2 id="notice-heading">전자공고</h2></div><p>주식회사 산다의 공고를 확인하실 수 있습니다.</p>
+        <Link className="text-link" href="/notices/">공고 확인하기 <ArrowRight size={19} aria-hidden="true" /></Link>
+      </div></section>
+      <ContactBanner />
     </main>
-
-    <footer className="footer">
-      <div className="shell footer-inner"><div><Brand/><p>더 나은 일상을 위한 제품과 경험.<br/>우리는 계속 만들어갑니다.</p></div><nav aria-label="하단 메뉴"><a href="#business">사업 소개</a><a href="#about">회사 소개</a><a href="#approach">우리의 방식</a><Link href="/notices">전자공고</Link><a href="#contact">문의</a></nav></div>
-      <div className="shell footer-bottom"><span>© {new Date().getFullYear()} SANDA. All rights reserved.</span><span>BUILDING BETTER EVERYDAYS.</span></div>
-    </footer>
+    <SiteFooter />
   </>;
 }

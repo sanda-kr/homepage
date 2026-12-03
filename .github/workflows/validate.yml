@@ -1,14 +1,20 @@
-name: Validate website (manual)
+name: Validate website
 
-# GitHub Actions in this private repository is currently failing before checkout
-# with no assigned runner and zero executed steps. Vercel still runs Next.js
-# compilation, TypeScript and route generation on each push to main.
-# Trigger this manually after GitHub runner / billing availability is resolved.
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  NEXT_PUBLIC_BASE_PATH: /homepage
 
 jobs:
   verify:
@@ -18,9 +24,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
       - name: TypeScript
         run: npm run typecheck
-      - name: Production build
+      - name: Export website
         run: npm run build
+      - name: Verify exported routes and assets
+        run: npm run verify:static
