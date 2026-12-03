@@ -12,10 +12,10 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
       </div>;
     case "highland":
       return <div className="stage-art actual-highland">
-        <img className="actual-highland-photo" src="/showcase/highland-private-lounge.webp"
+        <img className="actual-highland-photo" src={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/showcase/highland-private-lounge.webp"}
           alt="HIGHLAND 공식 웹사이트에서 사용하는 프라이빗 라운지 브랜드 이미지" loading="lazy"/>
         <span className="actual-highland-shade" aria-hidden="true"/>
-        <img className="actual-highland-symbol" src="/showcase/highland-monogram.svg"
+        <img className="actual-highland-symbol" src={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/showcase/highland-monogram.svg"}
           alt="HIGHLAND 공식 모노그램" loading="lazy"/>
         <strong className="actual-highland-tagline">Not everyone.<br/><em>The right ones.</em></strong>
         <span className="actual-highland-note">HIGHLAND / ACTUAL BRAND ASSETS</span>
