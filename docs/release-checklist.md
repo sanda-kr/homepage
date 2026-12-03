@@ -1,36 +1,43 @@
-# SANDA release checklist
+# SANDA INC 홈페이지 릴리스 체크리스트
 
-## Verified by deployment
+이 문서는 운영 기준입니다. 체크리스트 자체가 배포 성공의 증거는 아닙니다. 실제 결과는 해당 커밋의 GitHub Actions와 공개 페이지에서 확인합니다.
 
-- [x] GitHub repository linked to Vercel production branch main
-- [x] Homepage and 6 individually rendered project pages
-- [x] TypeScript and Next.js production build
-- [x] Real Linkmarry image paths and source-owned HIGHLAND visual assets
-- [x] SANDA Commerce iframe clearly labeled development demo, not purchase-ready
-- [x] Project status labels, active external links, no fabricated testimonials
-- [x] Brand-specific Open Graph, sitemap, robots, 404 and keyboard navigation
+## 회사와 콘텐츠
 
-## CI runner / build visibility
+- 회사 표기는 SANDA INC / 주식회사 산다로 통일한다.
+- 공식 연락처는 lib/site.ts의 official.sanda.kr@gmail.com을 사용한다.
+- 커머스는 다양한 상품과 온라인 유통을 다룰 수 있도록 설명한다.
+- 서비스 공개·개발·준비·프로젝트 소개 상태를 구분한다.
+- 기존 프로젝트 URL은 유지하고, 새 공개 브랜드명은 확정된 경우에만 바꾼다.
+- 가상의 연혁, 임직원 수, 고객 수, 순위, 실적, 인증, 파트너를 추가하지 않는다.
+- 본점·대표자 주소, 개인사 등 공개가 승인되지 않은 정보는 게시하지 않는다.
+- 전자공고의 빈 목록은 사실에 맞는 빈 상태로 보여준다. 시험 게시물을 공고처럼 올리지 않는다.
 
-- [ ] Resolve GitHub Actions runner allocation: automatic runs failed with zero steps and no assigned runner; manual workflow is retained for later use
-- [x] Vercel build performs TypeScript and Next.js compilation with successful deployment
+## 디자인과 접근성
 
-## Manual verification before public marketing
+- 기존 짙은 배경과 보라색 곡선의 정체성, 밝고 넓은 본문 구성을 유지한다.
+- 모바일·태블릿·데스크톱에서 잘림과 가로 스크롤, 메뉴 겹침을 확인한다.
+- 키보드로 메뉴·브랜드 필터·문의 주제를 조작하고, Escape로 모바일 메뉴를 닫았을 때 메뉴 버튼으로 초점이 돌아오는지 확인한다.
+- 본문 바로가기, 제목 계층, 폼·버튼 이름, 새 창 안내, 포커스 테두리를 유지한다.
+- 장식 이미지는 빈 대체 텍스트 또는 aria-hidden을 사용한다.
+- 개발 프리뷰, 잠긴 iframe, 내부 제작 메모를 방문자 화면에 노출하지 않는다.
+- reduced-motion 환경에서 불필요한 전환을 끈다.
 
-- [ ] Inspect visually at 375, 390, 768, 1024 and 1440 pixels in a browser
-- [ ] Confirm no overflow, clipped text, unexpected layout shift or inaccessible controls
-- [ ] Confirm external Linkmarry images load from public site with browser anti-hotlink protections
-- [ ] Confirm SANDA Commerce allows embedding in the project card, or use a source-owned screenshot
-- [ ] Replace MIMO/Education/Stay identity compositions with official real-life screenshots when available
-- [ ] Verify official SANDA corporate/legal details before publishing a legal footer
-- [ ] Replace the shared Linkmarry mailbox with the approved SANDA company address
-- [ ] Register/connect official domain; update SEO URLs and recheck indexing
-- [ ] Review Vercel commercial plan and deployment-protection configuration before public launch
-- [ ] Complete full keyboard/screen reader pass and verify links on physical mobile devices
+## 기능과 정적 내보내기
 
-## Editorial principles
+- npm ci, npm run typecheck를 통과한다.
+- NEXT_PUBLIC_BASE_PATH=/homepage npm run build를 통과한다.
+- 같은 환경 변수로 npm run verify:static를 통과한다.
+- 주요 11개 페이지, 404, 공개 이미지·CSS·JS 경로를 확인한다.
+- 브랜드 필터와 브랜드 선택이 올바른 소개로 바뀌는지 확인한다.
+- 문의 주제에 따라 mailto 제목이 바뀌고 주소 복사가 동작하는지 확인한다. 실제 이메일은 별도 사용자 행동 없이 보내지 않는다.
+- 프로젝트 공식 링크가 실제 외부 서비스로 향하는지 확인한다.
+- canonical, Open Graph URL, sitemap, robots가 GitHub Pages 공식 주소를 가리키는지 확인한다.
+- 공유 이미지 .png가 1200×630 이미지로 렌더링되고 공개 호스트에서 image/png로 응답하는지 확인한다.
 
-- No fake product screenshots, unsupported customer counts, invented reviews or launch claims
-- Mark demo and unreleased services transparently
-- Do not link private admin panels or expose customer information
-- Keep images lightweight, and avoid unnecessary external scripts
+## 배포
+
+- Pull request 검증을 통과한 커밋을 main에 반영한다.
+- GitHub Actions의 Deploy GitHub Pages가 성공할 때까지 확인한다.
+- https://sanda-kr.github.io/homepage/ 에서 최신 회사명·이메일과 주요 경로를 확인한다.
+- Vercel의 git.deploymentEnabled:false 설정은 자동 Git 배포 비활성화이며, 프로젝트 삭제나 연결 해제와 혼동해 보고하지 않는다.

@@ -1,25 +1,92 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-export const metadata: Metadata = { title: "전자공고 | SANDA", description: "SANDA의 공식 공고 및 공시 안내", alternates: { canonical: "/notices" } };
+import { ArrowUpRight, FileText } from "lucide-react";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { absoluteUrl, COMPANY_LEGAL_NAME, COMPANY_NAME } from "@/lib/site";
+
+const description = `${COMPANY_LEGAL_NAME}의 공고 사항을 확인하실 수 있습니다.`;
+const url = absoluteUrl("/notices/");
+const image = absoluteUrl("/opengraph-image/sanda-inc.png");
+
+export const metadata: Metadata = {
+  title: "전자공고",
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    title: "전자공고",
+    description,
+    url,
+    siteName: COMPANY_NAME,
+    type: "website",
+    locale: "ko_KR",
+    images: [{ url: image, width: 1200, height: 630, alt: COMPANY_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "전자공고",
+    description,
+    images: [image],
+  },
+};
+
 type Notice = { id: string; date: string; title: string; body: string };
 const notices: Notice[] = [];
-export default function Notices() {
-  return <main style={{minHeight:"100vh",background:"#f8f8f5",color:"#171a19",padding:"0 24px 80px"}}>
-    <div style={{maxWidth:1000,margin:"0 auto"}}>
-      <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"30px 0",borderBottom:"1px solid #dcded9"}}>
-        <Link href="/" style={{fontSize:27,fontWeight:900,letterSpacing:"-1.5px",color:"inherit"}}>SANDA.</Link>
-        <Link href="/" style={{color:"inherit",fontSize:14}}>홈으로 돌아가기 ↗</Link>
-      </header>
-      <section style={{padding:"85px 0 48px"}}>
-        <p style={{fontSize:12,letterSpacing:"2px",fontWeight:700,color:"#527467"}}>CORPORATE NOTICES</p>
-        <h1 style={{fontSize:"clamp(40px,7vw,68px)",letterSpacing:"-3px",margin:"15px 0"}}>전자공고</h1>
-        <p style={{fontSize:17,color:"#535954",lineHeight:1.8}}>SANDA의 공식 공고를 확인하실 수 있습니다.</p>
-      </section>
-      <section aria-label="전자공고 목록" style={{borderTop:"2px solid #242824"}}>
-        <div style={{display:"grid",gridTemplateColumns:"1fr 110px",padding:"17px 0",borderBottom:"1px solid #dcded9",fontSize:14,fontWeight:700}}><span>공고 제목</span><span style={{textAlign:"right"}}>게시일</span></div>
-        {notices.length === 0 ? <p style={{textAlign:"center",padding:"65px 0",color:"#656b65",borderBottom:"1px solid #dcded9"}}>등록된 공고가 없습니다.</p> : notices.map(n=><details key={n.id} style={{borderBottom:"1px solid #dcded9",padding:"20px 0"}}><summary style={{cursor:"pointer",fontWeight:600}}>{n.title} <time dateTime={n.date} style={{float:"right",fontSize:13,fontWeight:400}}>{n.date}</time></summary><p style={{whiteSpace:"pre-wrap",lineHeight:1.8,padding:"20px 0"}}>{n.body}</p></details>)}
-      </section>
-      <footer style={{marginTop:70,fontSize:13,color:"#656b65"}}>© {new Date().getFullYear()} SANDA. All rights reserved.</footer>
-    </div>
-  </main>;
+
+export default function NoticesPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content">
+        <section className="page-hero" aria-labelledby="notices-title">
+          <div className="shell page-hero-inner">
+            <nav className="breadcrumb" aria-label="현재 위치">
+              <ol>
+                <li><Link href="/">홈</Link></li>
+                <li aria-current="page">전자공고</li>
+              </ol>
+            </nav>
+            <p className="eyebrow">CORPORATE NOTICES</p>
+            <h1 className="page-title" id="notices-title">전자공고</h1>
+            <p className="page-lead">{COMPANY_LEGAL_NAME}의 공고 사항을 안내합니다.</p>
+          </div>
+        </section>
+
+        <section className="shell section notice-archive" aria-labelledby="notice-list-title">
+          <div className="section-heading">
+            <h2 id="notice-list-title">공고 목록</h2>
+          </div>
+          {notices.length === 0 ? (
+            <div className="notice-empty">
+              <span className="notice-empty-icon" aria-hidden="true"><FileText size={30} strokeWidth={1.5} /></span>
+              <h3>등록된 공고가 없습니다.</h3>
+              <p>새로운 공고가 등록되면 이곳에서 확인하실 수 있습니다.</p>
+            </div>
+          ) : (
+            <div className="notice-list">
+              {notices.map(notice => (
+                <details className="notice-item" key={notice.id} id={notice.id}>
+                  <summary className="notice-item-summary">
+                    <span>{notice.title}</span>
+                    <time dateTime={notice.date}>{notice.date}</time>
+                  </summary>
+                  <div className="notice-body">
+                    <p>{notice.body}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          )}
+          <div className="notice-help">
+            <p>공고와 관련한 문의는 공식 문의 채널로 연락해 주세요.</p>
+            <Link className="text-link" href="/contact/">
+              문의 안내
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

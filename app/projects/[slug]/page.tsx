@@ -1,30 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { notFound } from "next/navigation";
-import { portfolio, CONTACT_EMAIL } from "@/lib/portfolio";
-import { stories } from "@/lib/brand-stories";
+import BrandGlyph from "@/components/BrandGlyph";
+import ContactBanner from "@/components/ContactBanner";
 import ProjectArtwork from "@/components/ProjectArtwork";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { stories } from "@/lib/brand-stories";
+import { businessAreas, portfolio } from "@/lib/portfolio";
+import { absoluteUrl, COMPANY_NAME, CONTACT_EMAIL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
-
-export function generateStaticParams() {
-  return portfolio.map(item => ({ slug: item.id }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = portfolio.find(project => project.id === slug);
-  if (!item) return { title: "서비스를 찾을 수 없습니다 · SANDA" };
+  if (!item) return { title: "브랜드를 찾을 수 없습니다" };
+
+  const url = absoluteUrl(`/projects/${item.id}/`);
+  const image = absoluteUrl(`/projects/${item.id}/opengraph-image/share.png`);
+
   return {
-    title: item.name + " — SANDA",
+    title: item.name,
     description: item.description,
-    alternates: { canonical: "/projects/" + item.id },
+    alternates: { canonical: url },
     openGraph: {
-      title: item.name + " — SANDA",
+      title: item.name,
       description: item.description,
+      url,
+      siteName: COMPANY_NAME,
       type: "website",
       locale: "ko_KR",
+      images: [{ url: image, width: 1200, height: 630, alt: `${item.name} · ${COMPANY_NAME}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: item.name,
+      description: item.description,
+      images: [image],
     },
   };
 }
@@ -33,83 +47,134 @@ export default async function BrandStoryPage({ params }: Props) {
   const { slug } = await params;
   const item = portfolio.find(project => project.id === slug);
   if (!item) notFound();
+
   const story = stories[item.id];
-  const related = portfolio.filter(other => other.id !== item.id).slice(0, 3);
-  const mailLink = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("[SANDA] " + item.name + " 관련 문의");
+  if (!story) notFound();
 
-  return <main className={"brand-detail brand-detail-" + item.id}>
-    <header className="detail-header">
-      <div className="shell detail-header-row">
-        <Link href="/" className="detail-wordmark">SANDA<span>.</span></Link>
-        <Link href="/#business" className="detail-return"><ArrowLeft size={17}/> 전체 사업 보기</Link>
-      </div>
-    </header>
+  const division = businessAreas.find(area => area.id === item.division);
+  const otherProjects = portfolio.filter(other => other.id !== item.id);
+  const related = [
+    ...otherProjects.filter(other => other.division === item.division),
+    ...otherProjects.filter(other => other.division !== item.division),
+  ].slice(0, 3);
+  const mailLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[${COMPANY_NAME}] ${item.name} 관련 문의`)}`;
 
-    <section className="detail-hero shell">
-      <div className="detail-breadcrumb"><Link href="/">SANDA</Link><span>/</span><Link href="/#business">OUR WORK</Link><span>/</span>{item.name}</div>
-      <div className="detail-hero-grid">
-        <div className="detail-hero-copy">
-          <span className="detail-category">{item.eyebrow}</span>
-          <div className="detail-status"><span className={"detail-status-dot " + (item.status === "live" ? "detail-status-live" : "")}/>{item.statusLabel}</div>
-          <h1>{item.name}</h1>
-          <p className="detail-lead">{story.opening}</p>
-          <p className="detail-describe">{item.description}</p>
-          <div className="detail-actions">
-            {item.href ? <a className="detail-primary-cta" href={item.href} rel="noopener noreferrer" target="_blank">{item.linkLabel || "서비스 방문하기"} <ArrowUpRight size={18}/></a> :
-              <a className="detail-primary-cta" href={mailLink}>관련 문의하기 <Mail size={18}/></a>}
-            <a href="#story" className="detail-secondary-cta">브랜드 이야기 읽기 <ArrowRight size={17}/></a>
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content">
+        <section className="page-hero" aria-labelledby="project-title">
+          <div className="shell page-hero-inner">
+            <nav className="breadcrumb" aria-label="현재 위치">
+              <ol>
+                <li><Link href="/">홈</Link></li>
+                <li><Link href="/#brands">브랜드</Link></li>
+                <li aria-current="page">{item.name}</li>
+              </ol>
+            </nav>
+            <div className="project-hero">
+              <div className="project-hero-copy">
+                <p className="eyebrow">{division?.english ?? "SPACE & LIFESTYLE"}</p>
+                <div className="project-identity">
+                  <BrandGlyph id={item.id} />
+                  <span className={`status status-${item.status}`}>{item.statusLabel}</span>
+                </div>
+                <h1 className="page-title" id="project-title">{item.name}</h1>
+                <p className="project-section-label">{item.shortName}</p>
+                <p className="page-lead">{story.opening}</p>
+                <p className="section-description">{item.description}</p>
+                <div className="project-hero-actions">
+                  {item.href ? (
+                    <a
+                      className="button button-white"
+                      href={item.href}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      aria-label={`${item.linkLabel ?? "서비스 방문하기"} · 새 창`}
+                    >
+                      {item.linkLabel ?? "서비스 방문하기"}
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <a className="button button-white" href={mailLink}>
+                      프로젝트 문의
+                      <Mail size={18} aria-hidden="true" />
+                    </a>
+                  )}
+                  <a className="text-link" href="#story">
+                    브랜드 이야기
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+              <div className="project-hero-art">
+                <ProjectArtwork item={item} />
+              </div>
+            </div>
           </div>
-          {item.id === "highland" ? <p className="detail-availability">* 정식 출시 이후 서비스 주소를 공개할 예정입니다.</p> : null}
-          {item.id === "commerce" ? <p className="detail-availability">* 현재 서비스 출시를 준비하고 있습니다.</p> : null}
+        </section>
+
+        <div className="project-detail-body">
+          <section className="shell project-story" id="story" aria-labelledby="story-title">
+            <div>
+              <p className="eyebrow">BRAND STORY</p>
+              <h2 id="story-title">{story.thesis}</h2>
+            </div>
+            <p className="section-description">{story.narrative}</p>
+          </section>
+
+          <section className="shell project-approach" aria-labelledby="points-title">
+            <p className="eyebrow">OUR APPROACH</p>
+            <h2 id="points-title">경험을 만드는 관점</h2>
+            <div className="project-points">
+              {story.points.map(point => (
+                <article className="project-point" key={point.number}>
+                  <span>{point.number}</span>
+                  <h3>{point.title}</h3>
+                  <p>{point.detail}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="project-audience" aria-labelledby="audience-title">
+            <div className="shell">
+              <p className="eyebrow">DESIGNED FOR PEOPLE</p>
+              <h2 id="audience-title">{story.audience}</h2>
+            </div>
+          </section>
+
+          <section className="shell project-note" aria-labelledby="project-note-title">
+            <h2 className="project-section-label" id="project-note-title">서비스 안내</h2>
+            <p>{story.note}</p>
+          </section>
+
+          <section className="section related-projects" aria-labelledby="related-title">
+            <div className="shell">
+              <div className="section-heading">
+                <div>
+                  <p className="eyebrow">DISCOVER MORE</p>
+                  <h2 id="related-title">SANDA의 다른 브랜드</h2>
+                </div>
+              </div>
+              <div className="related-grid">
+                {related.map(other => (
+                  <Link className="related-item" href={`/projects/${other.id}/`} key={other.id}>
+                    <BrandGlyph id={other.id} />
+                    <div className="related-item-copy">
+                      <strong>{other.name}</strong>
+                      <p>{other.summary}</p>
+                    </div>
+                    <ArrowUpRight size={21} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
         </div>
-        <div className="detail-product-window"><ProjectArtwork item={item}/></div>
-      </div>
-    </section>
-
-    <section className="detail-story" id="story">
-      <div className="shell detail-story-grid">
-        <div className="detail-story-side"><span>OUR REASON</span><span className="detail-story-index">01 — THE IDEA</span></div>
-        <div className="detail-story-main"><h2>{story.thesis}</h2><p>{story.narrative}</p></div>
-      </div>
-    </section>
-
-    <section className="detail-values shell">
-      <div className="detail-values-header"><span>WHAT WE BUILD</span><h2>경험을 만드는 세 가지 관점.</h2></div>
-      <div className="detail-feature-grid">
-        {story.points.map(point => <article className="detail-feature" key={point.number}>
-          <span>{point.number}</span>
-          <h3>{point.title}</h3>
-          <p>{point.detail}</p>
-          <span className="detail-feature-deco" aria-hidden="true">↗</span>
-        </article>)}
-      </div>
-    </section>
-
-    <section className="detail-people">
-      <div className="shell detail-people-grid">
-        <div><span className="detail-people-label">MADE FOR PEOPLE</span><h2>{story.audience}</h2></div>
-        <Sparkles aria-hidden="true" strokeWidth={1} size={94}/>
-      </div>
-    </section>
-
-    <section className="detail-disclosure shell" aria-label="서비스 현황 안내">
-      <span className="detail-disclosure-title">현재 서비스 안내</span>
-      <p>{story.note}</p>
-    </section>
-
-    <section className="detail-next shell">
-      <div className="detail-next-head"><span>DISCOVER MORE</span><h2>다른 SANDA의 이야기도 만나보세요.</h2></div>
-      <div className="detail-related-grid">
-        {related.map(other => <Link href={"/projects/" + other.id} className={"detail-related detail-related-" + other.id} key={other.id}>
-          <span className="detail-related-eyebrow">{other.eyebrow}</span>
-          <strong>{other.name}</strong>
-          <span className="detail-related-action"><ArrowUpRight size={19}/></span>
-        </Link>)}
-      </div>
-    </section>
-
-    <footer className="detail-footer">
-      <div className="shell detail-footer-row"><Link href="/" className="detail-wordmark">SANDA<span>.</span></Link><span>© {new Date().getFullYear()} SANDA. ALWAYS BUILDING.</span><a href={mailLink}>함께 이야기하기 <ArrowUpRight size={16}/></a></div>
-    </footer>
-  </main>;
+        <ContactBanner />
+      </main>
+      <SiteFooter />
+    </>
+  );
 }
