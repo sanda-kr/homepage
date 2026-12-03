@@ -78,7 +78,7 @@ h1, h2, h3, p { margin-top: 0; }
 .aurora-main { position: absolute; width: 1050px; height: 1050px; left: 8%; top: -32px; border-radius: 47% 53% 28% 72%; transform: rotate(-34deg); background: radial-gradient(ellipse at 28% 27%, #ffe6fc 0%, #e6bdff 8%, #bd8ee9 19%, #6651b2 32%, #2d3075 48%, #101b4b 60%, #050912 77%); box-shadow: -30px -25px 70px #9175e633, inset 40px 40px 90px #e3c5ff66; filter: blur(1px); }
 .aurora-shadow { position: absolute; width: 1200px; height: 620px; left: 24%; top: -250px; border-radius: 50%; transform: rotate(-28deg); background: radial-gradient(ellipse at center, #17286b 0%, #0b1337 48%, transparent 68%); }
 .aurora-edge { position: absolute; width: 1150px; height: 670px; left: -9%; top: 340px; border-radius: 50% 50% 10% 10%; background: linear-gradient(156deg, #ffe3ff 0%, #b78ddb 12%, #473685 33%, #141b4d 64%, #0d101e 80%); transform: rotate(-26deg); box-shadow: 0 -20px 65px #d3a3ed6a, 0 -6px 14px #e2b7eb66; opacity: .92; }
-.hero-brand-strip { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding-block: 29px 32px; border-top: 1px solid #ffffff28; }
+.hero-brand-strip { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 12px; padding-block: 29px 32px; border-top: 1px solid #ffffff28; }
 .hero-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 7px 0; text-align: center; transition: transform .2s; }
 .hero-brand:hover { transform: translateY(-4px); }
 .hero-brand strong { display: block; font-size: 13px; font-weight: 600; letter-spacing: -.025em; }
@@ -610,3 +610,15 @@ h1, h2, h3, p { margin-top: 0; }
  .notice-empty h3 { font-size: 19px; }
  .notice-item-summary > span { flex-basis: 100%; }
 }
+
+/* Public brand illustrations, not product screenshots. */
+.art-new-brand { padding: 48px 24px; text-align: center; }
+.new-brand-title { font-size: clamp(38px, 5vw, 68px); font-weight: 700; letter-spacing: -.06em; z-index: 2; line-height: 1.15; }
+.new-brand-headline { white-space: pre-line; z-index: 2; margin: 18px 0; font-size: clamp(15px, 2vw, 22px); line-height: 1.65; }
+.new-brand-orbit { position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; border: 1px solid currentColor; opacity: .14; }
+.art-newzip, .glyph-newzip { background: #e3edc8; color: #3e5626; }
+.art-media, .glyph-media { background: #d9e6fa; color: #355578; }
+.art-damsojeong, .glyph-damsojeong { background: #e9dff8; color: #614475; }
+.art-mandeulbom, .glyph-mandeulbom { background: #f8ddd4; color: #925d4f; }
+.art-routeone, .glyph-routeone { background: #252d38; color: #d2e3fd; }
+@media (max-width: 420px) { .hero-brand-strip { grid-template-columns: repeat(2,minmax(0,1fr)); } }

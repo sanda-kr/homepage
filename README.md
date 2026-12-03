@@ -57,6 +57,8 @@ Pull request에는 `Validate website`가 실행됩니다. `main` 변경 시 `Dep
 
 `/` · `/about/` · `/business/` · `/contact/` · `/notices/`
 
-브랜드 상세: `/projects/linkmarry/`, `/projects/highland/`, `/projects/mimo/`, `/projects/commerce/`, `/projects/education/`, `/projects/stay/`.
+브랜드 상세: `/projects/linkmarry/`, `/projects/highland/`, `/projects/mimo/`, `/projects/commerce/`, `/projects/education/`, `/projects/stay/`, `/projects/newzip/`, `/projects/media/`, `/projects/damsojeong/`, `/projects/mandeulbom/`, `/projects/routeone/`.
+
+사업 목록 동기화 기준: [공개 포트폴리오 관리](docs/portfolio-sync.md).
 
 서버 API, 결제, 예약, 회원 가입 기능은 이 기업 홈페이지의 범위에 포함되지 않습니다. 개별 서비스로 이동하는 외부 링크는 새 창으로 열림을 명시합니다.
