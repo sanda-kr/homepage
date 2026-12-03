@@ -16,6 +16,11 @@ const palettes: Record<string, { base: string; glow: string; text: string; eyebr
   mimo: { base: "#281b41", glow: "#a78ad4", text: "#f4edff", eyebrow: "#dbc5ff" },
   commerce: { base: "#25352a", glow: "#a4c98b", text: "#f3faec", eyebrow: "#c8e3b7" },
   education: { base: "#1d303c", glow: "#85b5d6", text: "#edf8ff", eyebrow: "#b2d8ed" },
+  newzip: { base: "#28351c", glow: "#c4dc81", text: "#f4ffe1", eyebrow: "#d1e69f" },
+  media: { base: "#213954", glow: "#89b6e4", text: "#f1f8ff", eyebrow: "#b8d8f4" },
+  damsojeong: { base: "#402c52", glow: "#c7a3e9", text: "#fff6ff", eyebrow: "#e0c3f5" },
+  mandeulbom: { base: "#633e36", glow: "#edaa91", text: "#fff7f0", eyebrow: "#ffd2bd" },
+  routeone: { base: "#1e293b", glow: "#7ea7df", text: "#f1f6ff", eyebrow: "#b3d3ff" },
   stay: { base: "#3b3028", glow: "#d8b992", text: "#fff6e9", eyebrow: "#f0d2ac" },
 };
 
