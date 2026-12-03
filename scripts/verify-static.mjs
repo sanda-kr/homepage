@@ -10,7 +10,7 @@ const failures = new Set();
 const checkedFiles = new Map();
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
-  ...["linkmarry", "highland", "mimo", "commerce", "education", "stay"].map(slug => `/projects/${slug}/`)];
+  ...["linkmarry", "highland", "mimo", "commerce", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone"].map(slug => `/projects/${slug}/`)];
 
 function fail(message) { failures.add(message); }
 function decode(value) {
@@ -114,7 +114,8 @@ for (const file of htmlFiles) {
   const html = await fileText(file);
   if (!html.includes('lang="ko"')) fail(`${route}: missing Korean document language`);
   if (!html.includes("SANDA INC") || !html.includes(email)) fail(`${route}: missing corporate identity or email`);
-  if (/official\.linkmarry@gmail\.com|\.vercel\.app|INDEPENDENT PRODUCT STUDIO/.test(html)) fail(`${route}: obsolete company content or Vercel preview reference`);
+  const publicContent = html.replaceAll("https://damsojeong.vercel.app", "").replaceAll("https://mandeulbom.vercel.app", "");
+  if (/official\.linkmarry@gmail\.com|\.vercel\.app|INDEPENDENT PRODUCT STUDIO/.test(publicContent)) fail(`${route}: obsolete company content or Vercel preview reference`);
 
   for (const tag of [...tags(html, "a"), ...tags(html, "link"), ...tags(html, "script"), ...tags(html, "img"), ...tags(html, "source")]) {
     if (tag.rel === "canonical") continue;
