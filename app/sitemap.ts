@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { portfolio } from "@/lib/portfolio";
 
+export const dynamic = "force-static";
+
 const origin = "https://sanda-kr.github.io/homepage";
 
 export default function sitemap(): MetadataRoute.Sitemap {
