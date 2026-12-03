@@ -1,4 +1,4 @@
-import { BookOpen, Heart, House, ShoppingBag } from "lucide-react";
+import { BookOpen, Heart, House, ShoppingBag, Newspaper, Play, MessageCircle, Film, Layers3 } from "lucide-react";
 import { assetPath } from "@/lib/site";
 
 export default function BrandGlyph({ id }: { id: string }) {
@@ -7,6 +7,11 @@ export default function BrandGlyph({ id }: { id: string }) {
       id === "highland" ? <img src={assetPath("/showcase/highland-monogram.svg")} width="30" height="30" alt="" /> :
       id === "mimo" ? <span className="mimo-glyph">m</span> :
       id === "commerce" ? <ShoppingBag size={23} strokeWidth={1.6} /> :
+      id === "newzip" ? <Newspaper size={23} strokeWidth={1.6} /> :
+      id === "media" ? <Play size={23} strokeWidth={1.6} /> :
+      id === "damsojeong" ? <MessageCircle size={23} strokeWidth={1.6} /> :
+      id === "mandeulbom" ? <Film size={23} strokeWidth={1.6} /> :
+      id === "routeone" ? <Layers3 size={23} strokeWidth={1.6} /> :
       id === "education" ? <BookOpen size={24} strokeWidth={1.7} /> : <House size={23} strokeWidth={1.6} />}
   </span>;
 }
