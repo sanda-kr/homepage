@@ -33,6 +33,18 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
         <span className="art-label">KNOWLEDGE INTO PRACTICE</span><div className="education-art-title">Learn.<br />Build.<br /><em>Repeat.</em></div>
         <span className="education-line" aria-hidden="true" /><span className="art-caption">SANDA · EDUCATION</span>
       </div>;
+    case "newzip":
+    case "media":
+    case "damsojeong":
+    case "mandeulbom":
+    case "routeone":
+      return <div className={`project-art art-new-brand art-${item.id}`}>
+        <span className="art-label">{item.eyebrow}</span>
+        <span className="new-brand-orbit" aria-hidden="true" />
+        <strong className="new-brand-title">{item.name}</strong>
+        <p className="new-brand-headline">{item.headline}</p>
+        <span className="art-caption">{item.shortName}</span>
+      </div>;
     default:
       return <div className="project-art art-stay">
         <span className="art-label">SPACE FOR A BETTER DAY</span><span className="stay-arch" aria-hidden="true"><span /></span>
