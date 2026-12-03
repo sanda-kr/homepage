@@ -70,7 +70,7 @@ export default function Home() {
           <a onClick={() => setMenuOpen(false)} href="#business">사업 소개</a>
           <a onClick={() => setMenuOpen(false)} href="#about">회사 소개</a>
           <a onClick={() => setMenuOpen(false)} href="#approach">우리의 방식</a>
-          <a onClick={() => setMenuOpen(false)} href="#contact">문의</a>
+          <Link onClick={() => setMenuOpen(false)} href="/notices">전자공고</Link><a onClick={() => setMenuOpen(false)} href="#contact">문의</a>
         </nav>
         <a className="header-cta" href="#contact">문의하기 <ArrowRight size={16}/></a>
         <button type="button" className="menu-button" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-controls="main-navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={23}/>:<Menu size={23}/>}</button>
@@ -183,7 +183,7 @@ export default function Home() {
     </main>
 
     <footer className="footer">
-      <div className="shell footer-inner"><div><Brand/><p>더 나은 일상을 위한 제품과 경험.<br/>우리는 계속 만들어갑니다.</p></div><nav aria-label="하단 메뉴"><a href="#business">사업 소개</a><a href="#about">회사 소개</a><a href="#approach">우리의 방식</a><a href="#contact">문의</a></nav></div>
+      <div className="shell footer-inner"><div><Brand/><p>더 나은 일상을 위한 제품과 경험.<br/>우리는 계속 만들어갑니다.</p></div><nav aria-label="하단 메뉴"><a href="#business">사업 소개</a><a href="#about">회사 소개</a><a href="#approach">우리의 방식</a><Link href="/notices">전자공고</Link><a href="#contact">문의</a></nav></div>
       <div className="shell footer-bottom"><span>© {new Date().getFullYear()} SANDA. All rights reserved.</span><span>BUILDING BETTER EVERYDAYS.</span></div>
     </footer>
   </>;
