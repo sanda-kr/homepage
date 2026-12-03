@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
 import { portfolio } from "@/lib/portfolio";
 
+export const dynamic = "force-static";
+
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "SANDA 프로젝트";
+
+export function generateStaticParams() { return portfolio.map(item => ({ slug: item.id })); }
 
 const palettes: Record<string, { base: string; glow: string; text: string; eyebrow: string }> = {
   linkmarry: { base: "#301b2b", glow: "#f0a3c1", text: "#fff0f6", eyebrow: "#ecc4d5" },
