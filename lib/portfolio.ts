@@ -14,8 +14,8 @@ export type PortfolioItem = {
   accent: string;
 };
 
-export const CONTACT_EMAIL = "official.linkmarry@gmail.com";
-// Temporary existing Linkmarry operations mailbox. Replace with the confirmed SANDA corporate contact later.
+export const CONTACT_EMAIL = "official.sanda.kr@gmail.com";
+// SANDA brand contact.
 
 export const portfolio: PortfolioItem[] = [
   {
@@ -40,8 +40,6 @@ export const portfolio: PortfolioItem[] = [
     categories: ["digital", "lifestyle"],
     status: "building",
     statusLabel: "출시 준비 중",
-    href: "https://highland-frontend-yjz7.vercel.app/",
-    linkLabel: "개발 웹사이트 · 접근 제한",
     accent: "charcoal",
   },
   {
@@ -57,15 +55,13 @@ export const portfolio: PortfolioItem[] = [
   },
   {
     id: "commerce",
-    name: "SANDA Commerce",
+    name: "SANDA Connect",
     eyebrow: "COMMERCE & CURATION",
     headline: "좋은 제품을\n좋은 방식으로.",
     description: "산지·브랜드·크리에이터를 연결하는 공동구매 및 큐레이션 커머스 플랫폼.",
     categories: ["commerce"],
     status: "building",
     statusLabel: "준비 중",
-    href: "https://sanda-mall-preview-1yc50p1w1-highland4.vercel.app/",
-    linkLabel: "개발 데모 보기 · 결제 불가",
     accent: "lime",
   },
   {
