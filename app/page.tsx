@@ -27,7 +27,7 @@ function BrandIcon({ id, size = "regular" }: { id: string; size?: "regular" | "l
   const cn = "brand-icon brand-icon-" + id + (size === "large" ? " brand-icon-large" : "");
   switch (id) {
     case "linkmarry": return <span className={cn}><Heart size={size === "large" ? 27 : 21} fill="currentColor" strokeWidth={1.7} /></span>;
-    case "highland": return <span className={cn}><img className="actual-highland-small-mark" src="/showcase/highland-monogram.svg" alt="" /></span>;
+    case "highland": return <span className={cn}><img className="actual-highland-small-mark" src={ (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/showcase/highland-monogram.svg" } alt="" /></span>;
     case "mimo": return <span className={cn}><span className="mimo-mark">M</span></span>;
     case "commerce": return <span className={cn}><ShoppingBag size={size === "large" ? 26 : 21} fill="currentColor" strokeWidth={1.7} /></span>;
     case "education": return <span className={cn}><BookOpenText size={size === "large" ? 29 : 22} fill="currentColor" strokeWidth={1.6} /></span>;
