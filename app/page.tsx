@@ -8,7 +8,7 @@ import {
   Compass, Heart, House, Layers3, Mail, Menu,
   ShoppingBag, Sparkles, X,
 } from "lucide-react";
-import { CONTACT_EMAIL, portfolio, type PortfolioCategory, type PortfolioItem } from "@/lib/portfolio";
+import { CONTACT_EMAIL, portfolio, type PortfolioCategory } from "@/lib/portfolio";
 
 type Filter = "all" | PortfolioCategory;
 
@@ -131,13 +131,13 @@ export default function Home() {
                 <p className="featured-description">{selectedProject.description}</p>
                 <div className="featured-bottom">
                   <Link className="featured-story-link" href={"/projects/" + selectedProject.id}>브랜드 이야기 <ArrowRight size={16}/></Link>
-                  {selectedProject.href?<a href={selectedProject.href} target="_blank" rel="noopener noreferrer" className="featured-visit">{selectedProject.linkLabel ?? "서비스 방문하기"} <ArrowUpRight size={17}/></a>:<span className="featured-pending"><Sparkles size={16}/> 실제 서비스 주소 공개 준비 중</span>}
+                  {selectedProject.href?<a href={selectedProject.href} target="_blank" rel="noopener noreferrer" className="featured-visit">{selectedProject.linkLabel ?? "서비스 방문하기"} <ArrowUpRight size={17}/></a>:<span className="featured-pending"><Sparkles size={16}/> 서비스 공개 준비 중</span>}
                   <span className="featured-index">{String(portfolio.indexOf(selectedProject)+1).padStart(2,"0")} / {String(portfolio.length).padStart(2,"0")}</span>
                 </div>
               </div>
             </article>
           </div>
-          <div className="business-footnote">※ 링크메리·하이랜드는 각 서비스의 실제 공개 브랜드 자산을 사용합니다. SANDA 몰은 결제가 불가능한 개발 데모이며, MIMO·Education·Stay는 확인되지 않은 화면을 실제 화면처럼 표시하지 않습니다.</div>
+          <div className="business-footnote">준비 중인 서비스는 정식 출시 후 순차적으로 공개됩니다.</div>
         </div>
       </section>
 
