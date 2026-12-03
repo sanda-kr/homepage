@@ -59,8 +59,8 @@ export default async function BrandStoryPage({ params }: Props) {
               <a className="detail-primary-cta" href={mailLink}>관련 문의하기 <Mail size={18}/></a>}
             <a href="#story" className="detail-secondary-cta">브랜드 이야기 읽기 <ArrowRight size={17}/></a>
           </div>
-          {item.id === "highland" ? <p className="detail-availability">* 연결된 사이트는 현재 접근이 제한되어 있을 수 있습니다.</p> : null}
-          {item.id === "commerce" ? <p className="detail-availability">* 개발 데모에서는 상품 주문 및 결제가 불가능합니다.</p> : null}
+          {item.id === "highland" ? <p className="detail-availability">* 정식 출시 이후 서비스 주소를 공개할 예정입니다.</p> : null}
+          {item.id === "commerce" ? <p className="detail-availability">* 현재 서비스 출시를 준비하고 있습니다.</p> : null}
         </div>
         <div className="detail-product-window"><ProjectArtwork item={item}/></div>
       </div>
