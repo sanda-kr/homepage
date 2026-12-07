@@ -14,23 +14,22 @@ Use the shared constants in `lib/site.ts` for company identity, contact links, a
 
 ## Business architecture
 
-The company website presents three core areas. These are communication categories, not claims of separately incorporated subsidiaries or legally registered operating divisions.
+The company website presents two core areas. These are communication categories, not claims of separately incorporated subsidiaries or legally registered operating divisions.
 
 | Core area | Focus | Brands |
 | --- | --- | --- |
-| 디지털 제품·플랫폼 | Software, SaaS, AI services, and online platforms | Linkmarry, HIGHLAND, MIMO, 담소정, 만들봄, RouteOne |
-| 커머스·유통 | Product curation, group purchases, and online distribution | SANDA Connect |
+| 디지털 제품·플랫폼 | Software, SaaS, AI services, and online platforms | Linkmarry, HIGHLAND, MIMO, 담소정, 만들봄, RouteOne, 집노트 |
 | 교육·콘텐츠 | Software education, digital magazine and video content | SANDA Education, NEWZIP, SANDA Media |
 
-SANDA Stay remains a related lifestyle project with its existing detail URL. It is not counted as a confirmed operating hospitality business. RouteOne is included as a development/demo-stage AI API gateway, not a live service, after reviewing its product README.
+SANDA Stay remains a related lifestyle project with its existing detail URL. It is not counted as a confirmed operating hospitality business. RouteOne now introduces the personal-data masking SDK verified in its public production page. The inactive SANDA Connect commerce business is archived by the owner’s 2026-12-07 instruction; the unrelated internal Connect hospitality tool is excluded.
 
 ## Data model
 
 `lib/portfolio.ts` exports:
 
-- `PortfolioCategory`: `digital`, `commerce`, `education`, or `lifestyle`.
-- `businessAreas`: the three core areas, with `id`, `name`, `english`, `description`, `focus`, and `brandIds`.
-- `portfolio`: the eleven public brand/project records. Existing route IDs are preserved.
+- `PortfolioCategory`: `digital`, `education`, or `lifestyle`.
+- `businessAreas`: the two core areas, with `id`, `name`, `english`, `description`, `focus`, and `brandIds`.
+- `portfolio`: the eleven public brand/project records. Active route IDs are preserved; the old commerce route is a noindex archival notice.
 - `CONTACT_EMAIL`: re-exported from `lib/site.ts` for compatibility.
 
 Each portfolio record retains the existing fields and adds `shortName` (Korean display name), `summary` (short description), and `division` (primary business category). `categories` follows that division so visitors can filter brands by business area without duplicate or ambiguous grouping.
@@ -41,17 +40,17 @@ The internal `status` enum remains `live | building` for compatibility. Show `st
 | --- | --- | --- |
 | `linkmarry` | Linkmarry · 링크메리 | 서비스 공개 |
 | `highland` | HIGHLAND · 하이랜드 | 출시 준비 중 |
-| `mimo` | MIMO · 미모 | 개발 중 |
-| `commerce` | SANDA Connect · 커머스·유통 | 준비 중 |
+| `mimo` | MIMO · 미모 | 무료 대화 카드·체험 안내 공개 |
 | `education` | SANDA Education | 콘텐츠 공개 |
 | `stay` | SANDA Stay | 프로젝트 소개 |
 | `newzip` | NEWZIP · 뉴집 | 콘텐츠 운영 중 |
 | `media` | SANDA Media | 채널 운영 중 |
 | `damsojeong` | 담소정 | 무료 체험 공개 · 유료 준비 중 |
 | `mandeulbom` | 만들봄 | 무료 영상 체험 공개 · 유료 준비 중 |
-| `routeone` | RouteOne | 개발·데모 단계 |
+| `routeone` | RouteOne | 개인정보 마스킹 체험·기업 도입 안내 공개 |
+| `zipnote` | 집노트 | 공개 리포트·단지 분석 체험 |
 
-The `commerce` route and the existing SANDA Connect public name are retained. Keep the scope broad enough for different product categories and online distribution models. SANDA Mall is a development channel, not an additional public operating brand. Do not replace the public brand name with an initiative nickname until the owner explicitly approves it.
+The old `commerce` route is maintained only as a noindex archival notice; it has no active business listing or sitemap entry. See `docs/archive/sanda-connect.md`.
 
 ## Editorial rules
 
@@ -68,14 +67,14 @@ The `commerce` route and the existing SANDA Connect public name are retained. Ke
 
 ## Links and contact
 
-Public links include Linkmarry, the existing Inflearn course and the two explicitly documented AI trial URLs. The latter are product sites, not corporate hosting. Check availability during release verification. Remove protected Vercel development URLs from public brand links and embedded product previews.
+Public links include the six confirmed product sites, the existing Inflearn course and the HIGHLAND premium-dating guide. Product sites use their confirmed production domains; corporate hosting remains GitHub Pages. Check availability during release verification. Remove protected Vercel development URLs from public brand links and embedded product previews.
 
 Unreleased products should lead to their brand detail page or a clearly labeled email contact. Contact interactions open the visitor's email client; no unsupported form submission or success message should imply a message was sent.
 
 Useful email subject prefixes:
 
 - `[SANDA INC] 사업 제휴 문의`
-- `[SANDA INC] 상품 공급 및 공동구매 문의`
+- `[SANDA INC] 소프트웨어·AI 문의`
 - `[SANDA INC] 교육·콘텐츠 협업 문의`
 
 ## Future updates

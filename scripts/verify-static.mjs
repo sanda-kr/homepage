@@ -10,7 +10,19 @@ const failures = new Set();
 const checkedFiles = new Map();
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
-  ...["linkmarry", "highland", "mimo", "commerce", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone"].map(slug => `/projects/${slug}/`)];
+  ...["linkmarry", "highland", "mimo", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone", "zipnote"].map(slug => `/projects/${slug}/`)];
+const publicServices = [
+  "https://www.linkmarry.com/",
+  "https://mino-frontend-psi.vercel.app/",
+  "https://damsojeong.vercel.app/",
+  "https://mandeulbom.vercel.app/",
+  "https://routeone-theta.vercel.app/",
+  "https://zipnote-alpha.vercel.app/",
+];
+const allowedProductOrigins = [
+  ...publicServices.map(url => new URL(url).origin),
+  "https://highland-frontend-yjz7.vercel.app",
+];
 
 function fail(message) { failures.add(message); }
 function decode(value) {
@@ -108,14 +120,33 @@ else {
 if (!robotsFile) fail("Missing robots.txt");
 else if (!(await fileText(robotsFile)).includes(production.href + "sitemap.xml")) fail("robots.txt must reference the production sitemap");
 
+const homeFile = await exportedFile("/");
+if (homeFile) {
+  const home = await fileText(homeFile);
+  const destinations = new Set(tags(home, "a").map(tag => tag.href));
+  for (const url of publicServices) if (!destinations.has(url)) fail(`Home HTML omits a confirmed service link: ${url}`);
+  if (destinations.has(basePath + "/projects/commerce/")) fail("Archived commerce project is still listed on the homepage");
+  if (home.includes("connect-fawn-five.vercel.app")) fail("Internal Connect workspace must not be listed as a public service");
+}
+const archivedFile = await exportedFile("/projects/commerce/");
+if (!archivedFile) fail("Missing archival notice for the former commerce URL");
+else if (!tags(await fileText(archivedFile), "meta").some(tag => tag.name === "robots" && tag.content?.includes("noindex"))) fail("Archived commerce page must be noindex");
+if (canonicalRoutes.has("/projects/commerce/")) fail("Sitemap must omit the archived commerce project");
+
 let images = 0;
 for (const file of htmlFiles) {
   const route = publicRoute(file);
   const html = await fileText(file);
   if (!html.includes('lang="ko"')) fail(`${route}: missing Korean document language`);
   if (!html.includes("SANDA INC") || !html.includes(email)) fail(`${route}: missing corporate identity or email`);
-  const publicContent = html.replaceAll("https://damsojeong.vercel.app", "").replaceAll("https://mandeulbom.vercel.app", "");
+  // Next's serialized payload can split URLs across script chunks. Inspect rendered markup.
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const publicContent = allowedProductOrigins.reduce((content, origin) => content.replaceAll(origin, ""), markup);
   if (/official\.linkmarry@gmail\.com|\.vercel\.app|INDEPENDENT PRODUCT STUDIO/.test(publicContent)) fail(`${route}: obsolete company content or Vercel preview reference`);
+
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+    try { JSON.parse(json); } catch { fail(`${route}: invalid structured data JSON`); }
+  }
 
   for (const tag of [...tags(html, "a"), ...tags(html, "link"), ...tags(html, "script"), ...tags(html, "img"), ...tags(html, "source")]) {
     if (tag.rel === "canonical") continue;

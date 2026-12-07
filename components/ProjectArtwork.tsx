@@ -23,11 +23,6 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
         <span className="art-label">BETTER, TOGETHER</span><span className="mimo-orbit mimo-orbit-one" aria-hidden="true" /><span className="mimo-orbit mimo-orbit-two" aria-hidden="true" />
         <span className="mimo-art-title">mimo<span aria-hidden="true">✳</span></span><span className="art-caption">서로를 알아가는 새로운 경험</span>
       </div>;
-    case "commerce":
-      return <div className="project-art art-commerce">
-        <span className="art-label">CURATED FOR EVERYDAY</span><div className="commerce-shapes" aria-hidden="true"><span /><span /><span /></div>
-        <span className="commerce-art-title">Good things.<br /><em>Better days.</em></span><span className="art-caption">SANDA CONNECT</span>
-      </div>;
     case "education":
       return <div className="project-art art-education">
         <span className="art-label">KNOWLEDGE INTO PRACTICE</span><div className="education-art-title">Learn.<br />Build.<br /><em>Repeat.</em></div>
@@ -38,6 +33,7 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
     case "damsojeong":
     case "mandeulbom":
     case "routeone":
+    case "zipnote":
       return <div className={`project-art art-new-brand art-${item.id}`}>
         <span className="art-label">{item.eyebrow}</span>
         <span className="new-brand-orbit" aria-hidden="true" />

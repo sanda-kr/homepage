@@ -22,11 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const image = absoluteUrl(`/projects/${item.id}/opengraph-image/share.png`);
 
   return {
-    title: item.name,
+    title: item.seoTitle,
     description: item.description,
     alternates: { canonical: url },
     openGraph: {
-      title: item.name,
+      title: item.seoTitle,
       description: item.description,
       url,
       siteName: COMPANY_NAME,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: item.name,
+      title: item.seoTitle,
       description: item.description,
       images: [image],
     },
@@ -58,9 +58,37 @@ export default async function BrandStoryPage({ params }: Props) {
     ...otherProjects.filter(other => other.division !== item.division),
   ].slice(0, 3);
   const mailLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[${COMPANY_NAME}] ${item.name} 관련 문의`)}`;
+  const url = absoluteUrl(`/projects/${item.id}/`);
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: item.seoTitle,
+        description: item.description,
+        inLanguage: "ko-KR",
+        isPartOf: { "@id": absoluteUrl("/#website") },
+        publisher: { "@id": absoluteUrl("/#organization") },
+        about: { "@type": "Brand", name: item.name, description: item.description, url: item.href ?? url },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "SANDA INC", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "브랜드", item: absoluteUrl("/#brands") },
+          { "@type": "ListItem", position: 3, name: item.name, item: url },
+        ],
+      },
+    ],
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <SiteHeader />
       <main id="main-content">
         <section className="page-hero" aria-labelledby="project-title">

@@ -4,18 +4,17 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "SANDA INC | 일상의 중요한 순간을 더 쉽고, 더 특별하게",
+    default: "SANDA INC | 소프트웨어·AI 서비스·교육을 만드는 산다",
     template: "%s | SANDA INC",
   },
   description:
-    "SANDA INC(주식회사 산다)는 디지털 플랫폼, 커머스, 교육과 콘텐츠를 통해 더 나은 일상을 만듭니다. 회사소개, 사업영역, 브랜드 및 전자공고를 확인하세요.",
+    "SANDA INC(주식회사 산다)는 소프트웨어·AI 서비스, 교육과 콘텐츠를 통해 더 나은 일상을 만듭니다. 회사소개, 사업영역, 브랜드 및 전자공고를 확인하세요.",
   applicationName: COMPANY_NAME,
-  keywords: ["SANDA INC", "주식회사 산다", "산다", "링크메리", "Linkmarry", "HIGHLAND", "MIMO", "SANDA Connect", "SaaS", "커머스"],
   metadataBase: new URL(SITE_URL + "/"),
   alternates: { canonical: absoluteUrl("/") },
   openGraph: {
     title: "SANDA INC — 일상의 중요한 순간을 더 쉽고, 더 특별하게.",
-    description: "디지털 플랫폼, 커머스, 교육과 콘텐츠. 기술과 서비스로 일상의 가능성을 넓히는 주식회사 산다입니다.",
+    description: "소프트웨어·AI 서비스, 교육과 콘텐츠. 기술과 서비스로 일상의 가능성을 넓히는 주식회사 산다입니다.",
     type: "website",
     locale: "ko_KR",
     siteName: COMPANY_NAME,
@@ -36,13 +35,14 @@ export const viewport: Viewport = {
 const schema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": absoluteUrl("/#organization"),
   name: COMPANY_NAME,
   legalName: COMPANY_LEGAL_NAME,
   alternateName: "산다",
   url: absoluteUrl("/"),
   email: CONTACT_EMAIL,
   logo: absoluteUrl("/favicon.svg"),
-  description: "디지털 플랫폼, 커머스, 교육과 콘텐츠를 통해 더 나은 일상을 만드는 기업",
+  description: "소프트웨어·AI 서비스, 교육과 콘텐츠를 통해 더 나은 일상을 만드는 기업",
   contactPoint: {
     "@type": "ContactPoint",
     email: CONTACT_EMAIL,

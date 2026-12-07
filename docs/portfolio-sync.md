@@ -5,3 +5,13 @@
 Scope: add NEWZIP, SANDA Media, 담소정, 만들봄; also add RouteOne as a development-stage project verified from its own repository, not an operating business. Retain Stay as an adjacent project. Preserve existing route IDs. Public trial links for the two AI products are specifically documented in the registry; hosting of the corporate site remains GitHub Pages. No pricing or payment changes.
 
 Completion: all new brands have detail pages, artwork, business-area membership, share images and sitemap entries; static validation includes the new routes. Future changes require reviewing the private registry and copying only approved public fields; no private repository token is needed on the public site.
+
+## 2026-12-07 update
+
+The owner requested links to deployed services and SEO improvements. Confirmed public destinations: Linkmarry, MIMO, 담소정, 만들봄, RouteOne and 집노트. The home page includes all six in server-rendered anchor links. The existing education link and verified HIGHLAND guide remain available.
+
+Use current production content to resolve stale registry descriptions: RouteOne now presents a Korean personal-data masking SDK; 집노트 presents apartment transaction comparisons, a housing-subscription calendar and housing-market reports. MIMO offers public conversation cards and experience information; 담소정 includes a free 만세력 and report examples. Unmerged 만들봄 AI-drama work is not described as released.
+
+The owner subsequently instructed that the inactive SANDA Connect commerce business be archived. It is removed from active brands and business areas, while the former route gives a noindex archival notice and is omitted from the sitemap. The separate, login-protected Connect hospitality tool is not a public portfolio entry. See [archive record](archive/sanda-connect.md).
+
+SEO uses factual page titles, unique canonical URLs, visible content, ordinary crawlable links and WebPage/BreadcrumbList markup. No prices, review scores, rankings or search volumes are fabricated. Production release verification and search-engine indexing are separate milestones.

@@ -14,7 +14,7 @@ const palettes: Record<string, { base: string; glow: string; text: string; eyebr
   linkmarry: { base: "#301b2b", glow: "#f0a3c1", text: "#fff0f6", eyebrow: "#ecc4d5" },
   highland: { base: "#202321", glow: "#b69e76", text: "#f2f0e9", eyebrow: "#d3bd91" },
   mimo: { base: "#281b41", glow: "#a78ad4", text: "#f4edff", eyebrow: "#dbc5ff" },
-  commerce: { base: "#25352a", glow: "#a4c98b", text: "#f3faec", eyebrow: "#c8e3b7" },
+  zipnote: { base: "#163d39", glow: "#7ebbb0", text: "#effaf6", eyebrow: "#bce2d8" },
   education: { base: "#1d303c", glow: "#85b5d6", text: "#edf8ff", eyebrow: "#b2d8ed" },
   newzip: { base: "#28351c", glow: "#c4dc81", text: "#f4ffe1", eyebrow: "#d1e69f" },
   media: { base: "#213954", glow: "#89b6e4", text: "#f1f8ff", eyebrow: "#b8d8f4" },

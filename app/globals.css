@@ -94,7 +94,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 /* Business and brand discovery */
 .business-overview { background: #fff; }
-.business-area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #bcbcc9; border-bottom: 1px solid var(--line); }
+.business-area-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #bcbcc9; border-bottom: 1px solid var(--line); }
 .business-area { padding: 35px 32px 29px; display: flex; flex-direction: column; transition: background .2s; }
 .business-area:first-child { padding-left: 0; }
 .business-area:last-child { padding-right: 0; }
@@ -621,4 +621,21 @@ h1, h2, h3, p { margin-top: 0; }
 .art-damsojeong, .glyph-damsojeong { background: #e9dff8; color: #614475; }
 .art-mandeulbom, .glyph-mandeulbom { background: #f8ddd4; color: #925d4f; }
 .art-routeone, .glyph-routeone { background: #252d38; color: #d2e3fd; }
+.art-zipnote, .glyph-zipnote { background: #d9ece5; color: #23594d; }
+.service-directory { margin-top: 60px; padding-top: 32px; border-top: 1px solid var(--line); }
+.service-directory-heading { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; margin-bottom: 18px; }
+.service-directory-heading h3 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
+.service-directory-heading p { margin: 0; font-size: 14px; color: var(--muted); }
+.service-directory ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding: 0; margin: 0; list-style: none; }
+.service-directory a { display: flex; align-items: center; gap: 15px; min-height: 94px; padding: 19px 2px; border-bottom: 1px solid var(--line); }
+.service-directory a:hover strong { color: #6545ab; }
+.service-directory a > span:nth-child(2) { display: flex; flex: 1; min-width: 0; flex-direction: column; }
+.service-directory strong { font-size: 16px; }
+.service-directory small { font-size: 12px; color: var(--muted); }
+.service-directory a > svg { color: #776c8b; }
+@media (max-width: 680px) {
+  .service-directory { margin-top: 40px; }
+  .service-directory-heading { flex-direction: column; gap: 7px; }
+  .service-directory ul { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 420px) { .hero-brand-strip { grid-template-columns: repeat(2,minmax(0,1fr)); } }

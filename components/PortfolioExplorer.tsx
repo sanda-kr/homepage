@@ -9,7 +9,7 @@ import ProjectArtwork from "@/components/ProjectArtwork";
 
 const filters: { id: PortfolioCategory | "all"; label: string }[] = [
   { id: "all", label: "전체" }, { id: "digital", label: "디지털 제품" },
-  { id: "commerce", label: "커머스" }, { id: "education", label: "교육·콘텐츠" },
+  { id: "education", label: "교육·콘텐츠" },
   { id: "lifestyle", label: "라이프스타일" },
 ];
 

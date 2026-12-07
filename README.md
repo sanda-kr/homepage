@@ -57,7 +57,9 @@ Pull request에는 `Validate website`가 실행됩니다. `main` 변경 시 `Dep
 
 `/` · `/about/` · `/business/` · `/contact/` · `/notices/`
 
-브랜드 상세: `/projects/linkmarry/`, `/projects/highland/`, `/projects/mimo/`, `/projects/commerce/`, `/projects/education/`, `/projects/stay/`, `/projects/newzip/`, `/projects/media/`, `/projects/damsojeong/`, `/projects/mandeulbom/`, `/projects/routeone/`.
+브랜드 상세: `/projects/linkmarry/`, `/projects/highland/`, `/projects/mimo/`, `/projects/education/`, `/projects/stay/`, `/projects/newzip/`, `/projects/media/`, `/projects/damsojeong/`, `/projects/mandeulbom/`, `/projects/routeone/`, `/projects/zipnote/`.
+
+보관 경로 `/projects/commerce/`는 SANDA Connect 공동구매 사업의 보관 안내이며 noindex이고 사이트맵에서 제외됩니다. 숙소 운영 Connect는 공개 목록에 포함하지 않습니다.
 
 사업 목록 동기화 기준: [공개 포트폴리오 관리](docs/portfolio-sync.md).
 
