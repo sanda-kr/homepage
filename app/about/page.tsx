@@ -8,7 +8,7 @@ import { absoluteUrl, COMPANY_NAME, COMPANY_LEGAL_NAME, CONTACT_EMAIL } from "@/
 
 export const metadata: Metadata = {
   title: "회사소개",
-  description: "SANDA INC(주식회사 산다)는 소프트웨어와 AI 서비스, 교육 콘텐츠를 통해 더 나은 일상의 경험을 만듭니다.",
+  description: "SANDA INC(주식회사 산다)는 디지털 제품과 플랫폼, 커머스, 교육 콘텐츠를 통해 더 나은 일상의 경험을 만듭니다.",
   alternates: { canonical: absoluteUrl("/about/") },
   openGraph: { title: "회사소개 | SANDA INC", description: "좋은 아이디어를, 오래 쓰이는 서비스로.", url: absoluteUrl("/about/"), images: [{ url: absoluteUrl("/opengraph-image/sanda-inc.png"), width: 1200, height: 630, alt: "SANDA INC · 주식회사 산다" }] },
 };
@@ -39,7 +39,7 @@ export default function AboutPage() {
         <div className="section-heading"><div><p className="eyebrow">COMPANY INFORMATION</p><h2 id="facts-heading">회사 정보</h2></div></div>
         <dl className="fact-list">
           <div className="fact-row"><dt>회사명</dt><dd>{COMPANY_LEGAL_NAME}<small>{COMPANY_NAME}</small></dd></div>
-          <div className="fact-row"><dt>사업영역</dt><dd>디지털 제품·플랫폼 / 교육·콘텐츠</dd></div>
+          <div className="fact-row"><dt>사업영역</dt><dd>디지털 제품·플랫폼 / 커머스·유통 / 교육·콘텐츠</dd></div>
           <div className="fact-row"><dt>공식 문의</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
           <div className="fact-row"><dt>전자공고</dt><dd><Link className="text-link" href="/notices/">공고 확인하기 <ArrowUpRight size={18} aria-hidden="true" /></Link></dd></div>
         </dl>

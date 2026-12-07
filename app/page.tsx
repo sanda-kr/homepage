@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Layers3, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Layers3, ScanLine, Sparkles } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BrandGlyph from "@/components/BrandGlyph";
@@ -31,7 +31,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hero-eyebrow"><span /> SANDA INC <i /> 주식회사 산다</p>
             <h1 id="hero-heading">일상의 중요한 순간을<br /><span>더 쉽고, 더 특별하게.</span></h1>
-            <p className="hero-description">소프트웨어와 AI, 콘텐츠를 연결해<br />일상에 필요한 제품과 서비스를 만듭니다.</p>
+            <p className="hero-description">소프트웨어와 AI, 커머스·콘텐츠를 연결해<br />일상에 필요한 제품과 서비스를 만듭니다.</p>
             <div className="hero-actions">
               <Link className="button button-white" href="/business/">사업영역 살펴보기 <ArrowRight size={20} aria-hidden="true" /></Link>
               <Link className="hero-about-link" href="/about/">회사소개 <ArrowUpRight size={19} aria-hidden="true" /></Link>
@@ -54,7 +54,7 @@ export default function Home() {
           </div>
           <div className="business-area-grid">
             {businessAreas.map((area, index) => <Link key={area.id} className="business-area" href={`/business/#${area.id}`}>
-              <div className="business-area-top"><span className="index-number">0{index + 1}</span>{index === 0 ? <Layers3 size={29} strokeWidth={1.3} aria-hidden="true" /> : <Sparkles size={29} strokeWidth={1.3} aria-hidden="true" />}</div>
+              <div className="business-area-top"><span className="index-number">0{index + 1}</span>{index === 0 ? <Layers3 size={29} strokeWidth={1.3} aria-hidden="true" /> : index === 1 ? <ScanLine size={29} strokeWidth={1.3} aria-hidden="true" /> : <Sparkles size={29} strokeWidth={1.3} aria-hidden="true" />}</div>
               <p className="eyebrow">{area.english}</p><h3>{area.name}</h3><p>{area.description}</p>
               <div className="business-area-bottom"><span>{area.focus.slice(0, 2).join(" · ")}</span><ArrowUpRight size={23} aria-hidden="true" /></div>
             </Link>)}

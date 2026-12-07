@@ -34,12 +34,12 @@
 - 조정자: /root, 홈페이지 담당 배정 전 계획 저장.
 - 다음 행동: 담당자가 홈페이지와 확인된 서비스 소스·응답을 검토하고 링크 및 SEO 내용을 구현한다.
 
-### 추가 지시 — 공동구매 사업 보관
+### 당시 보관 처리 — 대상 오해로 이후 취소
 
-- 대표가 진행하지 않는 SANDA Connect 공동구매 사업의 삭제·아카이빙을 지시했다.
-- 활성 포트폴리오와 사업영역에서 제거한다. 기존 `/projects/commerce/`는 noindex 보관 안내로 유지하고 사이트맵에서 제외한다.
-- 숙소 Connect도 공개 목록에 추가하지 않는다. 별도의 내부 도구다.
-- 기록: [공동구매 사업 보관](../archive/sanda-connect.md).
+- 작업자는 대표의 Connect 보관 지시를 공동구매 사업에 대한 지시로 잘못 해석했다. 그 결과 활성 포트폴리오·사업영역·문의 분류에서 공동구매를 제거하고 `/projects/commerce/`를 noindex 보관 안내로 변경했다.
+- 대표가 보관 대상은 사용하지 않는 숙소 일정·청소 관리 Connect이며 공동구매 SANDA Connect는 보관 대상이 아니라고 정정했다. 공동구매 소개와 검색 허용 상태를 복구하며, 위 보관 처리는 현재 운영 기준이 아니다.
+- 숙소 Connect는 공개 목록에 추가하지 않는다. 여섯 서비스 연결과 SEO 개선은 유지한다.
+- 기록: [보관 대상 정정](../archive/sanda-connect.md) · [복구 작업](2026-12-07-connect-archive-correction.md).
 
 ### 구현
 
@@ -55,7 +55,7 @@
 - `npm run typecheck`: 성공.
 - `NEXT_PUBLIC_BASE_PATH=/homepage npm run build`: 성공, 33개 정적 산출물 생성.
 - `NEXT_PUBLIC_BASE_PATH=/homepage npm run verify:static`: 성공. 색인 대상 16경로, HTML 20개, 공유 이미지 참조 16개, 내부 링크·자산·canonical·OG 확인.
-- 검증기는 홈 최초 HTML의 공개 서비스 6개 링크와 숙소 Connect 비노출, 보관 경로 noindex 및 sitemap 제외를 함께 확인한다.
+- 이전 변경 당시 검증기는 홈 최초 HTML의 공개 서비스 6개 링크와 숙소 Connect 비노출, 잘못 보관한 공동구매 경로의 noindex·sitemap 제외를 확인했다. 정정 작업에서는 공동구매 정상 소개·검색 허용·sitemap 포함을 확인하도록 갱신한다.
 - 로컬 Chromium 실행 파일이 제공되지 않아 브라우저 화면 검수는 수행하지 못했다. 정적 링크·메타와 빌드는 검증 완료이며 실제 Pages 배포 결과는 조정자가 확인한다.
 
 ## 이어받을 지점

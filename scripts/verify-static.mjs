@@ -10,7 +10,7 @@ const failures = new Set();
 const checkedFiles = new Map();
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
-  ...["linkmarry", "highland", "mimo", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone", "zipnote"].map(slug => `/projects/${slug}/`)];
+  ...["linkmarry", "highland", "mimo", "commerce", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone", "zipnote"].map(slug => `/projects/${slug}/`)];
 const publicServices = [
   "https://www.linkmarry.com/",
   "https://mino-frontend-psi.vercel.app/",
@@ -125,13 +125,9 @@ if (homeFile) {
   const home = await fileText(homeFile);
   const destinations = new Set(tags(home, "a").map(tag => tag.href));
   for (const url of publicServices) if (!destinations.has(url)) fail(`Home HTML omits a confirmed service link: ${url}`);
-  if (destinations.has(basePath + "/projects/commerce/")) fail("Archived commerce project is still listed on the homepage");
+  if (!destinations.has(basePath + "/projects/commerce/")) fail("Homepage must link to the SANDA Connect commerce introduction");
   if (home.includes("connect-fawn-five.vercel.app")) fail("Internal Connect workspace must not be listed as a public service");
 }
-const archivedFile = await exportedFile("/projects/commerce/");
-if (!archivedFile) fail("Missing archival notice for the former commerce URL");
-else if (!tags(await fileText(archivedFile), "meta").some(tag => tag.name === "robots" && tag.content?.includes("noindex"))) fail("Archived commerce page must be noindex");
-if (canonicalRoutes.has("/projects/commerce/")) fail("Sitemap must omit the archived commerce project");
 
 let images = 0;
 for (const file of htmlFiles) {
@@ -159,6 +155,7 @@ for (const file of htmlFiles) {
   const canonical = tags(html, "link").find(tag => tag.rel === "canonical")?.href;
   if (canonical !== expectedCanonical) fail(`${route}: canonical should be ${expectedCanonical}, got ${canonical ?? "none"}`);
   const meta = tags(html, "meta");
+  if (meta.some(tag => /^(robots|googlebot)$/.test(tag.name ?? "") && /\bnoindex\b/i.test(tag.content ?? ""))) fail(`${route}: sitemap pages must allow indexing`);
   if (meta.find(tag => tag.property === "og:url")?.content !== expectedCanonical) fail(`${route}: Open Graph URL must match its canonical`);
   if (!meta.find(tag => tag.name === "description")?.content) fail(`${route}: missing description`);
   if (!/<title>[^<]*SANDA INC[^<]*<\/title>/.test(html)) fail(`${route}: page title must include SANDA INC`);

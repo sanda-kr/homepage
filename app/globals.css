@@ -94,7 +94,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 /* Business and brand discovery */
 .business-overview { background: #fff; }
-.business-area-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #bcbcc9; border-bottom: 1px solid var(--line); }
+.business-area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #bcbcc9; border-bottom: 1px solid var(--line); }
 .business-area { padding: 35px 32px 29px; display: flex; flex-direction: column; transition: background .2s; }
 .business-area:first-child { padding-left: 0; }
 .business-area:last-child { padding-right: 0; }

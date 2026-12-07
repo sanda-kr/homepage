@@ -1,4 +1,4 @@
-export type PortfolioCategory = "digital" | "education" | "lifestyle";
+export type PortfolioCategory = "digital" | "commerce" | "education" | "lifestyle";
 
 export type PortfolioItem = {
   id: string;
@@ -37,6 +37,14 @@ export const businessAreas: BusinessArea[] = [
     description: "웹·모바일 제품과 AI 서비스, 온라인 플랫폼을 기획하고 개발합니다. 사람들의 필요를 기술로 구현하고, 사용 경험을 개선합니다.",
     focus: ["소프트웨어·SaaS", "AI 서비스", "온라인 플랫폼"],
     brandIds: ["linkmarry", "highland", "mimo", "damsojeong", "mandeulbom", "routeone", "zipnote"],
+  },
+  {
+    id: "commerce",
+    name: "커머스·유통",
+    english: "COMMERCE & DISTRIBUTION",
+    description: "다양한 상품을 소개하고 연결하는 온라인 유통사업을 준비합니다. 상품 큐레이션과 자체 판매 채널, 공동구매를 통해 구매 경험을 넓혀갑니다.",
+    focus: ["상품 큐레이션", "온라인 유통", "공동구매"],
+    brandIds: ["commerce"],
   },
   {
     id: "education",
@@ -99,6 +107,21 @@ export const portfolio: PortfolioItem[] = [
     href: "https://mino-frontend-psi.vercel.app/",
     linkLabel: "커플 대화 체험 살펴보기",
     accent: "lavender",
+  },
+  {
+    id: "commerce",
+    name: "SANDA Connect",
+    shortName: "커머스·유통",
+    seoTitle: "SANDA Connect · 상품 큐레이션과 공동구매",
+    summary: "다양한 상품을 연결하는 온라인 유통",
+    division: "commerce",
+    eyebrow: "COMMERCE & CURATION",
+    headline: "좋은 제품을\n좋은 방식으로.",
+    description: "다양한 상품의 큐레이션과 온라인 판매, 공동구매를 연결하는 커머스 사업을 준비합니다.",
+    categories: ["commerce"],
+    status: "building",
+    statusLabel: "준비 중",
+    accent: "lime",
   },
   {
     id: "education",

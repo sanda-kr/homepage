@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Handshake, MessageSquare, Code2, Presentation } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Handshake, MessageSquare, Package, Presentation } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 const topics = [
   { label: "사업 제휴", icon: Handshake, description: "협업하고 싶은 사업이나 서비스, 제안 배경과 함께할 내용을 알려주세요." },
-  { label: "소프트웨어·AI", icon: Code2, description: "개발·연동하려는 기능과 이용 환경 등 검토에 필요한 내용을 함께 보내주세요." },
+  { label: "상품 공급·유통", icon: Package, description: "상품 소개와 유통 방식, 공급 조건 등 검토에 필요한 내용을 함께 보내주세요." },
   { label: "교육·콘텐츠", icon: Presentation, description: "교육 주제와 콘텐츠 유형, 대상과 협업 범위를 알려주세요." },
   { label: "기타 문의", icon: MessageSquare, description: "문의 내용과 회신받을 연락처를 남겨주시면 내용을 확인하겠습니다." },
 ];
