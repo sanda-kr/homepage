@@ -10,7 +10,7 @@ const failures = new Set();
 const checkedFiles = new Map();
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
-  ...["linkmarry", "highland", "mimo", "commerce", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone", "zipnote"].map(slug => `/projects/${slug}/`)];
+  ...["linkmarry", "highland", "mimo", "commerce", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone", "zipnote", "folvilo"].map(slug => `/projects/${slug}/`)];
 const publicServices = [
   "https://www.linkmarry.com/",
   "https://mino-frontend-psi.vercel.app/",
@@ -18,6 +18,7 @@ const publicServices = [
   "https://mandeulbom.vercel.app/",
   "https://routeone-theta.vercel.app/",
   "https://zipnote-alpha.vercel.app/",
+  "https://folvilo.vercel.app/",
 ];
 const allowedProductOrigins = [
   ...publicServices.map(url => new URL(url).origin),
@@ -179,3 +180,4 @@ if (failures.size) {
   process.exit(1);
 }
 console.log(`Verified ${canonicalRoutes.size} public routes, ${htmlFiles.length} HTML files, ${images} sharing-image references, internal links, assets, contact address, and SEO metadata.`);
+

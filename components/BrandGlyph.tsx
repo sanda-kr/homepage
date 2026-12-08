@@ -1,4 +1,4 @@
-import { BookOpen, Heart, House, ShoppingBag, Building2, Newspaper, Play, MessageCircle, Film, ShieldCheck } from "lucide-react";
+import { BookOpen, Heart, House, ShoppingBag, Building2, Newspaper, Play, MessageCircle, Film, ShieldCheck, FileText } from "lucide-react";
 import { assetPath } from "@/lib/site";
 
 export default function BrandGlyph({ id }: { id: string }) {
@@ -13,6 +13,8 @@ export default function BrandGlyph({ id }: { id: string }) {
       id === "mandeulbom" ? <Film size={23} strokeWidth={1.6} /> :
       id === "routeone" ? <ShieldCheck size={23} strokeWidth={1.6} /> :
       id === "zipnote" ? <Building2 size={23} strokeWidth={1.6} /> :
+      id === "folvilo" ? <FileText size={23} strokeWidth={1.6} /> :
       id === "education" ? <BookOpen size={24} strokeWidth={1.7} /> : <House size={23} strokeWidth={1.6} />}
   </span>;
 }
+

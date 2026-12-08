@@ -36,7 +36,7 @@ export const businessAreas: BusinessArea[] = [
     english: "TECHNOLOGY & PLATFORMS",
     description: "웹·모바일 제품과 AI 서비스, 온라인 플랫폼을 기획하고 개발합니다. 사람들의 필요를 기술로 구현하고, 사용 경험을 개선합니다.",
     focus: ["소프트웨어·SaaS", "AI 서비스", "온라인 플랫폼"],
-    brandIds: ["linkmarry", "highland", "mimo", "damsojeong", "mandeulbom", "routeone", "zipnote"],
+    brandIds: ["linkmarry", "highland", "mimo", "damsojeong", "mandeulbom", "routeone", "zipnote", "folvilo"],
   },
   {
     id: "commerce",
@@ -263,4 +263,22 @@ export const portfolio: PortfolioItem[] = [
     linkLabel: "집노트에서 집값 비교하기",
     accent: "sky",
   },
+  {
+    id: "folvilo",
+    name: "Folvilo",
+    shortName: "무료 파일 작업실",
+    seoTitle: "Folvilo · 무료 PDF·이미지·문서 파일 도구",
+    summary: "PDF·이미지·문서를 다루는 무료 웹 도구",
+    division: "digital",
+    eyebrow: "FILE WORKSPACE",
+    headline: "매일의 파일 작업을,\n브라우저에서 간편하게.",
+    description: "PDF·이미지·문서를 열고 변환·정리하는 무료 파일 도구입니다. 필요한 도구와 지원 형식을 확인하고 브라우저에서 작업한 결과를 내려받으세요.",
+    categories: ["digital"],
+    status: "live",
+    statusLabel: "무료 파일 도구 공개",
+    href: "https://folvilo.vercel.app/",
+    linkLabel: "무료 파일 도구 사용하기",
+    accent: "sky",
+  },
 ];
+
