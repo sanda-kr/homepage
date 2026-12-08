@@ -39,6 +39,7 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
     case "mandeulbom":
     case "routeone":
     case "zipnote":
+    case "folvilo":
       return <div className={`project-art art-new-brand art-${item.id}`}>
         <span className="art-label">{item.eyebrow}</span>
         <span className="new-brand-orbit" aria-hidden="true" />
@@ -53,3 +54,4 @@ export default function ProjectArtwork({ item }: { item: PortfolioItem }) {
       </div>;
   }
 }
+
