@@ -19,6 +19,9 @@ const publicServices = [
   "https://routeone-theta.vercel.app/",
   "https://zipnote-alpha.vercel.app/",
   "https://folvilo.vercel.app/",
+  "https://sanda-commerce-guide.celestialmorel8.chatgpt.site/supplier-proposal/",
+  "https://newzip-media.web.app/partnership/",
+  "https://www.youtube.com/@SANDACaseFiles",
 ];
 const allowedProductOrigins = [
   ...publicServices.map(url => new URL(url).origin),

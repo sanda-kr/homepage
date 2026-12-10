@@ -120,7 +120,9 @@ export const portfolio: PortfolioItem[] = [
     description: "다양한 상품의 큐레이션과 온라인 판매, 공동구매를 연결하는 커머스 사업을 준비합니다.",
     categories: ["commerce"],
     status: "building",
-    statusLabel: "준비 중",
+    statusLabel: "공급 제안 안내 공개",
+    href: "https://sanda-commerce-guide.celestialmorel8.chatgpt.site/supplier-proposal/",
+    linkLabel: "공급 제안서 작성하기",
     accent: "lime",
   },
   {
@@ -167,6 +169,8 @@ export const portfolio: PortfolioItem[] = [
     "description": "편의점·카페·생활·뷰티 신상품을 소개하는 인스타그램 매거진입니다.",
     "status": "live",
     "statusLabel": "콘텐츠 운영 중",
+    "href": "https://newzip-media.web.app/partnership/",
+    "linkLabel": "제작 샘플 보고 견적 문의하기",
     "accent": "lime",
     "categories": [
       "education"
@@ -176,14 +180,16 @@ export const portfolio: PortfolioItem[] = [
     "id": "media",
     "name": "SANDA Media",
     "shortName": "미디어·영상 콘텐츠",
-    "seoTitle": "SANDA Media · 소피아의 발견과 영상 콘텐츠",
+    "seoTitle": "SANDA Media · SANDA 사건기록실과 영상 콘텐츠",
     "summary": "이야기를 영상으로 전하는 미디어",
     "division": "education",
     "eyebrow": "VIDEO & STORYTELLING",
     "headline": "이야기를 발견하고,\n영상으로 전합니다.",
-    "description": "유튜브 채널 ‘소피아의 발견’을 중심으로 영상 콘텐츠를 기획하고 제작합니다.",
+    "description": "유튜브 채널 ‘SANDA 사건기록실’을 중심으로 영상 콘텐츠를 기획하고 제작합니다.",
     "status": "live",
     "statusLabel": "채널 운영 중",
+    "href": "https://www.youtube.com/@SANDACaseFiles",
+    "linkLabel": "유튜브에서 영상 보기",
     "accent": "sky",
     "categories": [
       "education"
