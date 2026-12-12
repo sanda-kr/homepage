@@ -15,6 +15,7 @@ export type PortfolioItem = {
   statusLabel: string;
   href?: string;
   linkLabel?: string;
+  relatedAction?: { label: string; href: string };
   accent: string;
 };
 
@@ -71,7 +72,8 @@ export const portfolio: PortfolioItem[] = [
     status: "live",
     statusLabel: "서비스 공개",
     href: "https://www.linkmarry.com/",
-    linkLabel: "서비스 방문하기",
+    linkLabel: "모바일 청첩장 보러 가기",
+    relatedAction: { label: "결혼 감사장 만들기", href: "https://www.linkmarry.com/appreciation" },
     accent: "peach",
   },
   {
@@ -155,6 +157,7 @@ export const portfolio: PortfolioItem[] = [
     categories: ["lifestyle"],
     status: "building",
     statusLabel: "프로젝트 소개",
+    relatedAction: { label: "에어비앤비에서 망원 산다 숙소 보기", href: "https://www.airbnb.co.kr/rooms/1726745790581491415" },
     accent: "sand",
   },
   {
