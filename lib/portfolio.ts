@@ -142,6 +142,7 @@ export const portfolio: PortfolioItem[] = [
     statusLabel: "콘텐츠 공개",
     href: "https://inf.run/4HLHM",
     linkLabel: "강의 살펴보기",
+    relatedAction: { label: "클래스101 에어비앤비 운영 강의 보기", href: "https://class101.net/ko/products/6b1178c14ab8e66ccee571ef" },
     accent: "sky",
   },
   {
