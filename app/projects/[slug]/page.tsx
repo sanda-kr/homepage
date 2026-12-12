@@ -129,10 +129,18 @@ export default async function BrandStoryPage({ params }: Props) {
                       <Mail size={18} aria-hidden="true" />
                     </a>
                   )}
-                  <a className="text-link" href="#story">
-                    브랜드 이야기
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </a>
+                  {item.relatedAction ? (
+                    <a className="text-link" href={item.relatedAction.href} target="_blank" rel="noopener noreferrer">
+                      {item.relatedAction.label}
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                      <span className="sr-only"> (새 창)</span>
+                    </a>
+                  ) : (
+                    <a className="text-link" href="#story">
+                      브랜드 이야기
+                      <ArrowRight size={17} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </div>
               <div className="project-hero-art">
