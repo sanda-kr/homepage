@@ -31,7 +31,14 @@ export const metadata: Metadata = {
 };
 
 type Notice = { id: string; date: string; title: string; body: string };
-const notices: Notice[] = [];
+const notices: Notice[] = [
+  {
+    id: "incorporation-2026-12",
+    date: "2026-12-14",
+    title: "SANDA 법인 설립공고 (일반공지)",
+    body: "SANDA의 법인 설립등기가 완료되었음을 안내드립니다. 앞으로 주요 회사 소식과 법정공고는 관련 법령 및 정관에 따라 공식 홈페이지 전자공고 게시판을 통해 안내하겠습니다. 많은 관심과 성원 부탁드립니다.",
+  },
+];
 
 export default function NoticesPage() {
   return (
