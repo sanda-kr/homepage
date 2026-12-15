@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { assetPath, CONTACT_EMAIL } from "@/lib/site";
+import { appMetadata, mobileApp, mobileApps } from "@/lib/mobile-apps";
+
+type Props = { params: Promise<{slug:string}> };
+export function generateStaticParams() { return mobileApps.map(({slug})=>({slug})); }
+export const dynamicParams = false;
+export async function generateMetadata({params}:Props) {
+  const app = mobileApp((await params).slug); if (!app) notFound();
+  return appMetadata('/apps/'+app.slug+'/',app.name,app.intro);
+}
+export default async function AppPage({params}:Props) {
+  const app = mobileApp((await params).slug); if (!app) notFound();
+  const path = '/apps/'+app.slug+'/';
+  return <><Link className="mobile-back" href="/apps/">← 모바일 앱</Link>
+    <div className="mobile-intro"><div><span>{app.category}</span><h1>{app.name}</h1><p>{app.intro}</p></div>
+      <img src={assetPath('/apps-art/'+app.slug+'.jpg')} alt={app.image} width="720" height="420"/></div>
+    <div className="mobile-detail"><section><h2>주요 기능</h2><ul>{app.actions.map(action=><li key={action}>{action}</li>)}</ul></section>
+    <section><h2>배포 및 지원</h2><p>현재 비공개 개발판을 검증하고 있습니다. 공개 스토어 버전이 준비되면 이 페이지에서 안내합니다.</p>
+    <p><a href={'mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(app.name+' 문의')}>{CONTACT_EMAIL}</a></p></section></div>
+    <nav className="mobile-links" aria-label={app.name+' 정책'}><Link href={path+'terms/'}>이용약관</Link><Link href={path+'privacy/'}>개인정보 처리방침</Link></nav></>;
+}

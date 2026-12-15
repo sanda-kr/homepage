@@ -12,7 +12,7 @@ export default function SiteFooter() {
         </div>
         <nav className="footer-nav" aria-label="하단 메뉴">
           <Link href="/about/">회사소개</Link><Link href="/business/">사업영역</Link>
-          <Link href="/#brands">브랜드</Link><Link href="/notices/">전자공고</Link><Link href="/contact/">문의</Link>
+          <Link href="/#brands">브랜드</Link><Link href="/apps/">모바일 앱</Link><Link href="/notices/">전자공고</Link><Link href="/contact/">문의</Link>
         </nav>
         <div className="footer-contact">
           <span className="eyebrow">BUSINESS INQUIRIES</span>
