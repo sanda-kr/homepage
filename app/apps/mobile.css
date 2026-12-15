@@ -13,4 +13,7 @@
 .mobile-detail ul {padding-left:1.1rem}.mobile-links {display:flex;flex-wrap:wrap;gap:24px}
 .mobile-pages a:not(.mobile-card) {text-decoration:underline;text-underline-offset:4px}.mobile-back,.mobile-links a {display:inline-flex;min-height:44px;align-items:center}
 .mobile-policy {max-width:720px}.mobile-policy h2 {margin-top:28px}.mobile-policy h1 {margin-bottom:8px}
+.mobile-example {margin:18px 0 0;padding:24px;background:#eeede8;border-radius:16px;text-align:center}
+.mobile-example img {display:block;width:100%;max-width:330px;height:auto;margin:0 auto;border-radius:12px}
+.mobile-example figcaption {margin:12px 0 0;font-size:.875rem;color:#49464e}
 @media(max-width:760px){.mobile-pages{padding:32px 0 48px}.mobile-cards,.mobile-detail,.mobile-intro{grid-template-columns:1fr}.mobile-intro{gap:16px}.mobile-cards{gap:18px}}

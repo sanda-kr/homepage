@@ -17,7 +17,11 @@ export default async function AppPage({params}:Props) {
     <div className="mobile-intro"><div><span>{app.category}</span><h1>{app.name}</h1><p>{app.intro}</p></div>
       <img src={assetPath('/apps-art/'+app.slug+'.jpg')} alt={app.image} width="720" height="420"/></div>
     <div className="mobile-detail"><section><h2>주요 기능</h2><ul>{app.actions.map(action=><li key={action}>{action}</li>)}</ul></section>
-    <section><h2>배포 및 지원</h2><p>현재 비공개 개발판을 검증하고 있습니다. 공개 스토어 버전이 준비되면 이 페이지에서 안내합니다.</p>
+    <section id="support"><h2>배포 및 지원</h2><p>Android {app.version}은 사내 테스트판입니다. 공개 스토어 버전이 준비되면 이 페이지에서 안내합니다.</p>
     <p><a href={'mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(app.name+' 문의')}>{CONTACT_EMAIL}</a></p></section></div>
-    <nav className="mobile-links" aria-label={app.name+' 정책'}><Link href={path+'terms/'}>이용약관</Link><Link href={path+'privacy/'}>개인정보 처리방침</Link></nav></>;
+    <nav className="mobile-links" aria-label={app.name+' 정책'}><Link href={path+'terms/'}>이용약관</Link><Link href={path+'privacy/'}>개인정보 처리방침</Link></nav>
+    <figure className="mobile-example">
+      <img src={assetPath('/apps-art/'+app.slug+'-screen.webp')} alt={app.screen} width="660" height="1174" loading="lazy"/>
+      <figcaption>Android 실행 화면 · 앱에 포함된 예시 데이터</figcaption>
+    </figure></>;
 }
