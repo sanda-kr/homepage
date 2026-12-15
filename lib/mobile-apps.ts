@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 export const mobileApps = [
+  { slug: "sanda-ledger", name: "산다가계부", category: "일상 가계부", image: "산다가계부의 월별 지출과 계좌 내역 실행 화면",
+    screen: "예시 장부에서 이번 달 수입과 지출, 날짜별 거래를 확인하는 화면", version: "1.0.0",
+    download: "https://github.com/sanda-kr/homepage/releases/download/sanda-ledger-v1.0.0/sanda-ledger-1.0.0.apk",
+    intro: "오늘 쓴 돈을 기록하고, 월말에는 통장 잔액과 내 장부가 맞는지 확인하세요.",
+    actions: ["지출·수입을 입력하고 자주 쓰는 거래를 다시 불러옵니다.", "현금 인출이나 통장 사이 이체는 두 계좌에 함께 반영합니다.", "달력에서 하루 내역을 보고 월 예산과 분류별 지출을 확인합니다.", "계좌의 실제 잔액을 입력해 차액을 확인하고, 기간을 넘어 거래처나 메모를 검색합니다."],
+    records: "계좌 이름과 시작 잔액, 날짜별 거래·금액·분류·메모, 월 예산",
+    limitation: "잔액과 통계는 직접 입력한 기록으로 계산합니다. 실제 계좌 잔액은 금융기관에서 확인해 주세요." },
   { slug: "hakgisallim", name: "학기살림", category: "생활비 가계부", image: "학기 예산을 기록하는 장부와 연필",
     screen: "예시 가계부에서 오늘 쓸 수 있는 돈과 예정된 기숙사비를 함께 확인하는 화면", version: "0.2.0",
     intro: "기숙사비를 따로 남겨 두고, 오늘 얼마까지 쓸 수 있는지 확인하세요.",

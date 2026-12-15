@@ -17,3 +17,5 @@
 .mobile-example img {display:block;width:100%;max-width:330px;height:auto;margin:0 auto;border-radius:12px}
 .mobile-example figcaption {margin:12px 0 0;font-size:.875rem;color:#49464e}
 @media(max-width:760px){.mobile-pages{padding:32px 0 48px}.mobile-cards,.mobile-detail,.mobile-intro{grid-template-columns:1fr}.mobile-intro{gap:16px}.mobile-cards{gap:18px}}
+
+.mobile-pages a.mobile-download {display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:10px 20px;background:#352945;color:#fff;border-radius:10px;font-weight:700;text-decoration:none}.mobile-download:focus-visible{outline:3px solid #796686;outline-offset:3px}
