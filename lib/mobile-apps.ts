@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 export const mobileApps = [
-  { slug: "sanda-ledger", name: "산다가계부", category: "일상 가계부", image: "산다가계부의 월별 지출과 계좌 내역 실행 화면",
-    screen: "예시 장부에서 이번 달 수입과 지출, 날짜별 거래를 확인하는 화면", version: "1.0.0",
-    download: "https://github.com/sanda-kr/homepage/releases/download/sanda-ledger-v1.0.0/sanda-ledger-1.0.0.apk",
+  { slug: "sanda-ledger", name: "산다가계부", category: "일상 가계부", image: "산다가계부의 거래 내역과 지출 통계 실행 화면",
+    screen: "예시 장부에서 이번 달 수입과 지출, 날짜별 거래를 확인하는 화면", version: "1.1.0",
+    download: "https://github.com/sanda-kr/homepage/releases/download/sanda-ledger-v1.1.0/sanda-ledger-1.1.0.apk",
+    gallery: [
+      { file: "sanda-ledger-screen", title: "거래 내역", alt: "월 지출과 최근 거래 금액을 확인하는 예시 장부" },
+      { file: "sanda-ledger-stats", title: "지출 통계", alt: "이번 달 지출에서 분류별 금액과 비중을 확인하는 통계 화면" },
+      { file: "sanda-ledger-calendar", title: "지출 달력", alt: "날짜를 선택해 해당 일자의 지출과 내역을 확인하는 달력" },
+    ],
     intro: "오늘 쓴 돈을 기록하고, 월말에는 통장 잔액과 내 장부가 맞는지 확인하세요.",
     actions: ["지출·수입을 입력하고 자주 쓰는 거래를 다시 불러옵니다.", "현금 인출이나 통장 사이 이체는 두 계좌에 함께 반영합니다.", "달력에서 하루 내역을 보고 월 예산과 분류별 지출을 확인합니다.", "계좌의 실제 잔액을 입력해 차액을 확인하고, 기간을 넘어 거래처나 메모를 검색합니다."],
     records: "계좌 이름과 시작 잔액, 날짜별 거래·금액·분류·메모, 월 예산",

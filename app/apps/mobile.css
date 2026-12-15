@@ -18,4 +18,10 @@
 .mobile-example figcaption {margin:12px 0 0;font-size:.875rem;color:#49464e}
 @media(max-width:760px){.mobile-pages{padding:32px 0 48px}.mobile-cards,.mobile-detail,.mobile-intro{grid-template-columns:1fr}.mobile-intro{gap:16px}.mobile-cards{gap:18px}}
 
-.mobile-pages a.mobile-download {display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:10px 20px;background:#352945;color:#fff;border-radius:10px;font-weight:700;text-decoration:none}.mobile-download:focus-visible{outline:3px solid #796686;outline-offset:3px}
+.mobile-pages a.mobile-download {display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:10px 20px;background:#4854d6;color:#fff;border-radius:10px;font-weight:700;text-decoration:none}.mobile-download:focus-visible{outline:3px solid #796686;outline-offset:3px}
+
+.native-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin:32px 0}
+.native-gallery figure {margin:0;min-width:0}
+.native-gallery figcaption {font-size:1rem;font-weight:650;margin:0 0 10px}
+.native-gallery img {display:block;width:100%;height:auto;border:1px solid #d9dee8;border-radius:16px}
+@media (max-width:560px) {.native-gallery{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:0 0 12px}.native-gallery figure{flex:0 0 min(78%,300px);scroll-snap-align:start}}

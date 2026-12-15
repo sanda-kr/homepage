@@ -22,8 +22,15 @@ export default async function AppPage({params}:Props) {
       : <p>Android {app.version}은 사내 테스트판입니다. 공개 스토어 버전이 준비되면 이 페이지에서 안내합니다.</p>}
     <p><a href={'mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(app.name+' 문의')}>{CONTACT_EMAIL}</a></p></section></div>
     <nav className="mobile-links" aria-label={app.name+' 정책'}><Link href={path+'terms/'}>이용약관</Link><Link href={path+'privacy/'}>개인정보 처리방침</Link></nav>
-    <figure className="mobile-example">
+    {'gallery' in app ? <section aria-label="앱 실행 화면" className="native-gallery">
+      {app.gallery.map(({ file, title, alt }) => <figure key={file}>
+        <figcaption>{title}</figcaption>
+        <a href={assetPath('/apps-art/'+file+'.webp')} aria-label={title+' 화면 크게 보기'}>
+          <img src={assetPath('/apps-art/'+file+'.webp')} alt={alt} width="390" height="844" loading="lazy"/>
+        </a>
+      </figure>)}
+    </section> : <figure className="mobile-example">
       <img src={assetPath('/apps-art/'+app.slug+'-screen.webp')} alt={app.screen} width="660" height="1174" loading="lazy"/>
       <figcaption>Android 실행 화면 · 앱에 포함된 예시 데이터</figcaption>
-    </figure></>;
+    </figure>}</>;
 }
