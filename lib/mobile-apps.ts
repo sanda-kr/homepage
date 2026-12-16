@@ -2,6 +2,17 @@ import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 export const mobileApps = [
+  { slug: "sanda-fourcut", name: "산다네컷", category: "셀프 포토부스", image: "산다네컷 프레임으로 만든 네 장의 예시 사진",
+    screen: "기기에서 네 장을 찍고 한 컷을 골라 보정하는 네이티브 앱 화면", version: "0.1.0",
+    gallery: [
+      { file: "sanda-fourcut-studio", title: "프레임 선택", alt: "원하는 프레임을 골라 촬영을 시작하는 화면" },
+      { file: "sanda-fourcut-edit", title: "한 컷 보정", alt: "선택한 사진 하나의 밝기와 색감을 조절하는 화면" },
+      { file: "sanda-fourcut-result", title: "완성 사진", alt: "보정한 네 장을 한 장의 프레임에 담은 결과" },
+    ],
+    intro: "프레임을 고르고 네 가지 포즈를 찍어 보세요. 마음에 들지 않는 컷만 다시 찍거나 보정해 한 장의 사진으로 남길 수 있어요.",
+    actions: ["프레임별 포즈 안내에 맞춰 카메라로 찍거나 기기의 사진을 고릅니다.", "다른 세 장을 유지하면서 한 컷만 교체하고 밝기와 색감을 조절합니다.", "네 장을 세로 스트립이나 격자 형태의 JPEG로 저장하고 공유합니다."],
+    records: "선택한 사진과 촬영본, 컷별 편집값, 완성 이미지",
+    limitation: "다른 사람을 촬영하거나 사진을 공유할 때에는 당사자의 동의를 확인해 주세요." },
   { slug: "sanda-pocket", name: "산다포켓", category: "오프라인 자료 보관", image: "산다포켓에서 영상과 PDF를 묶음에 담아 재생하는 화면",
     screen: "배포 페이지에 있는 파일을 선택하고 기기에 보관하는 화면", version: "0.1.1",
     download: "https://github.com/sanda-kr/homepage/releases/download/sanda-pocket-v0.1.1/sanda-pocket-0.1.1.apk",

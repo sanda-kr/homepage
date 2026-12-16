@@ -18,8 +18,13 @@ export async function generateMetadata({params}:Props) {
 export default async function Policy({params}:Props) {
   const {app,policy,title,path}=await details(params);
   return <article className="mobile-policy"><Link className="mobile-back" href={path}>← {app.name}</Link>
-    <h1>{title}</h1><p>{app.name} {'download' in app ? app.version : '비공개 개발판'} · {app.slug === 'sanda-pocket' ? '2026년 12월 16일' : '2026년 12월 15일'} 시행</p>
-    {app.slug === 'sanda-pocket' && policy === 'privacy' ? <>
+    <h1>{title}</h1><p>{app.name} {'download' in app ? app.version : '비공개 개발판'} · {(app.slug === 'sanda-pocket' || app.slug === 'sanda-fourcut') ? '2026년 12월 16일' : '2026년 12월 15일'} 시행</p>
+    {app.slug === 'sanda-fourcut' && policy === 'privacy' ? <>
+      <h2>사진 촬영과 편집</h2><p>카메라 권한을 허용하면 네컷에 사용할 사진을 촬영합니다. 기기의 사진 선택기를 통해 직접 고른 사진도 사용할 수 있습니다. 촬영본과 편집용 사본, 밝기·색감 처리는 기기 안에서 관리합니다. 회사 서버로 사진을 전송하거나 얼굴 인식 프로필을 만들지 않습니다.</p>
+      <h2>사진 저장과 공유</h2><p>저장을 선택하면 완성한 JPEG가 기기의 사진 보관함에 추가됩니다. 공유를 선택하면 기기의 공유 메뉴에서 직접 고른 앱에 완성 사진을 전달합니다. 기기의 사진 백업·동기화 설정과 공유 대상 서비스의 정책이 각 사본에 적용됩니다.</p>
+      <h2>권한과 삭제</h2><p>카메라·사진 권한은 기기 설정에서 변경할 수 있습니다. 앱의 로컬 데이터는 기기에서 앱과 데이터를 삭제해 지울 수 있습니다. 사진 보관함에 저장했거나 공유한 사본은 해당 보관함이나 앱에서 별도로 삭제해 주세요.</p>
+      <h2>문의</h2><p>사내 테스트판은 회원 가입, 광고, 스토어 결제를 사용하지 않습니다. 이메일 문의 시 회신 주소와 직접 보낸 내용을 답변에 사용합니다. 사진 첨부 없이 문의할 수 있으며, 보관된 문의의 삭제를 요청할 수 있습니다.</p>
+    </> : app.slug === 'sanda-pocket' && policy === 'privacy' ? <>
       <h2>기기에 보관하는 자료</h2><p>묶음 이름, 파일 주소와 출처, 파일 이름, 전송 상태와 받은 파일을 기기에 저장합니다. 회원가입 없이 사용할 수 있습니다.</p>
       <h2>주소를 열거나 파일을 받을 때</h2><p>기기에서 입력한 주소의 서버에 직접 연결합니다. 해당 사이트와 그 페이지가 불러오는 외부 서비스는 IP 주소, 요청한 경로, 접속 시각 등 통신에 필요한 정보를 받을 수 있습니다. 예제 페이지와 예제 파일은 회사의 GitHub Pages에서 제공합니다.</p>
       <h2>외부 공유와 삭제</h2><p>공유 메뉴에서 선택한 앱으로 해당 파일이 전달됩니다. 보관함에서 파일을 삭제하거나 기기에서 앱과 데이터를 삭제할 수 있습니다. 다른 앱으로 공유한 사본은 그 앱에서 관리해 주세요.</p>
@@ -32,7 +37,7 @@ export default async function Policy({params}:Props) {
       <h2>문의와 개인정보 요청</h2><p>이메일로 문의하면 회신 주소와 직접 작성한 내용을 문의 처리에 사용합니다. 실제 지출 내역, 참여자 이름 등 개인 기록은 보내지 않아도 됩니다. 보관된 문의의 열람·정정·삭제를 요청할 수 있습니다.</p>
     </> : <>
       <h2>제공 서비스</h2><p>{COMPANY_LEGAL_NAME}가 제공하는 {app.name}은 {app.category}에 사용하는 모바일 앱입니다. {'download' in app ? 'Android '+app.version+'을 무료로 사용할 수 있습니다.' : '현재 비공개 개발판은 무료로 사용할 수 있습니다.'}</p>
-      <h2>사용과 기록 관리</h2><p>{app.limitation} {app.slug === 'sanda-pocket' ? '공유하기 전에 배포자의 이용 조건과 파일에 담긴 개인정보를 확인해 주세요.' : '입력한 기록을 공유할 때는 함께 포함된 다른 사람의 정보를 확인해 주세요.'}</p>
+      <h2>사용과 기록 관리</h2><p>{app.limitation} {app.slug === 'sanda-fourcut' ? '완성 사진을 보관할 때에는 기기의 사진첩에서 저장 여부를 확인해 주세요.' : app.slug === 'sanda-pocket' ? '공유하기 전에 배포자의 이용 조건과 파일에 담긴 개인정보를 확인해 주세요.' : '입력한 기록을 공유할 때는 함께 포함된 다른 사람의 정보를 확인해 주세요.'}</p>
       <h2>업데이트</h2><p>새 버전의 설치 안내는 앱 안내 페이지에서 확인할 수 있습니다. 기기 변경이나 앱 삭제 전에 필요한 기록을 별도로 보관해 주세요. 약관과 배포 상태의 변경은 앱 안내 페이지에 게시합니다.</p>
     </>}
     <h2>운영자 연락처</h2><p>{COMPANY_LEGAL_NAME} · <a href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a></p>
