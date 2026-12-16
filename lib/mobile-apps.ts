@@ -3,8 +3,8 @@ import { absoluteUrl } from "@/lib/site";
 
 export const mobileApps = [
   { slug: "sanda-pocket", name: "산다포켓", category: "오프라인 자료 보관", image: "산다포켓에서 영상과 PDF를 묶음에 담아 재생하는 화면",
-    screen: "배포 페이지에 있는 파일을 선택하고 기기에 보관하는 화면", version: "0.1.0",
-    download: "https://github.com/sanda-kr/homepage/releases/download/sanda-pocket-v0.1.0/sanda-pocket-0.1.0.apk",
+    screen: "배포 페이지에 있는 파일을 선택하고 기기에 보관하는 화면", version: "0.1.1",
+    download: "https://github.com/sanda-kr/homepage/releases/download/sanda-pocket-v0.1.1/sanda-pocket-0.1.1.apk",
     gallery: [
       { file: "sanda-pocket-choose", title: "파일 선택", alt: "예제 페이지에서 영상과 PDF를 함께 고르는 화면" },
       { file: "sanda-pocket-library", title: "오프라인 보관함", alt: "두 파일을 모두 내려받은 뒤의 묶음과 파일별 상태" },
