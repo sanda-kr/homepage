@@ -2,6 +2,18 @@ import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 export const mobileApps = [
+  { slug: "sanda-pocket", name: "산다포켓", category: "오프라인 자료 보관", image: "산다포켓에서 영상과 PDF를 묶음에 담아 재생하는 화면",
+    screen: "배포 페이지에 있는 파일을 선택하고 기기에 보관하는 화면", version: "0.1.0",
+    download: "https://github.com/sanda-kr/homepage/releases/download/sanda-pocket-v0.1.0/sanda-pocket-0.1.0.apk",
+    gallery: [
+      { file: "sanda-pocket-choose", title: "파일 선택", alt: "예제 페이지에서 영상과 PDF를 함께 고르는 화면" },
+      { file: "sanda-pocket-library", title: "오프라인 보관함", alt: "두 파일을 모두 내려받은 뒤의 묶음과 파일별 상태" },
+      { file: "sanda-pocket-player", title: "동영상 재생", alt: "기기에 보관한 예제 영상을 재생하는 화면" },
+    ],
+    intro: "여행 안내 영상과 PDF처럼 함께 쓸 자료를 한 묶음에 담아 두고, 인터넷이 끊긴 뒤에도 열어 보세요.",
+    actions: ["파일 주소를 붙여 넣거나 배포 페이지에서 받을 파일을 고릅니다.", "묶음마다 받은 파일과 다시 받아야 할 파일을 확인합니다.", "저장한 영상·음악을 재생하고, 문서는 기기의 공유 메뉴로 보냅니다."],
+    records: "묶음 이름, 파일명과 종류, 원본 주소, 전송 상태와 다운로드한 파일",
+    limitation: "기기에 보관하거나 공유할 권한이 있는 자료만 사용해 주세요. 다운로드를 허용하는 HTTPS 파일과 페이지에 표시된 파일 링크를 지원합니다." },
   { slug: "sanda-ledger", name: "산다가계부", category: "일상 가계부", image: "산다가계부의 거래 내역과 지출 통계 실행 화면",
     screen: "예시 장부에서 이번 달 수입과 지출, 날짜별 거래를 확인하는 화면", version: "1.1.0",
     download: "https://github.com/sanda-kr/homepage/releases/download/sanda-ledger-v1.1.0/sanda-ledger-1.1.0.apk",

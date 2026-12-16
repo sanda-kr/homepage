@@ -20,6 +20,7 @@ export default async function AppPage({params}:Props) {
     <section id="support"><h2>배포 및 지원</h2>{'download' in app
       ? <p>무료 · 버전 {app.version}. Android 7.0 이상 ARM 기기에서 APK 파일을 다운로드한 뒤 열어 설치하세요.</p>
       : <p>Android {app.version}은 사내 테스트판입니다. 공개 스토어 버전이 준비되면 이 페이지에서 안내합니다.</p>}
+    {app.slug === 'sanda-pocket' && <p>iPhone용 앱은 개발 중입니다. App Store 배포 일정은 이 페이지에서 안내합니다.</p>}
     <p><a href={'mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(app.name+' 문의')}>{CONTACT_EMAIL}</a></p></section></div>
     <nav className="mobile-links" aria-label={app.name+' 정책'}><Link href={path+'terms/'}>이용약관</Link><Link href={path+'privacy/'}>개인정보 처리방침</Link></nav>
     {'gallery' in app ? <section aria-label="앱 실행 화면" className="native-gallery">
