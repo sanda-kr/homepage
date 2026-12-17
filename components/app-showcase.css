@@ -1,0 +1,28 @@
+.app-showcase-header{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(14px,4vw,52px);margin-bottom:18px}
+.app-showcase-header h1{margin-top:0;margin-bottom:12px}
+.app-showcase-header p{max-width:44rem;margin:0;color:var(--muted)}
+.app-showcase-language{display:inline-flex;align-items:center;min-height:44px;flex:none}
+.app-showcase-index,.app-showcase-entries{list-style:none;margin:0;padding:0}
+.app-showcase-index{display:flex;flex-wrap:wrap;column-gap:clamp(10px,3vw,24px);margin-bottom:14px}
+.app-showcase-index a,.app-showcase-copy a{display:inline-flex;align-items:center;min-height:44px}
+.app-showcase-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(12px,5vw,68px);padding:clamp(22px,4vw,54px) 0;border-top:1px solid var(--line);scroll-margin-top:8px}
+.app-showcase-entries>li:last-child .app-showcase-entry{border-bottom:1px solid var(--line)}
+.app-showcase-copy{min-width:0;max-width:36rem}
+.app-showcase-copy h2{font-size:clamp(1.5rem,3vw,2.5rem);margin:3px 0 12px}
+.app-showcase-copy p{margin:0 0 10px}
+.app-showcase-copy .app-showcase-category,.app-showcase-copy .app-showcase-state,.app-showcase-entry figcaption,.app-showcase-missing{color:var(--muted);font-size:.92rem}
+.app-showcase-copy .app-showcase-state{font-weight:700}
+.app-showcase-entry figure{min-width:0;margin:0;text-align:center}
+.app-showcase-entry figure a{display:block;background:var(--paper);padding:clamp(10px,2.5vw,24px);border-radius:18px}
+.app-showcase-entry img{display:block;max-width:100%;width:auto;height:auto;max-height:450px;margin:auto;object-fit:contain}
+.app-showcase-entry figcaption{margin-top:8px}
+.app-showcase a:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+.app-showcase-existing{margin-top:52px}
+.app-showcase-existing .mobile-card h3{margin:3px 0 6px;font-size:1.4rem;line-height:1.45}
+@media(max-width:700px){
+  .app-showcase-header h1{font-size:clamp(1.85rem,7vw,3.05rem)}
+  .app-showcase-entry{grid-template-columns:minmax(0,1fr)}
+  .app-showcase-entry figure a{padding:14px}
+  .app-showcase-entry img{max-height:540px}
+}
+@media(max-width:340px){.app-showcase-header{display:block}.app-showcase-language{margin-top:2px}}

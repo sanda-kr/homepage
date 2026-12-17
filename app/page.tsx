@@ -66,6 +66,7 @@ export default function Home() {
           <div className="section-heading"><div><p className="eyebrow">OUR BRANDS</p><h2 id="brands-heading">생각을 서비스로,<br />서비스를 일상으로.</h2></div><p className="section-description">각자의 분야에서 새로운 경험을 만들어가는<br />SANDA INC의 브랜드와 프로젝트를 소개합니다.</p></div>
           <PortfolioExplorer />
           <ServiceDirectory />
+          <Link className="text-link" href="/apps/" style={{ marginTop: 28 }}>산다 모바일 앱 둘러보기 <ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
       </section>
       <section className="section company-section" aria-labelledby="company-heading">
