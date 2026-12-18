@@ -45,3 +45,9 @@
 - 12-19 근거 조사 완료(Claude 작업자 `ctx_682d112d1f71`, 결과 scratchpad `policy-facts-2.json`). `lib/app-policies.ts`에 posecut·hushmark·nuvipet 추가, 쇼케이스 카드에 안내 링크, verify-static 경로 추가. typecheck·build(basePath /homepage)·verify:static(56 경로) 통과.
 - 발견: 포즈컷 앱 안 링크는 `/apps/sanda-fourcut/{,terms/,privacy/}`를 가리킴(기존 산다네컷 페이지, 200). Hushmark는 앱 안 삭제 기능 없음(정책에 '앱 삭제로 지움'으로 명시), Hushmark·Nuvipet은 앱 안 지원·정책 링크 없음. Nuvipet 앱 ID가 개발용(`kr.sanda.nuvipetdev.*`), README 미완료에 brand clearance.
 - 디스코드: 첫 작업자는 창이 다른 Space에 있어 `background_unavailable`로 종료(변경 없음). 대표가 창을 옮기기로 함 → 같은 Task를 `ctx_382294c7e427`로 재시도, `--restore-window` 금지.
+- 12-19 디스코드: 재시도 작업자 `ctx_382294c7e427`가 SANDA Inc 서버에 비공개 카테고리 `고객센터`와 채널 `버그-오류`(1583532232130429090), `문의-의견`(1583532434597748746), `운영-알림`(1583532459742593024), 웹훅 3개 생성. 값은 `~/.config/sanda-support/`(600)에만 저장, 형식 검사 통과.
+- 12-19 Vercel: 12-18 시도에서 프로젝트 `sanda-support`가 이미 만들어져 있었음(본인 확인 대화상자 이후). 환경변수 3개를 Secret·Production으로 추가. 첫 배포는 커밋 작성자가 개인 Git 설정이라 Hobby 플랜에서 Blocked → 작성자를 회사 계정으로 고쳐 다시 푸시(sanda-support `1dbf249`). 같은 이유로 홈페이지 커밋도 `f23e435`로 고침.
+- 검증: `/api/health` 200(bugs·feedback·ops·notify 모두 true), CORS는 github.io만 허용(다른 출처 403), `/api/notify`는 토큰 없음·틀림 401·올바른 토큰 200, 허니팟은 전달 없이 200. 시험 신고 R-20261219-81158B(버그-오류), R-20261219-A525DD(문의-의견), 운영 알림 1건이 Discord `wait=true` 응답 200으로 전달됨. 운영 주소 `/support/` 양식에서 보낸 R-20261219-0F3465도 접수.
+- PR #10 병합(`15c88b8`), GitHub Pages 배포 성공. 운영 주소 `/support/`와 mililife·rowdoro·somnilo·posecut·hushmark·nuvipet의 안내·약관·처리방침 18쪽이 200.
+- 미검증: Discord 화면에서 이메일·전화번호 가림 육안 확인(맥 화면 잠금으로 중단, 단위 시험으로만 확인).
+- 남은 결정: Revloom 소스 위치, SocialLens 정책 공개 여부, 앱 안 '문제 신고' 링크(앱 빌드 필요), Hushmark 앱 안 삭제 기능.
