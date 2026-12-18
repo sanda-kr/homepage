@@ -10,6 +10,7 @@ const navigation = [
   { href: "/business/", label: "사업영역" },
   { href: "/#brands", label: "브랜드" },
   { href: "/apps/", label: "모바일 앱" },
+  { href: "/support/", label: "고객센터" },
   { href: "/notices/", label: "전자공고" },
   { href: "/contact/", label: "문의" },
 ];
