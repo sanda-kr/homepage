@@ -4,6 +4,8 @@
 
 > 이거 홈페이지에 앱 정책 페이지나 그런거 추가하다 말았잖아 이거 앱 정책 페이지 만들고 고객센터 만들고 멀티오케스트레이션에 컴터 유즈 써서 통합 고객센터에 버그리포트나 그런거 다 셋업하고 디코안에 오류나 정보 이런거 보내지도록 해줘
 
+2026-12-19 추가: "Revloom, 포즈컷, Hushmark, Nuvipet은 이 맥에 소스가 없어서 정책을 쓰지 않았습니다. 근거 없이 쓰면 이거도 로컬이랑 셋업하고 ㄱㄱ"
+
 ## 목표
 
 1. 홈페이지 `/apps/` 쇼케이스에 올라간 앱 중 소스를 확인할 수 있는 앱의 안내·이용약관·개인정보 처리방침 페이지를 만든다. MiliLife 앱 안에 이미 `/apps/mililife/{,terms/,privacy/}` 링크가 있으나 운영 주소가 404다.
@@ -38,3 +40,8 @@
 - 디스코드: 맥 화면 잠금(`screen_locked`)으로 컴퓨터 유즈 작업자 대기. 변경 없음.
 - 홈페이지: 브랜치 `support-center-20261218`, typecheck·build·verify:static(47 경로) 통과, 390/1280 화면 확인.
 - 다음 한 가지: 잠금 해제 후 디스코드 작업자 continue → 웹훅 3개를 Vercel 환경변수에 넣고 배포 → 시험 신고 → 홈페이지 PR 병합.
+- 2026-12-19 추가 요청: 소스 위치 확인. 포즈컷=`sanda-fourcut` `design/fourcut-studio-20261217`(`1e853ce`, 앱 이름 포즈컷, ID kr.sanda.fourcut), Hushmark=`sanda-noise` `dot/noise-foreground-capture`(`97cacb9`), Nuvipet=`sanda-pet` `main`(`4b83d71`). 두 저장소를 이 맥 `~/Desktop/sanda/`에 클론. Revloom은 회사·개인 GitHub, 이 맥, ops 문서 어디에도 소스 없음 → 보류.
+- 배정(12-19): Antigravity 두 그룹 weekly 0%, Codex 0%, Cursor는 12-28까지 실제 거절 기록 → Claude 작업자로 근거 조사.
+- 12-19 근거 조사 완료(Claude 작업자 `ctx_682d112d1f71`, 결과 scratchpad `policy-facts-2.json`). `lib/app-policies.ts`에 posecut·hushmark·nuvipet 추가, 쇼케이스 카드에 안내 링크, verify-static 경로 추가. typecheck·build(basePath /homepage)·verify:static(56 경로) 통과.
+- 발견: 포즈컷 앱 안 링크는 `/apps/sanda-fourcut/{,terms/,privacy/}`를 가리킴(기존 산다네컷 페이지, 200). Hushmark는 앱 안 삭제 기능 없음(정책에 '앱 삭제로 지움'으로 명시), Hushmark·Nuvipet은 앱 안 지원·정책 링크 없음. Nuvipet 앱 ID가 개발용(`kr.sanda.nuvipetdev.*`), README 미완료에 brand clearance.
+- 디스코드: 첫 작업자는 창이 다른 Space에 있어 `background_unavailable`로 종료(변경 없음). 대표가 창을 옮기기로 함 → 같은 Task를 `ctx_382294c7e427`로 재시도, `--restore-window` 금지.
