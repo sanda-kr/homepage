@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPANY_LEGAL_NAME, CONTACT_EMAIL } from "@/lib/site";
 import { appMetadata, mobileApp, mobileApps } from "@/lib/mobile-apps";
+import { policyApp, policyApps } from "@/lib/app-policies";
+import { PolicyAppDocument } from "@/components/PolicyAppViews";
 
 const names = {terms:"이용약관", privacy:"개인정보 처리방침"} as const;
 type Props = {params:Promise<{slug:string;policy:string}>};
-export function generateStaticParams() { return mobileApps.flatMap(({slug}) => Object.keys(names).map(policy => ({slug,policy}))); }
+export function generateStaticParams() { return [...mobileApps, ...policyApps].flatMap(({slug}) => Object.keys(names).map(policy => ({slug,policy}))); }
 export const dynamicParams = false;
 async function details(params:Props["params"]) {
   const {slug,policy} = await params; const app=mobileApp(slug);
@@ -13,9 +15,13 @@ async function details(params:Props["params"]) {
   return {app, policy, title:names[policy], path:'/apps/'+slug+'/'};
 }
 export async function generateMetadata({params}:Props) {
+  const raw = await params; const extra = policyApp(raw.slug);
+  if (extra && (raw.policy === 'terms' || raw.policy === 'privacy')) return appMetadata('/apps/'+extra.slug+'/'+raw.policy+'/',extra.name+' '+names[raw.policy],extra.name+' '+names[raw.policy]+'입니다.');
   const {app,policy,title,path}=await details(params);return appMetadata(path+policy+'/',app.name+' '+title,app.name+' '+title+'입니다.');
 }
 export default async function Policy({params}:Props) {
+  const raw = await params; const extra = policyApp(raw.slug);
+  if (extra && (raw.policy === 'terms' || raw.policy === 'privacy')) return <PolicyAppDocument app={extra} policy={raw.policy}/>;
   const {app,policy,title,path}=await details(params);
   return <article className="mobile-policy"><Link className="mobile-back" href={path}>← {app.name}</Link>
     <h1>{title}</h1><p>{app.name} {'download' in app ? app.version : '비공개 개발판'} · {(app.slug === 'sanda-pocket' || app.slug === 'sanda-fourcut') ? '2026년 12월 16일' : '2026년 12월 15일'} 시행</p>
