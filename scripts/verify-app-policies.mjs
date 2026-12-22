@@ -1,8 +1,8 @@
-// Checks the exported app policy pages: 38 apps × (privacy, support, data-deletion) × (ko, en),
+// Checks bilingual app policies, including Connect terms for Rosemoon and SANDA Ledger,
 // the older Korean terms/privacy documents, showcase links, indexability and the ad/purchase disclosures.
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
-import { appSlugs as slugs, bannerSlots, satelliteTools } from "./expected-apps.mjs";
+import { appSlugs as slugs, bannerSlots, bannerScreens, connectApps, policyKindsFor, satelliteTools } from "./expected-apps.mjs";
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const out = (path) => new URL("../out/" + path, import.meta.url);
@@ -23,12 +23,11 @@ const protectedScreens = {
   pagepace: ["집중 타이머 화면", "the focus timer screen"],
   cufflog: ["기록·추세·리포트 화면", "entry, trend or report screens"],
 };
-const kinds = ["privacy", "support", "data-deletion"];
 const legacy = ["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready",
   "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"];
 
 let count = 0;
-for (const s of slugs) for (const k of kinds) for (const prefix of ["", "en/"]) {
+for (const s of slugs) for (const k of policyKindsFor(s)) for (const prefix of ["", "en/"]) {
   const where = prefix + "apps/" + s + "/" + k;
   const data = await html(where);
   const body = text(data);
@@ -38,9 +37,21 @@ for (const s of slugs) for (const k of kinds) for (const prefix of ["", "en/"]) 
   assert(data.includes(prefix ? 'lang="en"' : 'lang="ko"'), "Missing language attribute: " + where);
   assert(!/<meta[^>]+name="robots"[^>]+noindex/i.test(data), "Store and consent crawlers must be able to index " + where);
   assert(data.includes('<link rel="canonical" href="https://sanda-kr.github.io/homepage/' + where + '/"'), "Wrong canonical: " + where);
-  for (const target of kinds) {
+  for (const target of policyKindsFor(s)) {
     const own = prefix + "apps/" + s + "/" + target;
     assert(data.includes('href="' + basePath + "/" + own + '/"'), "Missing policy navigation " + own + " on " + where);
+  }
+  if (k === "terms") {
+    const required = prefix
+      ? ["Terms of Use", "free offline", "non-consumable", "Connect is not yet on sale", "monthly", "yearly",
+        "automatically renews", "14-day free trial", "first 3 months", "cannot be combined", "paid billing starts",
+        "Apple App Store", "Google Play", "cancel at any time", "refund policy", "Restore purchases",
+        ...(s === "rosemoon" ? ["partner", "medical diagnosis"] : ["shared ledger", "investment advice"])]
+      : ["이용약관", "오프라인", "무료", "비소모성", "Connect는 현재 판매하지 않습니다", "월간", "연간",
+        "자동 갱신", "14일 무료 체험", "첫 3개월", "중복되지 않습니다", "유료 결제", "Apple App Store",
+        "Google Play", "언제든 해지", "환불 정책", "구매 복원",
+        ...(s === "rosemoon" ? ["파트너", "의학적 진단"] : ["공유 장부", "재무 진단"])];
+    for (const phrase of required) assert(body.includes(phrase), "Missing " + phrase + " on " + where);
   }
   if (k === "privacy") {
     if (storeApps.includes(s)) {
@@ -67,6 +78,11 @@ for (const s of slugs) for (const k of kinds) for (const prefix of ["", "en/"]) 
         assert(body.includes(prefix ? "No ads appear on " + en : ko + "에는 광고가 없습니다"), where);
       }
       assert(body.includes(bannerSlots[s]), "Wrong banner placement: " + where);
+      if (bannerScreens[s]) {
+        const [ko, en] = bannerScreens[s];
+        const placement = prefix ? "bottom of " + en + " (" : ko + " 하단(";
+        assert(body.includes(placement + bannerSlots[s] + ")"), "Wrong banner screen: " + where);
+      }
       assert(body.includes(s + "_remove_ads, ad_free"), "Wrong ad removal product: " + where);
     }
     assert(prefix ? /one-time purchase, not a subscription/.test(body) : /한 번 구매하는 상품이며 구독이 아닙니다/.test(body), "Missing ad_free one-time wording: " + where);
@@ -137,13 +153,19 @@ for (const [code, pre] of Object.entries(langs)) {
     assert.equal(app.inLanguage, code);
     assert.equal(faq.inLanguage, code);
     if (utilities.includes(s)) {
+      if (bannerScreens[s]) {
+        const [ko, en, ja] = bannerScreens[s];
+        const placement = { ko: ko + " 하단에만", en: "only at the bottom of " + en, ja: "「" + ja + "」の下部にのみ" };
+        assert(text(data).includes(placement[code]), "Wrong banner screen on landing: " + where);
+        assert(faq.mainEntity.some(q => q.acceptedAnswer.text.includes(placement[code])), "Wrong FAQ placement: " + where);
+      }
       assert(data.includes("mailto:official.sanda.kr@gmail.com"), where);
       assert(!app.aggregateRating && !app.review && !app.interactionStatistic && !app.offers.availability, where);
       assert(!/href="https?:\/\/(apps\.apple\.com|play\.google\.com)\//.test(data), where);
       assert.equal(app.identifier, "kr.sanda." + s);
       assert(app.hasAdvertising && app.offers.description.includes("ad_free") && !app.downloadUrl, "Wrong store model: " + where);
     }
-    for (const target of ["privacy", "support", "data-deletion"]) assert(data.includes('href="' + basePath + "/" + policyPrefix + "apps/" + s + "/" + target + '/"'), "Landing lacks " + target + ": " + where);
+    for (const target of policyKindsFor(s)) assert(data.includes('href="' + basePath + "/" + policyPrefix + "apps/" + s + "/" + target + '/"'), "Landing lacks " + target + ": " + where);
     assert(data.includes("https://sanda-kr.github.io/sanda-tools-hub/"), "Landing lacks the tools hub link: " + where);
     const body = text(data);
     assert(!/(App Store|Google Play)(에서|で)? ?(available|출시됨|配信中)|Available on the App Store|Get it on Google Play/i.test(body), "Unreleased app must not claim store availability: " + where);
@@ -168,7 +190,7 @@ for (const file of ["llms.txt", "llms-full.txt"]) {
     else {
       if (utilities.includes(s)) assert(body.includes("App identifier: kr.sanda." + s + "\n"), "Missing identifier for " + s);
       for (const pre of Object.values(langs)) assert(body.includes(site + pre + "apps/" + s + "/"), "Missing localized link for " + pre + s);
-      for (const kind of kinds) assert(body.includes(url + kind + "/"), "Missing policy link for " + s + "/" + kind);
+      for (const kind of policyKindsFor(s)) assert(body.includes(url + kind + "/"), "Missing policy link for " + s + "/" + kind);
     }
   }
   assert(!/is (now )?available (on|in) the (App Store|Google Play)/i.test(body), file + " must not claim store availability");
@@ -189,7 +211,7 @@ for (const [, entry] of sitemap.matchAll(/<url>(.*?)<\/url>/gs)) {
   assert(!sitemapEntries.has(loc), "Duplicate sitemap URL: " + loc);
   sitemapEntries.set(loc, entry);
 }
-for (const s of slugs) for (const k of kinds) {
+for (const s of slugs) for (const k of policyKindsFor(s)) {
   const path = "apps/" + s + "/" + k + "/";
   for (const prefix of ["", "en/"]) {
     const loc = site + prefix + path;
@@ -199,6 +221,9 @@ for (const s of slugs) for (const k of kinds) {
       assert(entry.includes('hreflang="' + code + '" href="' + site + langs[code] + path + '"'), "Missing " + code + " alternate on " + loc);
     }
   }
+}
+for (const s of slugs) {
+  assert.equal(sitemapEntries.has(site + "en/apps/" + s + "/terms/"), connectApps.includes(s), "Unexpected terms scope: " + s);
 }
 const robots = await readFile(out("robots.txt"), "utf8");
 assert(/Allow: \//.test(robots) && !/Disallow:/.test(robots), "robots.txt must not block app pages");

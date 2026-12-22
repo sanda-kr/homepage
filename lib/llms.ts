@@ -1,6 +1,6 @@
 /** Markdown for /llms.txt and /llms-full.txt, generated from the same data as the app pages. */
 import { absoluteUrl, CONTACT_EMAIL } from "@/lib/site";
-import { policyHref } from "@/lib/app-policy-registry";
+import { policyHref, policyKinds, policyLabels } from "@/lib/app-policy-registry";
 import {
   appPath, badges, faqs, guideUrl, hubPath, landings, modelText, statusText, toolsHubHome, toolUrl, type Landing,
 } from "@/lib/app-landing";
@@ -57,7 +57,7 @@ ${app.bundleId ? `- App identifier: ${app.bundleId}\n` : ""}- Status: ${statusTe
 - Highlights: ${app.badges.map(key => badges[key][1]).join(" · ")}
 - Pages: EN ${url(appPath("en", app.slug))} · KO ${url(appPath("ko", app.slug))} · JA ${url(appPath("ja", app.slug))}
 - Search phrases: ${app.queries.join(" · ")}
-- Policies: privacy ${url(policyHref("en", app.slug, "privacy"))} · support ${url(policyHref("en", app.slug, "support"))} · data deletion ${url(policyHref("en", app.slug, "data-deletion"))}
+- Policies: ${policyKinds(app.slug).map(kind => policyLabels[kind][1] + " " + url(policyHref("en", app.slug, kind))).join(" · ")}
 ${app.apk ? `- Android APK: ${app.apk}\n` : ""}${app.web ? `- Web: ${app.web}\n` : ""}${app.tool ? `- Free web tool: ${app.tool.name[1]} — ${toolUrl("en", app.tool.slug)}\n` : ""}${app.guide ? `- Alternatives guide: ${guideUrl("en", app.guide)}\n` : ""}
 ${app.h1[1]}
 

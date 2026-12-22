@@ -11,13 +11,13 @@ const names = {terms:"이용약관", privacy:"개인정보 처리방침"} as con
 type Props = {params:Promise<{slug:string;policy:string}>};
 export function generateStaticParams() {
   const legacy = [...mobileApps, ...policyApps].flatMap(({slug}) => Object.keys(names).map(policy => ({slug,policy})));
-  const bilingual = policies.flatMap(({slug}) => policyKinds.map(policy => ({slug,policy})));
+  const bilingual = policies.flatMap(({slug}) => policyKinds(slug).map(policy => ({slug,policy})));
   return [...new Map([...legacy, ...bilingual].map(route => [route.slug+"/"+route.policy, route])).values()];
 }
 export const dynamicParams = false;
-/** Support and deletion pages, and privacy for apps without an older Korean document, come from the bilingual registry. */
+/** Connect terms, support and deletion pages, and privacy for apps without an older Korean document, come from the bilingual registry. */
 function registryRoute(slug:string, policy:string) {
-  if (!byApp(slug) || !isPolicy(policy)) return null;
+  if (!byApp(slug) || !isPolicy(slug, policy)) return null;
   if (policy === "privacy" && (policyApp(slug) || mobileApp(slug))) return null;
   return policy;
 }

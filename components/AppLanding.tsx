@@ -5,7 +5,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { absoluteUrl, CONTACT_EMAIL } from "@/lib/site";
-import { policyHref } from "@/lib/app-policy-registry";
+import { isPolicy, policyHref } from "@/lib/app-policy-registry";
 import {
   alternates, appPath, badges, faqs, guideUrl, hubCopy, hubPath, landing, landings, langLabel, langName, langs, li, ogLocale,
   modelText, statusText, toolsHubHome, toolUrl, tr, ui, type Lang, type Landing,
@@ -192,6 +192,7 @@ export function AppLandingPage({ lang, slug, children }: { lang: Lang; slug: str
     </section>
 
     <nav className="landing-policies" aria-label={name + " " + tr(ui.support, lang)}>
+      {isPolicy(slug, "terms") && <Link href={policyHref(pl, slug, "terms")}>{tr(ui.terms, lang)}</Link>}
       <Link href={policyHref(pl, slug, "privacy")}>{tr(ui.privacy, lang)}</Link>
       <Link href={policyHref(pl, slug, "support")}>{tr(ui.support, lang)}</Link>
       <Link href={policyHref(pl, slug, "data-deletion")}>{tr(ui.deletion, lang)}</Link>
