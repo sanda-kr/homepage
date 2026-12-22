@@ -13,10 +13,10 @@ export const langs: readonly Lang[] = ["ko", "en", "ja"];
 export const li = (lang: Lang) => (lang === "ko" ? 0 : lang === "en" ? 1 : 2);
 export const tr = (text: Tri, lang: Lang) => text[li(lang)];
 
-/** dev: in development · prestore: store release in preparation · apk: Android APK on this site · web: usable on the web now */
-export type Status = "dev" | "prestore" | "apk" | "web";
-/** two: free + one-time ad removal · three: two + sharing subscription not yet sold · lifetime: free + one-time Pro · free: no ads, no purchases */
-export type Model = "two" | "three" | "lifetime" | "free";
+/** dev: in development · prestore: store release in preparation · apk: Android APK on this site · web: usable on the web now · desktop: macOS app in development */
+export type Status = "dev" | "prestore" | "apk" | "web" | "desktop";
+/** two: free + one-time ad removal · three: two + sharing subscription not yet sold · lifetime: free + one-time Pro · free: no ads, no purchases · license: no ads, one-time lifetime license (desktop) */
+export type Model = "two" | "three" | "lifetime" | "free" | "license";
 type Badge = keyof typeof badges;
 
 export type Landing = {
@@ -43,6 +43,8 @@ export type Landing = {
   web?: string;
   /** Search phrases this page answers (llms.txt and keywords). */
   queries: string[];
+  /** Defaults to iOS and Android (or Web for web apps). */
+  os?: string;
 };
 
 export const TOOLS_HUB = "https://sanda-kr.github.io/sanda-tools-hub/";
@@ -66,6 +68,10 @@ export const badges = {
   web: ["설치 없이 브라우저에서", "Works in Your Browser", "ブラウザで使える"],
   noSocialLogin: ["SNS 로그인 불필요", "No Social Login", "SNSログイン不要"],
   lifetime: ["Pro 평생 1회 구매", "One-Time Pro Lifetime", "Proは買い切り"],
+  noUpload: ["외부 전송 0", "Zero Uploads", "外部送信ゼロ"],
+  noAdSdk: ["광고 SDK 미포함", "No Ad SDK", "広告SDKなし"],
+  dryRun: ["기본 Dry-Run·휴지통 이동만", "Dry Run by Default, Trash Only", "初期はドライラン・ゴミ箱移動のみ"],
+  license: ["1회 평생 라이선스", "One-Time Lifetime License", "買い切りライセンス"],
 } satisfies Record<string, Tri>;
 
 export const statusText: Record<Status, Tri> = {
@@ -73,6 +79,7 @@ export const statusText: Record<Status, Tri> = {
   prestore: ["출시 준비 중 · App Store / Google Play 출시 예정", "Preparing for release · Coming to the App Store and Google Play", "リリース準備中・App Store / Google Playで配信予定"],
   apk: ["Android APK 직접 설치 가능 · 스토어 출시 예정", "Android APK available here · App stores coming later", "Android APKを直接配布中・ストア配信予定"],
   web: ["웹에서 바로 사용 · 모바일 앱 개발 중", "Available on the web now · Mobile app in development", "Webですぐ使える・モバイルアプリ開発中"],
+  desktop: ["개발 중 · macOS 데스크톱 앱 배포 준비 중", "In development · macOS desktop app, distribution in preparation", "開発中・macOSデスクトップアプリの配布を準備中"],
 };
 
 export const modelText: Record<Model, Tri> = {
@@ -86,6 +93,9 @@ export const modelText: Record<Model, Tri> = {
     "Core analysis is free. Ad removal, long-term trends and CSV export come with a one-time Pro lifetime purchase (pro_lifetime). There is no subscription.",
     "基本の分析は無料です。広告削除と長期推移・CSV書き出しは買い切りのPro永久ライセンス(pro_lifetime)で提供し、サブスクリプションはありません。"],
   free: ["광고와 인앱 결제가 없습니다.", "There are no ads and no in-app purchases.", "広告もアプリ内課金もありません。"],
+  license: ["광고가 없고 광고 SDK도 포함하지 않습니다. 출시 후 한 번 구매하는 평생 라이선스로 제공할 예정이며 구독은 없습니다. 가격과 판매 경로는 출시할 때 이 페이지에서 안내합니다.",
+    "No ads, and no ad SDK is included. It is planned as a one-time lifetime license at launch, with no subscription. Price and where to buy will be announced on this page at launch.",
+    "広告はなく、広告SDKも含みません。リリース後は買い切りの永久ライセンスとして提供する予定で、サブスクリプションはありません。価格と販売方法はリリース時にこのページでお知らせします。"],
 };
 
 const T = (ko: string, en: string, ja: string): Tri => [ko, en, ja];
@@ -1214,6 +1224,340 @@ export const landings: readonly Landing[] = [
     tool: { slug: "book-reading-speed-eta-calculator", name: T("독서 속도·완독 시간 계산기", "Reading speed and ETA calculator", "読書速度・読了時間計算") },
     queries: ["offline reading timer pages per hour", "book finish ETA and quote journal", "독서 속도 완독 시간", "読了予測 読書ノート"],
   },
+  {
+    ...offlineUtility("hydrocup", "HydroCup"),
+    status: "prestore",
+    category: T("수분·전해질·카페인 반감기", "Hydration and caffeine half-life tracker", "水分・電解質・カフェイン半減期"), schemaCategory: "HealthApplication",
+    h1: T("커피와 차까지 수분으로 계산하고 잠들 때 남을 카페인을 확인하세요",
+      "Count coffee and tea toward hydration and see how much caffeine remains at bedtime",
+      "コーヒーやお茶も水分として計算し、就寝時に残るカフェインを確認"),
+    summary: T("물, 탄산수, 아메리카노, 녹차, 전해질 음료 등 35종 이상의 음료를 수분 계수로 환산합니다. 여러 잔의 카페인을 5.7시간 반감기 곡선으로 합산해 취침 시각의 예상 잔량을 보여 줍니다. 일반 웰니스 참고용입니다.",
+      "Convert 35+ drinks, from water and sparkling water to americano, green tea and electrolyte drinks, using hydration factors. Caffeine from several cups is combined on a 5.7-hour half-life curve to estimate what remains at bedtime. For general wellness reference only.",
+      "水、炭酸水、アメリカーノ、緑茶、電解質飲料など35種類以上の飲み物を水分係数で換算。複数杯のカフェインを5.7時間の半減期カーブで合算し、就寝時の推定残量を表示します。一般的なウェルネスの参考用です。"),
+    features: [
+      f(T("음료별 수분 계수", "Hydration factors", "飲み物別の水分係数"), T("35종 이상의 음료를 마신 양과 계수로 환산합니다.", "Convert 35+ drinks by amount and hydration factor.", "35種類以上の飲み物を量と係数で換算します。")),
+      f(T("나만의 컵", "Custom cups", "マイカップ"), T("자주 쓰는 컵 용량을 mL·oz로 저장합니다.", "Save your usual cups in mL or oz.", "よく使うカップの容量をmL・ozで保存します。")),
+      f(T("카페인 반감기 곡선", "Caffeine half-life curve", "カフェイン半減期カーブ"), T("여러 잔을 겹쳐 5.7시간 반감기로 감소 곡선을 그립니다.", "Stack several cups on a 5.7-hour half-life decay curve.", "複数杯を重ねて5.7時間の半減期で減衰カーブを描きます。")),
+      f(T("취침 전 경고", "Bedtime estimate", "就寝前の目安"), T("설정한 취침 시각의 예상 잔량(mg)을 알려 줍니다.", "See the estimated mg remaining at your bedtime.", "設定した就寝時刻の推定残量(mg)を表示します。")),
+    ],
+    ...localRecordComparison,
+    faq: [
+      q(T("커피도 수분 섭취로 계산되나요?", "Does coffee count toward hydration?", "コーヒーも水分に含まれますか？"),
+        T("음료별 계수를 곱해 반영합니다. 계수와 반감기는 일반적인 참고값이며 개인차가 있습니다.", "Yes, after applying a per-drink factor. Factors and half-life are general estimates and vary by person.", "飲み物ごとの係数を掛けて反映します。係数と半減期は一般的な目安で、個人差があります。")),
+      q(T("의학적 조언을 주나요?", "Does it give medical advice?", "医学的な助言はありますか？"),
+        T("아니요. 일반 웰니스 기록 도구입니다. 건강 상태에 따른 섭취량은 의료 전문가와 상의하세요.", "No. It is a general wellness log. Ask a health professional about intake for your condition.", "いいえ。一般的なウェルネス記録ツールです。体調に応じた摂取量は医療専門家にご相談ください。")),
+    ],
+    tool: { slug: "caffeine-halflife-hydration-calculator", name: T("카페인 반감기·수분 계산기", "Caffeine half-life and hydration calculator", "カフェイン半減期・水分計算") },
+    queries: ["offline water and caffeine tracker no subscription", "caffeine half-life bedtime calculator", "카페인 반감기 수분 섭취 기록", "カフェイン 半減期 水分 記録"],
+  },
+  {
+    ...offlineUtility("achemap", "AcheMap"),
+    status: "prestore",
+    category: T("편두통·통증 맵·트리거 일지", "Migraine and trigger journal", "片頭痛・痛みマップ・トリガー日誌"), schemaCategory: "HealthApplication",
+    h1: T("두통이 올 때 한 번 눌러 기록하고 진료 때 보여 줄 리포트를 만드세요",
+      "Log a migraine with one tap and prepare a report for your neurologist",
+      "片頭痛をワンタップで記録し、神経内科で見せるレポートを作成"),
+    summary: T("어두운 화면에서 한 번 눌러 발작 시작과 종료를 기록합니다. 머리 6구역 통증 맵, 0~10 강도, 전조와 트리거를 남기고 월간 두통일과 진통제 복용일을 확인하세요. 개인 증상 기록용이며 진단을 제공하지 않습니다. 광고는 설정 화면에만 둘 수 있습니다.",
+      "Start and end an attack with one tap on a low-light screen. Log a six-zone head pain map, 0–10 intensity, aura and triggers, and review monthly headache days and medication days. A personal symptom log that provides no diagnosis. Ads can appear only in Settings.",
+      "暗い画面でワンタップで発作の開始と終了を記録。頭部6エリアの痛みマップ、0〜10の強さ、前兆とトリガーを残し、月間頭痛日数と鎮痛薬の服用日を確認できます。個人の症状記録用で、診断は行いません。広告は設定画面にのみ表示される場合があります。"),
+    features: [
+      f(T("저조도 원탭 기록", "Low-light one-tap logging", "低照度ワンタップ記録"), T("빛이 괴로울 때도 어두운 화면에서 시작과 종료를 누릅니다.", "Tap start and end on a dim screen when light hurts.", "光がつらいときも暗い画面で開始と終了を押せます。")),
+      f(T("6구역 통증 맵", "Six-zone pain map", "6エリアの痛みマップ"), T("아픈 부위와 0~10 강도를 함께 남깁니다.", "Mark where it hurts with 0–10 intensity.", "痛む場所と0〜10の強さを記録します。")),
+      f(T("트리거 분석", "Trigger analysis", "トリガー分析"), T("수면 부족, 날씨, 카페인 등 트리거가 함께 나타난 비율을 봅니다.", "See how often triggers such as poor sleep, weather or caffeine appear with attacks.", "睡眠不足、天気、カフェインなどが発作と重なった割合を確認します。")),
+      f(T("신경과 리포트", "Neurologist report", "神経内科用レポート"), T("월간 두통일과 복용일을 A4 HTML·CSV로 내보냅니다.", "Export monthly headache and medication days as an A4 HTML or CSV file.", "月間頭痛日数と服用日をA4のHTML・CSVで書き出します。")),
+    ],
+    ...localRecordComparison,
+    faq: [
+      q(T("편두통을 진단해 주나요?", "Does AcheMap diagnose migraine?", "片頭痛を診断しますか？"),
+        T("아니요. 의학적 진단·처방 도구가 아닌 개인 증상 기록입니다. 진단과 치료는 의료진과 상의하세요.", "No. It is a personal symptom log, not a diagnostic or prescribing tool. Talk to a clinician about diagnosis and treatment.", "いいえ。診断・処方のツールではなく個人の症状記録です。診断と治療は医師にご相談ください。")),
+      q(T("두통 중 기록 화면에 광고가 나오나요?", "Are there ads while I log an attack?", "発作の記録中に広告は出ますか？"),
+        T("아니요. 발작 기록·통증 맵·리포트 화면에는 광고가 없습니다.", "No. Attack logging, pain map and report screens have no ads.", "いいえ。発作記録・痛みマップ・レポート画面に広告はありません。")),
+    ],
+    queries: ["offline migraine diary with pain map", "headache trigger tracker neurologist report no subscription", "편두통 일지 트리거 기록", "片頭痛 日記 トリガー 記録"],
+  },
+  {
+    ...offlineUtility("brewratio", "BrewRatio"),
+    status: "prestore",
+    category: T("커피 추출 비율·원두 노트", "Coffee brew ratio timer and bean notes", "コーヒー抽出比率・豆ノート"), schemaCategory: "LifestyleApplication",
+    h1: T("원두와 물, 비율 중 하나를 바꾸면 나머지와 단계별 목표 무게가 따라옵니다",
+      "Change the dose, water or ratio and every pour target updates",
+      "豆・湯量・比率のどれかを変えると、残りと各注湯の目標重量が連動"),
+    summary: T("8가지 기본 레시피와 직접 만든 레시피로 푸어오버와 에스프레소를 추출하세요. 1:2부터 1:18까지 비율을 양방향으로 계산하고, 추출 타이머 화면에는 광고가 없습니다. 원두 로스팅일과 다이얼인 기록을 함께 남깁니다.",
+      "Brew pour-over and espresso with eight built-in recipes or your own. Ratios from 1:2 to 1:18 calculate in both directions, and the brew timer has no ads. Track roast dates and dial-in notes alongside.",
+      "8種類の基本レシピと自作レシピでハンドドリップやエスプレッソを抽出。1:2〜1:18の比率を双方向に計算し、抽出タイマー画面に広告はありません。焙煎日やダイヤルインの記録も残せます。"),
+    features: [
+      f(T("양방향 비율 계산", "Two-way ratio math", "双方向の比率計算"), T("원두(g)·물(g)·비율 중 무엇을 바꿔도 나머지가 맞춰집니다.", "Edit dose, water or ratio and the rest follows.", "豆・湯量・比率のどれを変えても残りが合わせて変わります。")),
+      f(T("단계별 푸어 타이머", "Step pour timer", "ステップ注湯タイマー"), T("단계마다 누적 목표 무게를 보여 줍니다.", "See the cumulative target weight for each pour.", "各ステップの累積目標重量を表示します。")),
+      f(T("원두 보관함", "Bean shelf", "豆の保管庫"), T("로스팅일로 디개싱·피크·에이징 상태와 남은 g을 봅니다.", "Track degassing, peak and aging by roast date, plus grams left.", "焙煎日からデガス・ピーク・エイジングと残量を確認します。")),
+      f(T("다이얼인 노트", "Dial-in log", "ダイヤルイン記録"), T("분쇄도, 물 온도, 시간과 산미·단맛·바디를 1~5점으로 남깁니다.", "Log grind, water temperature, time and 1–5 scores for acidity, sweetness and body.", "挽き目、湯温、時間と酸味・甘味・ボディを1〜5点で記録します。")),
+    ],
+    ...localRecordComparison,
+    faq: [
+      q(T("에스프레소 기능도 유료인가요?", "Is espresso locked behind a paywall?", "エスプレッソ機能は有料ですか？"),
+        T("아니요. 레시피, 타이머와 원두 기록은 모두 무료입니다.", "No. Recipes, timers and bean notes are all free.", "いいえ。レシピ、タイマー、豆の記録はすべて無料です。")),
+      q(T("저울과 연결되나요?", "Does it connect to a smart scale?", "スマートスケールと連携しますか？"),
+        T("연결하지 않습니다. 화면의 목표 무게를 보며 가지고 있는 저울로 붓습니다.", "No. Pour with your own scale while following the on-screen targets.", "連携しません。画面の目標重量を見ながらお手持ちのスケールで注ぎます。")),
+    ],
+    tool: { slug: "coffee-brew-ratio-calculator", name: T("커피 추출 비율 계산기", "Coffee brew ratio calculator", "コーヒー抽出比率計算") },
+    queries: ["offline pour over ratio timer no subscription", "coffee bean dial-in journal", "핸드드립 비율 계산 타이머", "ハンドドリップ 比率 タイマー"],
+  },
+  {
+    ...offlineUtility("packgram", "PackGram"),
+    status: "prestore",
+    category: T("백패킹 배낭 무게·장비 보관함", "Ultralight pack weight and gear locker", "バックパッキングの重量・装備庫"), schemaCategory: "LifestyleApplication",
+    h1: T("장비를 한 번 등록하고 산행마다 베이스웨이트를 줄여 보세요",
+      "Enter your gear once and trim base weight for every trip",
+      "装備を一度登録し、山行ごとにベースウェイトを削減"),
+    summary: T("공용 장비 보관함에서 산행별 팩리스트를 만듭니다. 장비를 Base·Worn·Consumable로 나누고 g·kg·oz·lb로 바로 바꿔 보며, LighterPack 호환 CSV를 가져오거나 내보낼 수 있습니다.",
+      "Build trip pack lists from one shared gear locker. Split items into Base, Worn and Consumable, switch between g, kg, oz and lb, and import or export LighterPack-compatible CSV.",
+      "共通の装備庫から山行ごとのパックリストを作成。装備をBase・Worn・Consumableに分け、g・kg・oz・lbを切り替えられ、LighterPack互換CSVの読み込み・書き出しにも対応します。"),
+    features: [
+      f(T("장비 보관함", "Gear locker", "装備庫"), T("30종 이상의 예시 장비에서 시작해 내 장비를 등록합니다.", "Start from 30+ sample items and add your own gear.", "30種類以上のサンプル装備から始めて自分の装備を登録します。")),
+      f(T("3분류 무게", "Three weight classes", "3分類の重量"), T("Base, Worn, Consumable과 수량을 나눠 합산합니다.", "Total Base, Worn and Consumable weight with quantities.", "Base・Worn・Consumableと数量を分けて合計します。")),
+      f(T("카테고리 차트", "Category chart", "カテゴリ別グラフ"), T("어떤 분류가 무게를 가장 많이 차지하는지 봅니다.", "See which categories carry the most weight.", "どのカテゴリが重さを占めているか確認します。")),
+      f(T("LighterPack CSV", "LighterPack CSV", "LighterPack CSV"), T("호환 CSV를 가져오고 내보냅니다.", "Import and export compatible CSV files.", "互換CSVを読み込み・書き出しします。")),
+    ],
+    vs: T("웹 전용 팩리스트 도구", "Web-only pack list tools", "Web専用のパックリスト"),
+    compare: utilityComparison(STORAGE_ROW(ON_DEVICE,
+      T("웹 계정에 저장하는 경우가 많음", "Often saved to a web account", "Webアカウントに保存することが多い"))),
+    faq: [
+      q(T("산에서 데이터 없이 쓸 수 있나요?", "Does it work without signal on the trail?", "電波のない山でも使えますか？"),
+        T("네. 장비 목록과 패킹 체크는 인터넷 없이 동작합니다.", "Yes. Gear lists and packing checks work offline.", "はい。装備リストとパッキングチェックはオフラインで動作します。")),
+      q(T("LighterPack 목록을 옮길 수 있나요?", "Can I bring my LighterPack list?", "LighterPackのリストを移せますか？"),
+        T("LighterPack에서 내보낸 CSV를 가져올 수 있습니다.", "Import the CSV you export from LighterPack.", "LighterPackから書き出したCSVを読み込めます。")),
+    ],
+    tool: { slug: "ultralight-pack-weight-calculator", name: T("초경량 배낭 무게 계산기", "Ultralight pack weight calculator", "UL装備重量計算") },
+    queries: ["offline LighterPack alternative app", "ultralight base weight calculator gear list", "백패킹 베이스웨이트 계산", "ウルトラライト ベースウェイト 計算"],
+  },
+  {
+    ...offlineUtility("debtsnow", "DebtSnow"),
+    status: "prestore",
+    category: T("부채 상환 시뮬레이터", "Debt snowball and avalanche planner", "借金返済シミュレーター"), schemaCategory: "FinanceApplication",
+    h1: T("눈덩이와 눈사태 방식 중 어느 쪽이 이자를 덜 내는지 비교하세요",
+      "Compare debt snowball and avalanche to see which saves more interest",
+      "スノーボール方式とアバランチ方式、どちらが利息を抑えられるか比較"),
+    summary: T("여러 부채의 잔액, 연이율, 최소 납입액을 입력하고 상환 순서를 비교하는 참고용 계산기입니다. 은행이나 카드 계정에 로그인하지 않으며 전문 재무 자문이 아닙니다.",
+      "A reference calculator that compares payoff order across debts using balances, APRs and minimum payments. No bank or card login, and not professional financial advice.",
+      "複数の借入の残高、年利、最低返済額を入力して返済順を比較する参考用の計算ツールです。銀行やカードのログインは不要で、専門的な財務助言ではありません。"),
+    features: [
+      f(T("세 가지 전략", "Three strategies", "3つの戦略"), T("최소 잔액순, 최고 금리순, 직접 정한 순서를 비교합니다.", "Compare smallest balance, highest rate and custom order.", "残高の少ない順、金利の高い順、自分で決めた順を比較します。")),
+      f(T("추가·일시 상환", "Extra and lump-sum payments", "追加・一括返済"), T("매달 추가액과 특정 달의 보너스 상환을 반영합니다.", "Add a monthly extra or a one-off payment in a chosen month.", "毎月の追加額や特定月のボーナス返済を反映します。")),
+      f(T("절감 비교", "Savings comparison", "削減額の比較"), T("총 이자, 단축 개월 수와 완납 예정월을 나란히 봅니다.", "See total interest, months saved and payoff month side by side.", "総利息、短縮月数、完済予定月を並べて確認します。")),
+      f(T("다중 통화", "Multiple currencies", "複数通貨"), T("USD, KRW, JPY, EUR, GBP 부채를 기록합니다.", "Track debts in USD, KRW, JPY, EUR or GBP.", "USD・KRW・JPY・EUR・GBPの借入を記録します。")),
+    ],
+    vs: T("계정형 상환 플래너", "Account-based payoff planners", "アカウント型の返済プランナー"),
+    compare: utilityComparison(row(T("금융 계정 연결", "Bank connection", "金融口座の連携"),
+      T("연결하지 않음, 직접 입력", "None; you enter the numbers", "連携なし・手入力"),
+      T("계정 연결을 요구하는 경우가 있음", "Some ask to link accounts", "口座連携を求める場合がある"))),
+    faq: [
+      q(T("은행 계좌를 연결해야 하나요?", "Do I need to link a bank account?", "銀行口座の連携は必要ですか？"),
+        T("아니요. 잔액과 금리를 직접 입력합니다. 은행 로그인은 없습니다.", "No. You enter balances and rates yourself. There is no bank login.", "いいえ。残高と金利を手入力します。銀行ログインはありません。")),
+      q(T("결과대로 갚으면 되나요?", "Should I follow the plan exactly?", "結果どおりに返済すればいいですか？"),
+        T("입력값으로 계산한 참고용 시뮬레이션입니다. 실제 이자와 조건은 대출 계약을 확인하세요.", "It is a reference simulation from your inputs. Check actual interest and terms in your loan agreement.", "入力値に基づく参考用のシミュレーションです。実際の利息と条件は契約書をご確認ください。")),
+    ],
+    tool: { slug: "debt-snowball-avalanche-calculator", name: T("눈덩이·눈사태 상환 계산기", "Debt snowball vs avalanche calculator", "スノーボール・アバランチ返済計算") },
+    queries: ["offline debt snowball vs avalanche calculator", "debt payoff planner no bank login", "부채 상환 눈덩이 눈사태 계산", "借金 返済 スノーボール アバランチ"],
+  },
+  {
+    ...offlineUtility("timebill", "TimeBill"),
+    status: "prestore",
+    category: T("프리랜서 시급 타이머·타임시트", "Freelance billable hours timer", "フリーランスの時間計測・タイムシート"), schemaCategory: "BusinessApplication",
+    h1: T("프로젝트별 시급과 6분·15분 올림 규칙으로 청구 시간을 정리하세요",
+      "Track billable time with per-project rates and 6- or 15-minute rounding",
+      "案件ごとの時給と6分・15分の切り上げで請求時間を整理"),
+    summary: T("앱을 닫아도 이어지는 스톱워치로 작업 시간을 재고, 프로젝트마다 시급·통화·올림 규칙을 정합니다. 타이머 화면에는 광고가 없고, 고객 제출용 타임시트를 HTML·CSV로 내보냅니다.",
+      "Time work with a stopwatch that survives closing the app, and set a rate, currency and rounding rule per project. The timer is ad-free, and timesheets for clients export as HTML or CSV.",
+      "アプリを閉じても続くストップウォッチで作業時間を計測し、案件ごとに時給・通貨・切り上げルールを設定。タイマー画面に広告はなく、顧客提出用のタイムシートをHTML・CSVで書き出せます。"),
+    features: [
+      f(T("끊기지 않는 타이머", "Persistent timer", "途切れないタイマー"), T("시작 시각을 기기에 저장해 앱을 닫아도 이어서 계산합니다.", "The start time is saved, so timing continues after the app closes.", "開始時刻を保存し、アプリを閉じても計測を続けます。")),
+      f(T("올림 규칙", "Rounding rules", "切り上げルール"), T("정확히, 1분, 5분, 6분(0.1시간), 15분 단위로 청구합니다.", "Bill exactly or round to 1, 5, 6 (0.1 h) or 15 minutes.", "そのまま、または1・5・6(0.1時間)・15分単位で請求します。")),
+      f(T("가동률", "Utilization", "稼働率"), T("청구·비청구 시간 비율과 주간 막대 차트를 봅니다.", "See billable versus non-billable share and a weekly bar chart.", "請求対象・対象外の割合と週次グラフを確認します。")),
+      f(T("타임시트 내보내기", "Timesheet export", "タイムシート書き出し"), T("주간·월간 타임시트를 HTML·CSV·JSON으로 만듭니다.", "Create weekly or monthly timesheets in HTML, CSV or JSON.", "週次・月次のタイムシートをHTML・CSV・JSONで作成します。")),
+    ],
+    ...localRecordComparison,
+    faq: [
+      q(T("6분 올림은 어떻게 계산되나요?", "How does 6-minute rounding work?", "6分切り上げはどう計算しますか？"),
+        T("작업 시간을 0.1시간 단위로 올려 청구 금액을 계산합니다. 규칙은 프로젝트마다 다르게 정할 수 있습니다.", "Time is rounded up to tenths of an hour before billing. Each project can use its own rule.", "作業時間を0.1時間単位で切り上げて請求額を計算します。ルールは案件ごとに設定できます。")),
+      q(T("타이머에 광고가 나오나요?", "Are there ads on the timer?", "タイマーに広告は出ますか？"),
+        T("아니요. 타이머 화면에는 광고가 없습니다.", "No. The timer screen has no ads.", "いいえ。タイマー画面に広告はありません。")),
+    ],
+    tool: { slug: "billable-hours-rounding-calculator", name: T("청구 시간 올림 계산기", "Billable hours rounding calculator", "請求時間の切り上げ計算") },
+    queries: ["offline freelance time tracker with rounding", "6 minute billing increment timesheet app", "프리랜서 시간 기록 타임시트", "フリーランス 時間計測 タイムシート"],
+  },
+  {
+    ...offlineUtility("keepsafe", "KeepSafe"),
+    status: "prestore",
+    category: T("가전 보증기간·필터 교체·자산 원장", "Warranty, filter and home inventory vault", "保証期間・フィルター交換・家財台帳"), schemaCategory: "LifestyleApplication",
+    h1: T("가전의 보증 만료일과 필터 교체 시기를 한곳에서 확인하세요",
+      "Keep appliance warranties and filter changes in one place",
+      "家電の保証期限とフィルター交換時期をひとまとめに"),
+    summary: T("공간별로 가전과 가구의 모델, 시리얼번호, 구매일, 보증 기간을 기록합니다. 보증 만료가 다가오면 상태로 알려 주고, 정수기·공기청정기 같은 소모품 교체 주기를 관리합니다.",
+      "Record model, serial number, purchase date and warranty for appliances and furniture in every room. Status badges flag expiring warranties, and replacement cycles cover filters for water purifiers, air purifiers and more.",
+      "部屋ごとに家電や家具の型番、シリアル番号、購入日、保証期間を記録。保証の期限が近づくとステータスで知らせ、浄水器や空気清浄機などの消耗品交換サイクルを管理します。"),
+    features: [
+      f(T("공간별 원장", "Room-by-room inventory", "部屋別の台帳"), T("개수 제한 없이 공간과 카테고리별로 정리합니다.", "Organize unlimited items by room and category.", "件数の制限なく部屋とカテゴリ別に整理します。")),
+      f(T("보증 상태", "Warranty status", "保証ステータス"), T("보증 중, 30일 내 만료, 만료를 구분해 보여 줍니다.", "See active, expiring within 30 days, or expired.", "保証中・30日以内に期限切れ・期限切れを表示します。")),
+      f(T("교체 주기", "Replacement cycles", "交換サイクル"), T("15종 이상의 프리셋으로 필터 교체를 한 번에 완료 처리합니다.", "Mark filter changes done with 15+ presets.", "15種類以上のプリセットでフィルター交換をワンタップで記録します。")),
+      f(T("보험 증빙", "Insurance records", "保険用の記録"), T("공간별 자산 합계를 HTML·CSV로 내보냅니다.", "Export room totals as HTML or CSV.", "部屋別の資産合計をHTML・CSVで書き出します。")),
+    ],
+    ...localRecordComparison,
+    faq: [
+      q(T("등록 개수 제한이 있나요?", "Is there an item limit?", "登録件数に制限はありますか？"),
+        T("없습니다. 공간과 항목을 제한 없이 추가할 수 있습니다.", "No. Add as many rooms and items as you need.", "ありません。部屋と項目を制限なく追加できます。")),
+      q(T("보증 조건을 확인해 주나요?", "Does it verify warranty terms?", "保証条件を確認してくれますか？"),
+        T("입력한 구매일과 기간으로 만료일을 계산합니다. 실제 보증 조건은 제조사 보증서를 확인하세요.", "It calculates expiry from the date and length you enter. Check the manufacturer’s warranty for actual terms.", "入力した購入日と期間から期限を計算します。実際の条件はメーカーの保証書をご確認ください。")),
+    ],
+    queries: ["offline appliance warranty tracker", "home inventory app serial numbers no subscription", "가전 보증기간 관리 앱", "家電 保証期間 管理"],
+  },
+  {
+    ...offlineUtility("bakescale", "BakeScale"),
+    status: "prestore",
+    category: T("레시피 배율·베이커스 퍼센트", "Recipe scaler and baker’s percentage", "レシピ倍率・ベーカーズパーセント"), schemaCategory: "LifestyleApplication",
+    h1: T("레시피를 배율이나 남은 재료 기준으로 바꾸고 사워도우 수화율을 계산하세요",
+      "Scale recipes by factor or by the ingredient you have, and work out sourdough hydration",
+      "レシピを倍率や手持ちの材料基準で換算し、サワードウの加水率を計算"),
+    summary: T("0.25배부터 10배까지 배율을 바꾸거나 기준 재료의 양에 맞춰 레시피를 역산합니다. 르뱅까지 포함한 실제 수화율과 도우 분할 무게, 85종 이상 식재료의 컵·스푼↔g 환산을 오프라인으로 계산합니다.",
+      "Scale from 0.25x to 10x or reverse-scale around the amount of one ingredient. Calculate true hydration including levain, dough ball weights and cup or spoon to gram conversion for 85+ ingredients, all offline.",
+      "0.25倍〜10倍に換算したり、基準材料の量に合わせて逆算したりできます。ルヴァンを含む実際の加水率、生地の分割重量、85種類以上の食材のカップ・スプーン↔g換算をオフラインで計算します。"),
+    features: [
+      f(T("배율·역산", "Scale and reverse scale", "倍率と逆算"), T("1/4, 1/3, 1/2 같은 분수로 읽기 쉽게 보여 줍니다.", "Results show friendly fractions such as 1/4, 1/3 and 1/2.", "1/4・1/3・1/2などの分数で見やすく表示します。")),
+      f(T("베이커스 퍼센트", "Baker’s percentages", "ベーカーズパーセント"), T("르뱅 수분까지 합산한 실제 수화율을 계산합니다.", "Get true hydration with water in the levain counted.", "ルヴァンの水分も含めた実際の加水率を計算します。")),
+      f(T("식재료 밀도 환산", "Ingredient density", "食材の密度換算"), T("85종 이상 재료의 컵·스푼·mL를 g·oz로 바꿉니다.", "Convert cups, spoons and mL to g or oz for 85+ ingredients.", "85種類以上の材料のカップ・スプーン・mLをg・ozに換算します。")),
+      f(T("굽기 타이머", "Baking timers", "焼成タイマー"), T("발효·예열·굽기 타이머를 동시에 돌립니다. 타이머 중에는 광고가 없습니다.", "Run proofing, preheat and bake timers at once, with no ads while they run.", "発酵・予熱・焼成タイマーを同時に使えます。タイマー中は広告なし。")),
+    ],
+    ...localRecordComparison,
+    faq: [
+      q(T("컵 단위를 그램으로 바꿀 수 있나요?", "Can it convert cups to grams?", "カップをグラムに換算できますか？"),
+        T("재료별 밀도로 환산합니다. 계량컵마다 차이가 있어 저울 사용을 권합니다.", "Yes, using each ingredient’s density. Cups vary, so a scale is recommended.", "材料ごとの密度で換算します。計量カップには差があるため、スケールの使用をおすすめします。")),
+      q(T("레시피 개수 제한이 있나요?", "Is there a recipe limit?", "レシピ数に制限はありますか？"),
+        T("없습니다. 기본 스타터 레시피 10종에 원하는 만큼 추가할 수 있습니다.", "No. Add as many as you like to the 10 starter recipes.", "ありません。10種類のスターターレシピに好きなだけ追加できます。")),
+    ],
+    tool: { slug: "bakers-percentage-recipe-scaler", name: T("베이커스 퍼센트 레시피 계산기", "Baker’s percentage recipe scaler", "ベーカーズパーセント計算") },
+    queries: ["offline recipe scaler bakers percentage", "sourdough hydration calculator with levain", "베이커스 퍼센트 레시피 배율", "ベーカーズパーセント レシピ 換算"],
+  },
+  {
+    ...offlineUtility("cleanswipe", "CleanSwipe"),
+    status: "prestore",
+    badges: ["onDevice", "noUpload", "npa", "oneTime"],
+    category: T("사진·동영상 중복 정리", "Photo and video storage cleaner", "写真・動画の重複整理"), schemaCategory: "UtilitiesApplication",
+    h1: T("비슷한 사진과 큰 동영상을 넘기며 정리하고 확보한 용량을 확인하세요",
+      "Swipe through similar photos and large videos and see how much space you free",
+      "似た写真や大きな動画をスワイプで整理し、空いた容量を確認"),
+    summary: T("연사와 비슷한 사진을 기기 안에서 묶고 가장 선명한 사진을 추천합니다. 사진을 클라우드에 올리지 않으며, 삭제할 항목은 다시 확인한 뒤 OS의 ‘최근 삭제된 항목’으로 옮깁니다. RAM 정리나 배터리 부스트 같은 기능은 없습니다.",
+      "Group bursts and similar shots on the device and see the sharpest pick. Nothing is uploaded to the cloud, and items you queue are confirmed before moving to the OS Recently Deleted album. There is no RAM cleaning or battery boosting.",
+      "連写や似た写真を端末内でまとめ、最も鮮明な1枚をおすすめします。クラウドにはアップロードせず、削除する項目は確認後にOSの「最近削除した項目」へ移動します。RAM解放やバッテリーブーストの機能はありません。"),
+    features: [
+      f(T("비슷한 사진 묶기", "Similar photo groups", "似た写真のグループ化"), T("연사와 비슷한 사진을 묶고 가장 선명한 사진을 추천합니다.", "Group bursts and lookalikes and suggest the sharpest.", "連写や似た写真をまとめ、最も鮮明な1枚をおすすめします。")),
+      f(T("용량순 정렬", "Largest first", "容量順の並べ替え"), T("큰 동영상과 오래된 스크린샷을 먼저 봅니다.", "Review large videos and old screenshots first.", "大きな動画や古いスクリーンショットから確認します。")),
+      f(T("월별 스와이프", "Monthly swipe review", "月別スワイプ"), T("남기기·대기열·되돌리기로 한 달씩 정리합니다.", "Keep, queue or undo, one month at a time.", "残す・キュー・元に戻すで月ごとに整理します。")),
+      f(T("안전한 삭제", "Safe deletion", "安全な削除"), T("대기열을 확인한 뒤 OS 휴지통으로만 옮깁니다.", "Confirm the queue, then move items to the OS trash only.", "キューを確認してからOSのゴミ箱にのみ移動します。")),
+    ],
+    vs: T("구독형 저장공간 클리너", "Subscription storage cleaners", "サブスク型のストレージ整理"),
+    compare: utilityComparison(row(T("사진 처리 위치", "Where photos are analyzed", "写真の処理場所"),
+      T("기기 안, 업로드 없음", "On the device, no uploads", "端末内・アップロードなし"),
+      T("주간 구독을 먼저 권하는 경우가 있음", "Some push a weekly subscription first", "週額プランを先に勧める場合がある"))),
+    faq: [
+      q(T("사진이 서버로 올라가나요?", "Are my photos uploaded?", "写真はサーバーに送られますか？"),
+        T("아니요. 비교와 그룹화는 모두 기기 안에서 처리합니다.", "No. Comparison and grouping run entirely on the device.", "いいえ。比較とグループ化はすべて端末内で行います。")),
+      q(T("휴대폰 속도를 빠르게 해 주나요?", "Will it speed up my phone?", "スマホを高速化しますか？"),
+        T("아니요. RAM 정리나 배터리 부스트 기능은 없습니다. 사진·동영상 정리로 저장공간만 확보합니다.", "No. There is no RAM cleaning or battery boost. It frees storage by tidying photos and videos.", "いいえ。RAM解放やバッテリーブーストはありません。写真・動画の整理でストレージを空けるだけです。")),
+    ],
+    queries: ["on-device duplicate photo cleaner no weekly subscription", "swipe to delete similar photos privacy", "중복 사진 정리 앱 업로드 없음", "重複写真 整理 アプリ オフライン"],
+  },
+  {
+    slug: "disksweep", bundleId: "kr.sanda.disksweep", name: T("DiskSweep", "DiskSweep", "DiskSweep"),
+    status: "desktop", model: "license", os: "macOS",
+    badges: ["noUpload", "noAdSdk", "dryRun", "license"],
+    category: T("macOS 디스크 정리", "macOS disk cleaner", "macOSディスク整理"), schemaCategory: "UtilitiesApplication",
+    h1: T("Mac의 용량을 트리맵으로 보고 개발자 캐시와 중복 파일을 휴지통으로 안전하게 옮기세요",
+      "See your Mac’s disk usage as a treemap and move developer caches and duplicates safely to the Trash",
+      "Macの使用容量をツリーマップで確認し、開発者キャッシュと重複ファイルを安全にゴミ箱へ"),
+    summary: T("Rust 엔진으로 폴더 크기를 빠르게 분석하는 macOS 데스크톱 앱입니다. Xcode DerivedData, node_modules 같은 재생성 가능한 캐시와 SHA-256으로 확인한 중복 파일을 찾습니다. 외부 전송이 없고 광고 SDK를 넣지 않으며, 정리는 기본이 Dry-Run이고 실행해도 macOS 휴지통으로만 옮깁니다.",
+      "A macOS desktop app with a Rust engine for fast folder size scans. It finds regenerable caches such as Xcode DerivedData and node_modules, and duplicates verified by SHA-256. Nothing is transmitted, no ad SDK is included, and cleanup is a dry run by default that only ever moves items to the macOS Trash.",
+      "Rustエンジンでフォルダ容量を高速に解析するmacOSデスクトップアプリです。Xcode DerivedDataやnode_modulesなど再生成できるキャッシュと、SHA-256で確認した重複ファイルを見つけます。外部送信はなく広告SDKも含みません。整理は初期設定でドライランとなり、実行してもmacOSのゴミ箱へ移動するだけです。"),
+    features: [
+      f(T("디스크 트리맵", "Disk treemap", "ディスクのツリーマップ"), T("병렬 스캔으로 폴더별 용량을 한눈에 봅니다.", "See folder sizes at a glance with a parallel scan.", "並列スキャンでフォルダ別の容量をひと目で確認します。")),
+      f(T("개발자·앱 캐시", "Developer and app caches", "開発者・アプリのキャッシュ"), T("DerivedData, node_modules, target, Homebrew, pip·uv, Gradle 등 10종 이상을 찾습니다.", "Find 10+ cache types including DerivedData, node_modules, target, Homebrew, pip and uv, and Gradle.", "DerivedData・node_modules・target・Homebrew・pip/uv・Gradleなど10種類以上を検出します。")),
+      f(T("정확한 중복 탐지", "Exact duplicates", "正確な重複検出"), T("크기, 부분 해시, 전체 SHA-256 순으로 확인합니다.", "Match by size, then partial hash, then full SHA-256.", "サイズ、部分ハッシュ、全体SHA-256の順に確認します。")),
+      f(T("되돌릴 수 있는 정리", "Reversible cleanup", "元に戻せる整理"), T("휴지통으로만 옮기고 영수증으로 되살릴 수 있습니다.", "Items go only to the Trash and can be restored from a receipt.", "ゴミ箱へ移動するだけで、レシートから元に戻せます。")),
+    ],
+    vs: T("구독형 Mac 클리너", "Subscription Mac cleaners", "サブスク型のMacクリーナー"),
+    compare: [
+      row(T("삭제 방식", "How files are removed", "削除方法"), T("기본 Dry-Run, macOS 휴지통 이동만", "Dry run by default, Trash only", "初期はドライラン・ゴミ箱移動のみ"),
+        T("영구 삭제를 제공하는 경우가 있음", "Some delete permanently", "完全削除を行う場合がある")),
+      row(T("네트워크", "Network", "通信"), T("외부 전송 없음, 광고 SDK 없음", "No transmission, no ad SDK", "外部送信なし・広告SDKなし"),
+        T("계정·분석 도구를 쓰는 경우가 있음", "Some use accounts or analytics", "アカウントや分析ツールを使う場合がある")),
+      PRICE_ROW(T("1회 평생 라이선스 예정", "Planned one-time lifetime license", "買い切りライセンス予定"),
+        T("연간 구독", "Annual subscription", "年額プラン")),
+    ],
+    faq: [
+      q(T("실수로 지운 파일을 되살릴 수 있나요?", "Can I undo a cleanup?", "誤って整理したファイルを戻せますか？"),
+        T("네. DiskSweep는 영구 삭제를 하지 않고 macOS 휴지통으로만 옮깁니다. Finder의 ‘되돌려 놓기’나 영수증으로 복구하세요.", "Yes. DiskSweep never deletes permanently; it only moves items to the macOS Trash. Use Put Back in Finder or restore from the receipt.", "はい。DiskSweepは完全削除をせず、macOSのゴミ箱に移動するだけです。Finderの「戻す」またはレシートから復元できます。")),
+      q(T("시스템 파일이 지워질 위험은 없나요?", "Could it remove system files?", "システムファイルが消える心配は？"),
+        T("/System, /usr, /bin, /Library/Apple 같은 경로와 홈 폴더 자체는 코드에서 정리 대상에서 막혀 있습니다.", "Paths such as /System, /usr, /bin and /Library/Apple, and your home folder itself, are blocked in code.", "/System・/usr・/bin・/Library/Appleなどのパスとホームフォルダ自体は、コード上で整理対象から除外されています。")),
+    ],
+    queries: ["Mac disk cleaner no subscription one-time license", "delete Xcode DerivedData node_modules safely", "맥 용량 정리 개발자 캐시", "Mac 容量 整理 開発者 キャッシュ"],
+  },
+  {
+    ...offlineUtility("linkguard", "LinkGuard"),
+    status: "prestore",
+    badges: ["offline", "noUpload", "npa", "oneTime"],
+    category: T("URL·QR 피싱 점검·사진 EXIF 정리", "URL and QR phishing checker and EXIF cleaner", "URL・QRのフィッシング確認・写真EXIF削除"), schemaCategory: "UtilitiesApplication",
+    h1: T("열기 전에 링크와 QR의 위장 주소를 확인하고 사진의 위치 정보를 지우세요",
+      "Check links and QR codes for lookalike addresses before opening, and strip location from photos",
+      "開く前にリンクやQRの偽装アドレスを確認し、写真の位置情報を削除"),
+    summary: T("Punycode 동형문자, IP 주소, @ 속임수, 위험한 스킴 등 12가지 규칙으로 URL을 기기 안에서 점검합니다. utm_, fbclid 같은 추적 파라미터를 지우고 사진의 EXIF·GPS를 제거합니다. 모바일 파일 백신이 아니며 URL과 사진을 외부로 보내지 않습니다.",
+      "Check URLs on the device with 12 rules covering Punycode lookalikes, IP literals, @ tricks, risky schemes and more. Remove tracking parameters such as utm_ and fbclid, and strip EXIF and GPS data from photos. Not an antivirus app, and URLs and photos are never sent anywhere.",
+      "Punycodeの同形文字、IPアドレス、@のトリック、危険なスキームなど12のルールでURLを端末内で確認。utm_やfbclidなどの追跡パラメータを削除し、写真のEXIF・GPSを消去します。ウイルス対策アプリではなく、URLや写真を外部に送信しません。"),
+    features: [
+      f(T("동형문자 탐지", "Lookalike detection", "同形文字の検出"), T("Punycode를 풀고 라틴·키릴·그리스 문자가 섞인 주소를 찾습니다.", "Decode Punycode and flag addresses that mix Latin, Cyrillic or Greek.", "Punycodeを復号し、ラテン・キリル・ギリシャ文字が混在するアドレスを検出します。")),
+      f(T("피싱 규칙", "Phishing rules", "フィッシングのルール"), T("단축 URL, 과도한 하위 도메인, javascript: 같은 위험 신호를 알려 줍니다.", "Flag shorteners, excessive subdomains and schemes such as javascript:.", "短縮URL、過剰なサブドメイン、javascript:などの危険信号を示します。")),
+      f(T("추적 파라미터 제거", "Tracker removal", "追跡パラメータ削除"), T("60종 이상의 추적 파라미터를 한 번에 지웁니다.", "Remove 60+ tracking parameters in one tap.", "60種類以上の追跡パラメータを一度に削除します。")),
+      f(T("EXIF·GPS 정리", "EXIF and GPS cleanup", "EXIF・GPSの削除"), T("사진의 위도·경도와 기기명을 확인하고 지웁니다.", "See and remove latitude, longitude and device name from photos.", "写真の緯度・経度と機種名を確認して削除します。")),
+    ],
+    vs: T("클라우드 링크 검사 서비스", "Cloud link scanners", "クラウド型のリンク検査"),
+    compare: utilityComparison(row(T("검사 위치", "Where checks run", "検査の場所"),
+      T("기기 안, URL·사진 전송 없음", "On the device; no URL or photo uploads", "端末内・URLや写真の送信なし"),
+      T("URL을 서버로 보내 검사하는 경우가 많음", "Often send URLs to a server", "URLをサーバーに送って検査することが多い"))),
+    faq: [
+      q(T("바이러스 검사 앱인가요?", "Is it an antivirus app?", "ウイルス対策アプリですか？"),
+        T("아니요. 파일 백신이나 악성코드 검사기가 아니라 URL·QR 정적 점검과 사진 메타데이터 정리 도구입니다. 점검 결과가 안전을 보장하지는 않습니다.", "No. It is not an antivirus or malware scanner. It checks URLs and QR codes with static rules and cleans photo metadata, and a clean result does not guarantee safety.", "いいえ。ウイルス対策やマルウェア検査ではなく、URL・QRの静的チェックと写真メタデータの削除ツールです。結果は安全を保証しません。")),
+      q(T("링크를 서버로 보내나요?", "Are links sent to a server?", "リンクをサーバーに送りますか？"),
+        T("아니요. 모든 점검은 기기 안에서 처리하며 URL과 사진을 외부로 보내지 않습니다.", "No. Every check runs on the device, and URLs and photos are never sent out.", "いいえ。すべての確認は端末内で行い、URLや写真を外部に送信しません。")),
+    ],
+    tool: { slug: "url-phishing-tracker-cleaner", name: T("URL 피싱 점검·추적 제거", "URL phishing check and tracker cleaner", "URLフィッシング確認・追跡削除") },
+    queries: ["offline QR code phishing checker", "remove utm fbclid tracking parameters app", "remove GPS EXIF from photo offline", "QR 피싱 링크 확인", "QRコード フィッシング 確認"],
+  },
+  {
+    ...offlineUtility("framelab", "FrameLab"),
+    status: "prestore",
+    badges: ["onDevice", "noAccount", "npa", "oneTime"],
+    category: T("프레임 타임·반응속도·게임 감도", "Frame timing, reaction test and sensitivity converter", "フレームタイム・反応速度・ゲーム感度"), schemaCategory: "UtilitiesApplication",
+    h1: T("화면의 실제 프레임 간격과 반응속도를 재고 게임 간 감도를 맞추세요",
+      "Measure real frame pacing and reaction time, and match sensitivity across games",
+      "画面の実際のフレーム間隔と反応速度を測り、ゲーム間で感度を合わせる"),
+    summary: T("앱 화면의 프레임 타임으로 평균 FPS, 1% Low, 지터를 기록하고 5회 터치 반응속도를 측정합니다. 10개 게임의 eDPI와 cm/360°를 양방향으로 변환합니다. 다른 게임의 FPS를 높이거나 RAM을 정리하는 부스터가 아니며, 벤치마크 중에는 광고가 없습니다.",
+      "Record average FPS, 1% low and jitter from the app’s own frame times, and measure reaction time over five taps. Convert eDPI and cm/360° both ways across 10 games. FrameLab is not an FPS or RAM booster for other games, and benchmarks run with no ads.",
+      "アプリ画面のフレームタイムから平均FPS、1% Low、ジッターを記録し、5回のタップで反応速度を測定。10タイトルのeDPIとcm/360°を双方向に変換します。他のゲームのFPSを上げたりRAMを解放したりするブースターではなく、ベンチマーク中に広告はありません。"),
+    features: [
+      f(T("프레임 타임", "Frame timing", "フレームタイム"), T("평균 FPS, 1% Low와 프레임 지터(ms)를 그래프로 봅니다.", "Graph average FPS, 1% low and frame jitter in ms.", "平均FPS、1% Low、フレームジッター(ms)をグラフで確認します。")),
+      f(T("반응속도 테스트", "Reaction test", "反応速度テスト"), T("5회 측정의 중앙값과 평균을 내고 조기 터치는 무효로 합니다.", "Median and mean over five tries, with early taps discarded.", "5回の中央値と平均を出し、フライングは無効にします。")),
+      f(T("감도 변환", "Sensitivity converter", "感度変換"), T("Valorant, CS2, Apex 등 10개 게임의 eDPI와 cm/360°를 변환합니다.", "Convert eDPI and cm/360° for 10 games including Valorant, CS2 and Apex.", "Valorant・CS2・Apexなど10タイトルのeDPIとcm/360°を変換します。")),
+      f(T("감도 프로필", "Sensitivity profiles", "感度プロファイル"), T("게임별 DPI와 감도를 저장해 둡니다.", "Save your DPI and sensitivity for each game.", "ゲームごとのDPIと感度を保存します。")),
+    ],
+    vs: T("‘부스터’ 앱", "“Booster” apps", "「ブースター」アプリ"),
+    compare: utilityComparison(row(T("하는 일", "What it does", "機能"),
+      T("앱 화면의 프레임 간격을 측정만 함", "Measures its own frame pacing only", "自身のフレーム間隔を測定するだけ"),
+      T("FPS·RAM 향상을 주장하는 경우가 있음", "Some claim to boost FPS or free RAM", "FPS向上やRAM解放をうたう場合がある"))),
+    faq: [
+      q(T("게임 FPS를 높여 주나요?", "Will it raise my FPS in games?", "ゲームのFPSを上げますか？"),
+        T("아니요. 다른 게임의 성능을 바꾸지 않고, 앱 화면의 프레임 간격을 실측해 보여 줍니다.", "No. It does not change other games; it measures frame pacing in its own view.", "いいえ。他のゲームの性能は変えず、アプリ画面のフレーム間隔を実測して表示します。")),
+      q(T("측정 중에 광고가 나오나요?", "Are there ads during a benchmark?", "測定中に広告は出ますか？"),
+        T("아니요. 벤치마크와 반응속도 측정 화면에는 광고가 없습니다.", "No. Benchmark and reaction test screens have no ads.", "いいえ。ベンチマークと反応速度の測定画面に広告はありません。")),
+    ],
+    tool: { slug: "game-edpi-cm360-converter", name: T("게임 eDPI·cm/360° 변환기", "Game eDPI and cm/360° converter", "ゲームeDPI・cm/360°変換") },
+    queries: ["valorant cs2 sensitivity converter cm/360", "phone 120Hz frame time test no booster", "게임 감도 변환 eDPI", "ゲーム 感度 変換 eDPI"],
+  },
 ];
 
 export const landing = (slug: string) => landings.find(app => app.slug === slug);
@@ -1234,6 +1578,9 @@ export const availabilityFaq = (app: Landing): { q: Tri; a: Tri } => {
     web: T(`${n[0]}는 지금 웹에서 사용할 수 있고, 모바일 앱은 별도로 개발 중입니다.`,
       `${n[1]} is available on the web now; the mobile app is in separate development.`,
       `${n[2]}は現在Webで利用でき、モバイルアプリは別途開発中です。`),
+    desktop: T(`아니요. ${n[0]}는 휴대폰 앱이 아닌 macOS 데스크톱 앱이며 개발 중입니다. 서명·공증을 거친 배포판은 아직 없고, 배포를 시작하면 이 페이지에서 안내합니다.`,
+      `No. ${n[1]} is a macOS desktop app, not a phone app, and is in development. There is no signed and notarized release yet; this page will announce it.`,
+      `いいえ。${n[2]}はスマートフォンではなくmacOS向けのデスクトップアプリで、開発中です。署名・公証済みの配布版はまだなく、配布開始時にこのページでお知らせします。`),
   };
   return { q: qq, a: a[app.status] };
 };
@@ -1250,7 +1597,9 @@ function pricingAnswer(app: Landing): Tri {
 }
 
 export const pricingFaq = (app: Landing): { q: Tri; a: Tri } => ({
-  q: T(`${app.name[0]} 앱은 무료인가요? 구독이 있나요?`, `Is ${app.name[1]} free? Is there a subscription?`, `${app.name[2]}は無料ですか? サブスクはありますか?`),
+  q: app.model === "license"
+    ? T(`${app.name[0]}에 광고나 구독이 있나요?`, `Does ${app.name[1]} have ads or a subscription?`, `${app.name[2]}に広告やサブスクはありますか?`)
+    : T(`${app.name[0]} 앱은 무료인가요? 구독이 있나요?`, `Is ${app.name[1]} free? Is there a subscription?`, `${app.name[2]}は無料ですか? サブスクはありますか?`),
   a: pricingAnswer(app),
 });
 
@@ -1263,9 +1612,9 @@ export const hubCopy = {
   lead: T("단식·복약·튜너부터 가계부·주기 기록·성경 묵상까지. 산다 앱은 가입 없이 쓰고, 기록은 기기 안에 두며, 광고는 한 번 구매로 없앨 수 있게 만듭니다. 각 앱의 출시 상태를 그대로 표시합니다.",
     "From fasting, medication and tuning to budgeting, cycle tracking and Bible journaling. SANDA apps work without sign-up, keep records on your device, and let you remove ads with one purchase. Each app's real release status is shown.",
     "断食・服薬・チューナーから家計簿・周期記録・聖書の黙想まで。SANDAのアプリは登録なしで使え、記録は端末内に保存し、広告は買い切りで消せます。各アプリの実際の配信状況をそのまま表示しています。"),
-  description: T(`CradleLog, TaskForge, IronSet, CuffLog, PagePace 등 산다 앱 ${landings.length}종의 기능과 출시 상태, 개인정보 처리방침을 확인하세요.`,
-    `Explore ${landings.length} SANDA apps including CradleLog, TaskForge, IronSet, CuffLog and PagePace. Check features, release status and privacy policies.`,
-    `CradleLog、TaskForge、IronSet、CuffLog、PagePaceなどSANDAのアプリ全${landings.length}本の機能、配信状況、プライバシーポリシーを確認できます。`),
+  description: T(`HydroCup, BrewRatio, DebtSnow, CleanSwipe, DiskSweep, LinkGuard 등 산다 앱 ${landings.length}종의 기능과 출시 상태, 개인정보 처리방침을 확인하세요.`,
+    `Explore ${landings.length} SANDA apps including HydroCup, BrewRatio, DebtSnow, CleanSwipe, DiskSweep and LinkGuard. Check features, release status and privacy policies.`,
+    `HydroCup、BrewRatio、DebtSnow、CleanSwipe、DiskSweep、LinkGuardなどSANDAのアプリ全${landings.length}本の機能、配信状況、プライバシーポリシーを確認できます。`),
 };
 
 export const ui = {

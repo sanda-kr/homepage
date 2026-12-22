@@ -60,7 +60,7 @@ export function LandingShell({ children }: { children: ReactNode }) {
 
 function softwareSchema(app: Landing, lang: Lang) {
   const url = absoluteUrl(appPath(lang, app.slug));
-  const free = app.model === "free";
+  const free = app.model === "free" || app.model === "license";
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -71,17 +71,18 @@ function softwareSchema(app: Landing, lang: Lang) {
     url,
     description: tr(app.summary, lang),
     applicationCategory: app.schemaCategory,
-    operatingSystem: app.status === "web" ? "Web" : "iOS, Android",
+    operatingSystem: app.os ?? (app.status === "web" ? "Web" : "iOS, Android"),
     inLanguage: lang,
-    isAccessibleForFree: true,
+    isAccessibleForFree: app.model !== "license",
     featureList: app.features.map(feature => tr(feature.t, lang) + ": " + tr(feature.d, lang)),
     offers: {
-      "@type": "Offer", price: "0", priceCurrency: "USD", url,
+      "@type": "Offer", ...(app.model === "license" ? {} : { price: "0", priceCurrency: "USD" }), url,
       description: tr(modelText[app.model], lang),
       ...(app.apk || app.web ? { availability: "https://schema.org/OnlineOnly" } : {}),
     },
     ...(app.apk ? { downloadUrl: app.apk } : {}),
     ...(free ? {} : { hasAdvertising: true }),
+    ...(app.model === "license" ? { hasAdvertising: false } : {}),
     releaseNotes: tr(statusText[app.status], lang),
     publisher: { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: "SANDA INC", url: absoluteUrl("/") },
   };
@@ -131,7 +132,7 @@ export function AppLandingPage({ lang, slug, children }: { lang: Lang; slug: str
   const i = li(lang);
   const pl = policyLang(lang);
   const name = app.name[i];
-  const store = app.model !== "free";
+  const store = app.model !== "free" && app.model !== "license";
   const notify = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(app.name[1] + " release notice / " + app.name[0] + " 출시 알림");
   return <article className="landing" lang={lang}>
     <JsonLd data={softwareSchema(app, lang)} />
