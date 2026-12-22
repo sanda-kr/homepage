@@ -1,0 +1,408 @@
+/**
+ * 출시 대상 15개 앱의 한국어·영어 개인정보 처리방침, 고객지원, 데이터 삭제 안내.
+ * 광고·결제 문구는 각 앱 저장소의 기본값과 ops 원장(ADMOB-REVENUECAT-CONSOLE-INVENTORY, 2026-12-22)을 따른다.
+ * 기본 빌드는 commerce `off`이고, 스토어 출시 빌드에서만 AdMob(UMP)·RevenueCat이 켜질 수 있다.
+ */
+export type Bi = readonly [ko: string, en: string];
+
+/** 스토어 빌드에서 AdMob + RevenueCat을 켤 수 있는 앱. */
+type StoreCommerce = { kind: "store"; records: Bi; npa?: boolean; extra?: Bi[] };
+/** 광고·결제가 없는 앱, 또는 사실을 그대로 적는 앱. */
+type FixedCommerce = { kind: "fixed"; text: Bi[] };
+
+export type PolicyEntry = {
+  slug: string;
+  name: Bi;
+  category: Bi;
+  /** 개인정보 처리방침: 앱이 다루는 데이터. */
+  data: Bi[];
+  /** 권한과 네트워크. */
+  permissions: Bi[];
+  commerce: StoreCommerce | FixedCommerce;
+  /** 고객지원: 문의 전에 확인할 것. */
+  support: Bi[];
+  /** 데이터 삭제 방법. */
+  deletion: Bi[];
+  /** 저작권·출처 고지. */
+  notice?: Bi[];
+};
+
+export const POLICY_EFFECTIVE: Bi = ["2026년 12월 22일", "December 22, 2026"];
+
+const BACKUP_IOS: Bi = [
+  "Android에서는 앱 데이터를 기기 자동 백업에 포함하지 않습니다. iPhone에서는 기기의 iCloud 또는 컴퓨터 백업 설정에 따라 앱 데이터가 백업에 포함될 수 있습니다.",
+  "On Android, app data is excluded from automatic device backup. On iPhone, app data may be included in iCloud or computer backups depending on your device settings.",
+];
+const NO_ACCOUNT: Bi = [
+  "회원가입이나 로그인이 없고, 입력한 기록을 회사 서버로 보내지 않습니다.",
+  "There is no sign-up or login, and the records you enter are not sent to SANDA servers.",
+];
+const UNINSTALL: Bi = [
+  "앱을 삭제하면 기기 안의 앱 데이터가 함께 지워집니다. 직접 내보내거나 공유한 사본은 보관한 곳에서 따로 삭제해 주세요.",
+  "Uninstalling the app removes its data from the device. Delete any copies you exported or shared from wherever you stored them.",
+];
+
+export const policies: readonly PolicyEntry[] = [
+  {
+    slug: "mililife", name: ["밀리라이프", "MiliLife"], category: ["한국 군 복무", "Military service in Korea"],
+    data: [
+      ["별명, 군별과 부대 테마, 화면에 표시할 부대 이름(선택), 입대일, 전역일 보정값, 급여 예정일, 급여·지출 기록, 적금 계획, 체력 측정 기록과 루틴, 개인 일정, 화면 설정을 기기 안의 데이터베이스에 저장합니다.",
+        "MiliLife stores your nickname, branch and unit theme, an optional unit name, enlistment date, discharge-date adjustment, payday, pay and spending entries, savings plans, fitness results and routines, personal events and display settings in an on-device database."],
+      NO_ACCOUNT,
+      ["설정에서 백업을 내보내면 전체 기록이 담긴 JSON 파일을 기기의 공유 메뉴로 전달합니다. 받을 곳은 직접 고르며, 그 사본은 선택한 곳의 정책에 따라 관리됩니다.",
+        "Exporting a backup in Settings creates a JSON file with all records and hands it to your device's share sheet. You choose where it goes, and that copy is governed by the destination's policy."],
+      BACKUP_IOS,
+    ],
+    permissions: [["휴가 복귀나 일정 알림을 예약할 때 알림 권한을 요청합니다. 카메라, 마이크, 위치 권한은 사용하지 않습니다.",
+      "Notification permission is requested only to schedule leave-return or event reminders. Camera, microphone and location are not used."]],
+    commerce: { kind: "store", records: ["복무 일정·급여·지출·체력 기록", "service dates, pay, spending and fitness entries"] },
+    support: [["전역일이나 급여가 실제와 다르면 입력값과 기기 시간대를 먼저 확인해 주세요. 앱의 계산은 공개 자료를 바탕으로 한 참고값이며 공식 복무기록이 아닙니다. 부대 근무표, 위치 같은 보안 정보는 문의에 적지 마세요.",
+      "If a discharge date or pay looks wrong, check your input and the device time zone first. Calculations are reference values based on public data, not official service records. Do not include unit rosters, locations or other sensitive information in support requests."]],
+    deletion: [
+      ["설정의 ‘로컬 백업과 초기화’에서 ‘기기 내 모든 기록 삭제하기’를 누르면 저장된 기록과 예약된 알림이 모두 지워집니다.",
+        "In Settings → Local backup & reset, tap “Delete all records on this device” to remove saved records and scheduled reminders."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "rowdoro", name: ["Rowdoro", "Rowdoro"], category: ["모바일 데이터베이스", "Mobile database browser"],
+    data: [
+      ["Rowdoro는 연결 정보, 비밀번호, 조회한 행을 기기에 영구 저장하지 않습니다. 비밀번호는 연결하는 동안 메모리에만 두고, 앱이 백그라운드로 가면 지웁니다.",
+        "Rowdoro does not permanently store connection details, passwords or the rows you view. Passwords stay in memory only while connected and are cleared when the app goes to the background."],
+      ["앱은 사용자가 입력한 데이터베이스 서버에만 직접 연결하며 회사 서버나 중계 서버를 거치지 않습니다. 연결한 서버는 접속 시각, IP 주소, 실행된 조회를 기록할 수 있고, 그 기록은 해당 서버의 운영자가 관리합니다.",
+        "The app connects directly to the database server you enter, never through SANDA or a relay. That server may log access time, IP address and queries; those logs are controlled by its operator."],
+      ["시스템 파일 선택기로 고른 SQLite 파일은 앱의 임시 폴더에 사본을 만들어 읽고, 원본은 쓰기 모드로 열지 않습니다. 임시 사본은 작업을 닫거나 앱을 다시 시작하면 삭제합니다.",
+        "SQLite files you pick are copied to the app's temporary folder and read from there; the original is never opened for writing. The temporary copy is deleted when you close it or restart the app."],
+    ],
+    permissions: [["iPhone에서는 같은 로컬 네트워크의 데이터베이스에 연결할 때 로컬 네트워크 권한을 요청합니다. Android에서는 화면 캡처를 막고 기기 자동 백업에 앱 데이터를 포함하지 않습니다.",
+      "On iPhone, local network permission is requested when you connect to a database on your local network. On Android, screen capture is blocked and app data is excluded from automatic backup."]],
+    commerce: { kind: "fixed", text: [["Rowdoro에는 광고, 인앱 결제, 분석·오류 수집 도구가 없으며 SANDA 계정도 없습니다.",
+      "Rowdoro has no ads, in-app purchases, analytics or crash-reporting tools, and no SANDA account."]] },
+    support: [["연결 문제는 데이터베이스 종류(PostgreSQL, MariaDB, SQLite 등)와 앱 버전만 알려 주세요. 비밀번호, 호스트 주소, 화면에 표시된 행 데이터는 보내지 마세요. 연결에서 편집을 허용해도 안전 검사를 통과한 행만 바꿀 수 있습니다.",
+      "For connection issues, tell us only the database engine (PostgreSQL, MariaDB, SQLite, etc.) and app version. Never send passwords, hostnames or row data. Even when a connection allows edits, only rows that pass the safety check can be changed."]],
+    deletion: [
+      ["Rowdoro는 연결 정보와 조회 결과를 저장하지 않으므로 앱을 닫으면 지울 기록이 남지 않습니다. 연결을 닫아도 원격 데이터베이스나 원본 SQLite 파일은 삭제되지 않습니다.",
+        "Rowdoro keeps no connection details or results, so nothing remains to delete after you close the app. Closing a connection never deletes the remote database or the original SQLite file."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "somnilo", name: ["Somnilo", "Somnilo"], category: ["수면 사운드와 알람", "Sleep sounds and alarm"],
+    data: [
+      ["저장한 프리셋(이름, 사운드와 볼륨 구성), 알람(시각, 반복 요일, 다시 알림, 소리, 이름), 최근 재생 기록(시작·종료 시각, 재생한 사운드, 최대 30건), 앱 설정을 기기 안의 데이터베이스에 저장합니다.",
+        "Somnilo stores presets (name, sounds and volumes), alarms (time, repeat days, snooze, sound, label), recent playback history (start/end time and sounds, up to 30 entries) and settings in an on-device database."],
+      ["사운드는 녹음 음원 없이 기기에서 합성하고, 기상 알람은 운영체제의 알람으로 따로 등록합니다. 계정과 서버가 없으며 수면을 측정하지 않습니다.",
+        "Sounds are synthesized on the device, and the wake alarm is registered separately with the operating system. There is no account or server, and sleep is not measured."],
+      BACKUP_IOS,
+    ],
+    permissions: [
+      ["기상 알람을 등록할 때 iPhone에서는 알람 권한(지원하지 않는 iOS에서는 알림 권한), Android에서는 알림과 정확한 알람 권한을 요청합니다. Android의 전체 화면 알람 권한은 잠금 화면에서 알람 화면을 띄우는 데 사용합니다.",
+        "To schedule wake alarms, Somnilo asks for alarm permission on iPhone (notification permission on older iOS) and notification and exact-alarm permission on Android. Android's full-screen permission is used to show the alarm over the lock screen."],
+      ["광고·결제 SDK가 포함되어 Android 앱에는 인터넷·네트워크 상태 권한이 있습니다. 광고·결제가 꺼진 빌드에서는 SDK를 시작하지 않습니다.",
+        "Because the ad and purchase SDKs are included, the Android app declares internet and network-state permissions. Builds with commerce off do not start those SDKs."],
+    ],
+    commerce: { kind: "store", records: ["알람·프리셋·재생 기록", "alarms, presets and playback history"],
+      extra: [["광고는 사운드 목록과 설정 화면에만 표시하며, 재생 중·알람·다시 알림 화면에는 표시하지 않습니다.",
+        "Ads appear only on the sound list and settings screens, never during playback or on alarm and snooze screens."]] },
+    support: [["알람이 울리지 않았다면 알람 화면의 상태를 확인해 주세요. 예약에 실패한 알람은 ‘예약됨’으로 표시하지 않습니다. Android는 정확한 알람과 전체 화면 알람 허용이 필요합니다. 계속되면 기기 모델과 OS 버전을 함께 알려 주세요. Somnilo는 의료기기가 아닙니다.",
+      "If an alarm did not ring, check its status on the Alarms screen; alarms that failed to schedule are never shown as scheduled. Android needs exact-alarm and full-screen permission. If it keeps happening, tell us your device model and OS version. Somnilo is not a medical device."]],
+    deletion: [
+      ["설정의 ‘모든 데이터 지우기’를 누르면 알람, 프리셋, 기록, 설정이 삭제되고 예약된 알람이 취소됩니다. 최근 재생 기록만 따로 지울 수도 있습니다.",
+        "Tap “Erase all data” in Settings to delete alarms, presets, history and settings and cancel scheduled alarms. You can also clear only the recent playback history."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "posecut", name: ["포즈컷", "Posecut"], category: ["셀프 포토부스", "Photo booth"],
+    data: [
+      ["카메라 권한을 허용하면 네컷에 쓸 사진을 촬영합니다. 사진첩의 사진은 기기의 사진 선택기로 직접 고른 것만 사용합니다. 촬영본과 편집용 사본, 보정과 합성은 모두 기기 안에서 처리합니다.",
+        "With camera permission, Posecut takes photos for your strip. Library photos are used only when you pick them with the system photo picker. Captures, editing copies, adjustments and compositing all happen on the device."],
+      ["회원가입이나 로그인이 없고, 사진을 회사 서버로 올리거나 얼굴 인식 정보를 만들지 않습니다. 편집 중인 사본은 앱의 임시 폴더에 두고 편집을 마치면 지웁니다. 즐겨찾는 프레임 목록은 앱 폴더에 저장합니다.",
+        "There is no sign-up, no photo upload to SANDA and no face-recognition data. Editing copies live in the app's temporary folder and are removed when you finish. Favorite frames are stored in the app folder."],
+      BACKUP_IOS,
+    ],
+    permissions: [["카메라는 촬영 화면에서, 사진 추가 권한은 완성한 사진을 저장할 때 요청합니다. 마이크, 위치, 사진 위치정보 권한은 사용하지 않습니다.",
+      "Camera permission is requested on the capture screen and photo-add permission when you save. Microphone, location and photo-location access are not used."]],
+    commerce: { kind: "store", records: ["사진·촬영본·편집값", "photos, captures and edits"] },
+    support: [["사진 저장이 안 되면 사진 권한과 남은 저장 공간을 확인하거나, 공유 버튼으로 보내 주세요. 문의에 실제 인물 사진을 첨부하지 마세요.",
+      "If saving fails, check photo permission and free space, or send the strip with the share button instead. Please don't attach photos of people to support requests."]],
+    deletion: [
+      ["앱 안에는 따로 보관함이 없으며 편집용 사본은 편집을 마치면 지워집니다. 앱을 삭제하면 즐겨찾기 등 기기 안의 앱 데이터가 함께 지워집니다.",
+        "There is no in-app library; editing copies are removed when you finish. Uninstalling removes favorites and other app data from the device."],
+      ["사진첩에 저장했거나 공유한 사본은 해당 사진 앱이나 받은 앱에서 따로 삭제해 주세요.",
+        "Delete copies saved to Photos or shared with other apps from those apps."],
+    ],
+  },
+  {
+    slug: "hushmark", name: ["Hushmark", "Hushmark"], category: ["생활 소음 일지", "Noise journal"],
+    data: [
+      ["소음 일지(발생 일시, 소음 종류, 지속 시간이나 횟수, 메모, 연결한 영상), 녹화한 원본 영상, 영상별 기록 파일(파일 해시, 크기, 녹화 시각, 기기 시간대, 길이), 언어 설정을 앱 전용 폴더에 저장합니다.",
+        "Hushmark stores journal entries (time, noise type, duration or count, notes, linked video), original recordings, a record file per video (hash, size, recording time, time zone, length) and language settings in the app's private folder."],
+      ["소리는 영상 파일 안에만 들어가며 소리 크기를 측정하거나 저장하지 않습니다. 계정과 서버 전송이 없고, 영상을 사진첩이나 서버에 저장하지 않습니다.",
+        "Audio exists only inside video files, and loudness is never measured or stored. There is no account or upload, and videos are not saved to Photos or any server."],
+      ["Android에서는 앱 데이터를 기기 자동 백업에 포함하지 않습니다. iPhone에서는 기록 폴더를 iCloud와 컴퓨터 백업에서 제외합니다.",
+        "On Android, app data is excluded from automatic backup. On iPhone, the records folder is excluded from iCloud and computer backups."],
+    ],
+    permissions: [
+      ["카메라와 마이크는 ‘촬영·녹음 동의를 받았어요’를 확인하고 ‘녹화 시작’을 누를 때만 켜지며, 녹화는 최대 60초입니다. 백그라운드·자동 녹화와 통화 녹음은 하지 않습니다.",
+        "Camera and microphone turn on only after you confirm recording consent and tap Start recording, for up to 60 seconds. There is no background or automatic recording and no call recording."],
+      ["광고·결제 SDK가 켜진 스토어 빌드에는 SDK가 인터넷·네트워크 상태·광고 ID(Android) 권한을 추가합니다. 일지와 영상은 계속 기기 안에만 있습니다.",
+        "Store builds with the ad and purchase SDKs enabled add internet, network-state and (on Android) advertising-ID permissions through those SDKs. Journal entries and videos stay on the device."],
+    ],
+    commerce: { kind: "store", records: ["소음 일지·녹화 영상·음성", "noise journal entries, video and audio recordings"] },
+    support: [["카메라·마이크 권한은 기기 설정에서 관리해 주세요. 다른 사람을 촬영하려면 동의가 필요하며, 문의에 원본 녹화물을 첨부하지 마세요. Hushmark는 공인 소음 측정기가 아니며 법적 효력을 보장하지 않습니다.",
+      "Manage camera and microphone permissions in device settings. Get consent before recording others, and don't send original recordings to support. Hushmark is not a calibrated sound meter and does not guarantee legal validity."]],
+    deletion: [
+      ["현재 버전에는 앱 안에서 영상이나 일지를 지우는 기능이 없습니다. 기록을 모두 지우려면 앱을 삭제해 주세요. 앱을 삭제하면 기기 안의 앱 데이터가 함께 지워집니다.",
+        "The current version has no in-app deletion for videos or entries. To remove everything, uninstall the app; uninstalling deletes its data from the device."],
+      ["공유한 영상과 기록 파일은 받은 곳에서 따로 삭제해 주세요.",
+        "Delete shared videos and record files at their destination."],
+    ],
+  },
+  {
+    slug: "nuvipet", name: ["Nuvipet", "Nuvipet"], category: ["디지털 반려 식물", "Digital plant companion"],
+    data: [
+      ["새싹의 이름과 상태, 돌봄 추억, 방 꾸미기 배치, 날짜별 기분, 메모, 진행 중인 타이머, 알림 설정을 앱 전용 폴더의 파일로 저장합니다. 이 파일은 암호화하지 않습니다.",
+        "Nuvipet saves your sprout's name and state, care memories, room layout, daily moods, notes, running timers and reminder settings in a file in the app's private folder. The file is not encrypted."],
+      NO_ACCOUNT,
+      BACKUP_IOS,
+    ],
+    permissions: [["Nuvipet은 인터넷 권한을 요청하지 않습니다. 매일 돌봄 알림을 켤 때만 알림 권한을 요청하며, 기본값은 꺼짐입니다.",
+      "Nuvipet does not request internet access. Notification permission is requested only if you turn on the daily care reminder, which is off by default."]],
+    commerce: { kind: "fixed", text: [["이 버전은 광고 요청, 인앱 결제, 분석·오류 수집 도구를 사용하지 않습니다.",
+      "This version makes no ad requests and has no in-app purchases, analytics or crash-reporting tools."]] },
+    support: [["진행 기록이 보이지 않으면 같은 기기와 설치본인지 확인해 주세요. 기록은 기기에만 있으므로 백업 문자열 없이는 복구할 수 없습니다.",
+      "If your progress is missing, check that you're on the same device and install. Records live only on the device, so they can't be recovered without a backup string."]],
+    deletion: [
+      ["‘백업과 복원’에서 ‘초기화’를 누르고 확인하면 펫, 방 가구, 저장된 기록이 모두 지워지고 새싹으로 돌아갑니다. 되돌릴 수 없습니다.",
+        "In Backup & restore, tap Reset and confirm to erase your pet, furniture and all saved records. This cannot be undone."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "sanda-ledger", name: ["산다가계부", "SANDA Ledger"], category: ["일상 가계부", "Personal budgeting"],
+    data: [
+      ["계좌 이름과 시작 잔액, 날짜별 거래·금액·분류·메모, 월 예산을 기기 안에 저장합니다. 입력한 장부와 실제 금융기관 잔액은 별개입니다.",
+        "SANDA Ledger stores account names and starting balances, dated transactions with amounts, categories and notes, and monthly budgets on the device. Your ledger is separate from actual bank balances."],
+      NO_ACCOUNT,
+      ["장부를 내보내면 계좌와 거래가 포함됩니다. 공유 대상은 직접 선택하며, 사본은 선택한 앱이나 서비스에서 관리합니다.",
+        "Exported ledgers contain accounts and transactions. You choose where to share them, and copies are managed by that app or service."],
+    ],
+    permissions: [["가계부 기본 기능에는 카메라, 위치, 연락처 권한이 필요하지 않습니다.",
+      "Core ledger features need no camera, location or contacts permission."]],
+    commerce: { kind: "store", records: ["가계부 계좌·거래·금액·메모·예산", "ledger accounts, transactions, amounts, notes and budgets"],
+      extra: [["홈페이지에서 직접 배포한 Android 1.1.0 APK에는 광고와 결제가 없습니다. 기기 간 연결 공유 구독은 기능이 준비되어 별도로 안내하기 전에는 판매하지 않습니다.",
+        "The Android 1.1.0 APK distributed on this website contains no ads or purchases. The device-sharing subscription will not be sold until that feature is ready and announced."]] },
+    support: [["잔액이 맞지 않으면 계좌의 시작 잔액과 거래 날짜를 확인해 주세요. 실제 금액이나 계좌 번호를 문의에 적지 마세요.",
+      "If balances don't match, check each account's starting balance and transaction dates. Please don't send real amounts or account numbers."]],
+    deletion: [
+      ["거래를 열어 삭제할 수 있습니다. 기기에서 앱 데이터를 지우거나 앱을 삭제하면 장부 전체가 지워집니다.",
+        "Open a transaction to delete it. Clearing the app's data or uninstalling removes the entire ledger."],
+      ["직접 내보낸 장부와 운영체제가 보관하는 기기 백업은 해당 위치에서 따로 관리해 주세요.",
+        "Manage exported ledgers and operating-system backups where they are stored."],
+    ],
+  },
+  {
+    slug: "sanda-pocket", name: ["산다포켓", "SANDA Pocket"], category: ["오프라인 자료 보관", "Offline file library"],
+    data: [
+      ["묶음 이름, 파일 이름과 종류, 원본 주소, 전송 상태와 다운로드한 파일을 기기에 저장합니다. 회원가입 없이 사용할 수 있습니다.",
+        "SANDA Pocket stores bundle names, file names and types, source URLs, transfer status and downloaded files on the device. No sign-up is needed."],
+      ["입력한 주소를 열거나 파일을 받으면 기기가 해당 서버에 직접 요청하며, 그 서버와 페이지가 불러오는 외부 서비스는 IP 주소, 요청 경로, 접속 시각을 받을 수 있습니다. 예제 페이지와 파일은 회사의 GitHub Pages에서 제공합니다.",
+        "Opening a URL or downloading contacts that host directly; it and any services its page loads may receive your IP address, request path and time. Sample pages and files are served from SANDA's GitHub Pages."],
+    ],
+    permissions: [["파일 다운로드를 위해 인터넷을 사용합니다. 카메라, 위치, 연락처 권한은 사용하지 않습니다.",
+      "Internet access is used to download files. Camera, location and contacts are not used."]],
+    commerce: { kind: "store", records: ["보관한 파일·주소·묶음", "saved files, URLs and bundles"],
+      extra: [["홈페이지에서 배포한 Android 0.1.1에는 광고 요청, 스토어 결제, 회사 서버로의 보관함 동기화가 없습니다.",
+        "The Android 0.1.1 build distributed on this website has no ad requests, store purchases or library sync to SANDA servers."]] },
+    support: [["다운로드가 안 되면 HTTPS 주소인지, 배포자가 다운로드를 허용했는지 확인해 주세요. 사적인 링크나 실제 파일을 문의에 첨부하지 마세요.",
+      "If a download fails, check that the address is HTTPS and that the publisher allows downloading. Please don't send private links or files to support."]],
+    deletion: [
+      ["앱 보관함에서 받은 파일과 묶음을 삭제할 수 있습니다. 기기에서 앱과 데이터를 삭제해도 됩니다.",
+        "Delete downloaded files and bundles from the in-app library, or remove the app and its data from the device."],
+      ["다른 앱으로 공유한 사본과 외부 서비스의 원본 파일은 해당 위치에서 따로 관리해 주세요.",
+        "Manage shared copies and original files on external services where they are stored."],
+    ],
+  },
+  {
+    slug: "sociallens", name: ["SocialLens", "SocialLens"], category: ["SNS 팔로우 분석", "Social follow insights"],
+    data: [
+      ["Instagram, TikTok, X, Facebook에서 직접 받은 공식 내보내기 파일을 기기 안에서 분석하고, 계정과 분석 스냅샷을 기기 데이터베이스에 저장합니다. SNS 로그인이나 비밀번호를 받지 않습니다.",
+        "SocialLens analyzes official export files you download from Instagram, TikTok, X and Facebook on the device, and saves accounts and analysis snapshots in an on-device database. It never asks for social logins or passwords."],
+      ["다른 사람의 기록은 그 사람이 직접 파일을 보내고 동의한 경우에만 추가할 수 있습니다. 분석 결과는 회사 서버로 보내지 않으며, 설정한 보관 기간이 지나면 기기에서 정리합니다.",
+        "Another person's data can be added only from a file they sent you with their consent. Results are never sent to SANDA servers and are cleaned up on the device after the retention period you set."],
+      ["Android에서는 앱 데이터를 기기 자동 백업에서 제외합니다.", "On Android, app data is excluded from automatic backup."],
+    ],
+    permissions: [["파일은 시스템 파일 선택기로 직접 고른 것만 읽습니다. 연락처, 위치, 카메라 권한은 사용하지 않습니다.",
+      "Only files you pick with the system file picker are read. Contacts, location and camera are not used."]],
+    commerce: { kind: "store", records: ["SNS 내보내기 파일·팔로워 목록·분석 결과", "social export files, follower lists and analysis results"] },
+    support: [["먼저 앱의 예시 데이터로 사용해 보세요. 실제 팔로워 목록이나 원본 내보내기 파일을 지원팀에 보내지 마세요. 문의에는 SNS 종류, 앱 버전, 오류 메시지만 적어 주세요.",
+      "Try the in-app sample first. Don't send actual follower lists or export files to support; include only the platform, app version and any error message."]],
+    deletion: [
+      ["설정의 ‘데이터 보관 및 삭제’에서 전체 삭제, ‘계정’에서 계정별 삭제, ‘저장된 기록’에서 스냅샷별 삭제를 할 수 있습니다.",
+        "Delete everything in Settings → Data retention & deletion, remove one account under Accounts, or delete individual snapshots under Saved snapshots."],
+      ["SNS에서 받은 원본 파일과 직접 내보낸 CSV는 각 저장 위치에서 따로 지워 주세요. " + UNINSTALL[0],
+        "Remove original export files and any CSVs you exported where they are stored. " + UNINSTALL[1]],
+    ],
+  },
+  {
+    slug: "folvilo", name: ["Folvilo", "Folvilo"], category: ["문서·파일 도구", "Document and file tools"],
+    data: [
+      ["Folvilo 웹 작업공간에서 여는 문서와 파일은 브라우저 안에서 처리하며 회사 서버로 업로드하지 않습니다. 일부 도구는 처음 사용할 때 모델·글꼴 같은 정적 리소스를 내려받습니다.",
+        "Documents and files you open in the Folvilo web workspace are processed in your browser and not uploaded to SANDA servers. Some tools download static resources such as models and fonts on first use."],
+      ["작업 초안과 설정은 브라우저의 사이트 데이터에 저장될 수 있습니다. 모바일 앱은 별도로 개발 중이며, 출시할 때 이 방침을 갱신합니다.",
+        "Drafts and settings may be kept in your browser's site data. The mobile app is in separate development, and this policy will be updated when it launches."],
+    ],
+    permissions: [["웹에서는 직접 고른 파일만 읽고, 받은 결과는 브라우저의 다운로드 위치에 저장합니다.",
+      "On the web, only files you choose are read, and results are saved to your browser's download location."]],
+    commerce: { kind: "fixed", text: [["파일을 다루는 작업공간에는 광고와 분석 도구를 두지 않습니다. 공개 안내 페이지에는 방문 통계를 위한 Google Analytics가 쓰일 수 있으며, 광고(AdSense)는 기본적으로 꺼져 있습니다. 유료 결제는 제공하지 않습니다.",
+      "The file workspace has no ads or analytics. Public information pages may use Google Analytics for visit statistics, and ads (AdSense) are off by default. There are no paid purchases."]] },
+    support: [["문의에는 사용한 도구, 파일 형식, 브라우저와 기기만 적어 주세요. 원본 파일이나 고객 문서는 보내지 마세요.",
+      "Tell support the tool, file type, browser and device only. Please don't send original files or customer documents."]],
+    deletion: [
+      ["브라우저의 사이트 데이터를 지우면 Folvilo의 로컬 초안과 설정이 삭제됩니다. 받은 파일은 다운로드 위치에서 따로 삭제해 주세요.",
+        "Clearing your browser's site data removes Folvilo's local drafts and settings. Delete downloaded files from your download location."],
+    ],
+  },
+  {
+    slug: "rosemoon", name: ["로즈문", "Rosemoon"], category: ["생리 주기 기록", "Period tracker"],
+    data: [
+      ["생리 시작·종료일, 증상, 출혈량, 기초체온, 메모와 앱 설정을 기기 안에 저장합니다. 예측은 입력한 기록으로 계산한 참고값이며 피임이나 진단에 쓰면 안 됩니다.",
+        "Rosemoon stores period start and end dates, symptoms, flow, basal body temperature, notes and settings on the device. Predictions are reference estimates from your entries and must not be used for contraception or diagnosis."],
+      [NO_ACCOUNT[0] + " 앱 잠금(PIN·생체 인증)을 켜면 앱을 열 때 확인합니다.", NO_ACCOUNT[1] + " If you turn on app lock (PIN or biometrics), it is checked whenever the app opens."],
+      ["커플 공유는 현재 기기 안의 미리보기 단계이며 기록을 서버로 보내지 않습니다. 공유를 시작할 때에는 종단간 암호화된 요약만 전송하고 서버가 평문 건강 기록을 받지 않도록 설계했으며, 제공 전에 이 방침을 갱신합니다.",
+        "Partner sharing is currently an on-device preview and sends nothing to a server. When sharing launches, only an end-to-end encrypted summary will be sent so the server never receives plaintext health records, and this policy will be updated first."],
+      ["백업을 내보내면 기록이 담긴 파일을 기기의 공유 메뉴로 전달합니다. 그 사본은 직접 고른 곳의 정책에 따라 관리됩니다.",
+        "Exporting a backup hands a file with your records to the share sheet; that copy is governed by the destination you choose."],
+    ],
+    permissions: [["알림을 켜면 예정일 알림을 위해 알림 권한을 요청합니다. 위치, 연락처, 카메라 권한은 사용하지 않습니다.",
+      "Notification permission is requested only if you enable reminders. Location, contacts and camera are not used."]],
+    commerce: { kind: "store", npa: true, records: ["생리 주기·증상·기초체온·메모", "cycle dates, symptoms, temperature and notes"],
+      extra: [["앱 잠금, 알림, PIN, 백업, 삭제, 기록, 달력, 공유 화면에는 광고를 표시하지 않습니다. 건강 정보와 메모는 광고 타기팅에 쓰지 않습니다.",
+        "Ads never appear on lock, reminder, PIN, backup, deletion, logging, calendar or sharing screens. Health data and notes are never used for ad targeting."],
+        ["커플 연결 구독은 공유 기능이 준비되어 별도로 안내하기 전에는 판매하지 않습니다.",
+          "The partner-sharing subscription will not be sold until sharing is ready and announced."]] },
+    support: [["예정일이 이상하면 최근 기록의 시작일과 주기 길이를 확인해 주세요. 문의에 실제 날짜, 증상, 메모를 적지 마세요. 건강 문제는 의료 전문가와 상담해 주세요.",
+      "If a predicted date looks wrong, check recent start dates and cycle length. Please don't include real dates, symptoms or notes in support requests. For health concerns, consult a medical professional."]],
+    deletion: [
+      ["설정에서 전체 데이터 삭제를 실행하면 기기 안의 기록과 설정이 지워집니다.", "Run Delete all data in Settings to erase records and settings on the device."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "packready", name: ["짐챙김", "Packready"], category: ["여행 준비물", "Packing lists"],
+    data: [
+      ["여행 이름·일정·활동, 준비물과 수량, 체크 상태를 기기 안의 SQLite 데이터베이스에 저장합니다.",
+        "Packready stores trip names, dates and activities, items and quantities, and check status in an on-device SQLite database."],
+      NO_ACCOUNT,
+      BACKUP_IOS,
+    ],
+    permissions: [["카메라, 위치, 연락처 권한은 사용하지 않습니다.", "Camera, location and contacts are not used."]],
+    commerce: { kind: "store", records: ["여행 일정·준비물 목록", "trips and packing lists"] },
+    support: [["준비물은 입력한 조건에 따른 제안입니다. 여권, 비자, 의약품과 항공사 반입 조건은 직접 확인해 주세요. 문의에는 앱 버전과 기기만 적어 주세요.",
+      "Suggestions are based on the trip details you enter. Check passport, visa, medicine and airline rules yourself. Include only your app version and device when contacting support."]],
+    deletion: [
+      ["여행을 열어 삭제하면 그 여행의 준비물이 함께 지워집니다.", "Delete a trip to remove it together with its items."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "moimsettle", name: ["모임정산", "Moimsettle"], category: ["공동 경비 정산", "Group expense splitting"],
+    data: [
+      ["모임과 참여자 이름, 지출 항목·금액, 결제자, 상환 기록을 기기 안의 SQLite 데이터베이스에 저장합니다.",
+        "Moimsettle stores groups and participant names, expenses and amounts, payers and repayment records in an on-device SQLite database."],
+      NO_ACCOUNT,
+      BACKUP_IOS,
+    ],
+    permissions: [["연락처, 위치, 카메라 권한은 사용하지 않습니다. 참여자 이름은 직접 입력합니다.",
+      "Contacts, location and camera are not used; you type participant names yourself."]],
+    commerce: { kind: "store", records: ["모임·참여자 이름·지출·상환 기록", "groups, participant names, expenses and repayments"] },
+    support: [["앱의 상환 완료는 사용자가 남기는 기록이며 실제 송금이 아닙니다. 문의에 참여자 실명이나 실제 금액을 적지 마세요.",
+      "Marking a repayment complete is only a record, not an actual transfer. Please don't send participants' real names or amounts to support."]],
+    deletion: [
+      ["모임을 열어 삭제하면 그 모임의 지출과 상환 기록이 함께 지워집니다.", "Delete a group to remove its expenses and repayments."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "hakgisallim", name: ["학기살림", "Hakgisallim"], category: ["생활비 가계부", "Student budget"],
+    data: [
+      ["예산, 환율, 원화·달러 거래 금액과 메모, 예정지출을 기기 안의 SQLite 데이터베이스에 저장합니다.",
+        "Hakgisallim stores budgets, exchange rates, KRW and USD transactions with notes, and planned expenses in an on-device SQLite database."],
+      NO_ACCOUNT,
+      BACKUP_IOS,
+    ],
+    permissions: [["카메라, 위치, 연락처 권한은 사용하지 않습니다.", "Camera, location and contacts are not used."]],
+    commerce: { kind: "store", records: ["예산·거래·환율·메모", "budgets, transactions, exchange rates and notes"] },
+    support: [["생활비 계산은 입력한 환율과 기간을 사용합니다. 실제 잔액과 환율은 금융기관에서 확인해 주세요. 문의에 실제 금액이나 계좌 정보를 적지 마세요.",
+      "Calculations use the exchange rates and dates you enter; check actual balances and rates with your bank. Please don't send real amounts or account details."]],
+    deletion: [
+      ["거래를 열어 삭제할 수 있습니다. 기기에서 앱 데이터를 지우거나 앱을 삭제하면 모든 기록이 지워집니다.",
+        "Open a transaction to delete it. Clearing the app's data or uninstalling removes all records."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "malsseum-yeobaek", name: ["말씀여백", "Malsseum Yeobaek"], category: ["성경과 묵상 일기", "Bible and devotional journal"],
+    data: [
+      ["묵상 일기(날짜, 본문, 감사, 실천 계획), 연결한 성경 구절, 기도와 응답 기록, 회고, 책갈피를 기기 안의 암호화된 SQLite(SQLCipher) 데이터베이스에 저장하고, 암호화 키는 기기의 보안 저장소에 둡니다. 성경 본문은 앱에 포함되어 인터넷 없이 읽을 수 있습니다.",
+        "Malsseum Yeobaek stores journal entries (date, text, gratitude, action plan), linked Bible passages, prayers and answers, reflections and bookmarks in an encrypted on-device SQLite (SQLCipher) database, with the key kept in the device's secure storage. The Bible text is bundled so it can be read offline."],
+      NO_ACCOUNT,
+      ["백업을 내보내면 직접 정한 비밀번호로 암호화한 파일을 만들어 기기의 공유 메뉴로 전달합니다. 비밀번호를 잊으면 회사도 복구할 수 없습니다.",
+        "Exported backups are encrypted with a password you choose and handed to the share sheet. If you forget the password, SANDA cannot recover it."],
+    ],
+    permissions: [["묵상 알림을 켜면 알림 권한을, 앱 잠금을 켜면 생체 인증을 사용합니다. 카메라, 위치, 연락처 권한은 사용하지 않습니다.",
+      "Notification permission is used if you turn on reminders, and biometrics if you turn on app lock. Camera, location and contacts are not used."]],
+    commerce: { kind: "store", npa: true, records: ["일기·기도·묵상·구절 기록", "journal, prayers, reflections and passages"],
+      extra: [["광고는 ‘오늘’ 화면 하단의 안내 영역에만 하루 최대 2회 요청하며, 성경 읽기·일기·기도 작성·잠금 화면에는 표시하지 않습니다.",
+        "Ads are requested only in the guide area at the bottom of the Today screen, at most twice a day, and never while reading Scripture, writing entries or prayers, or on the lock screen."]] },
+    support: [["문의에 일기나 기도 내용을 적지 마세요. 앱 버전, 기기, 문제가 생긴 화면만 알려 주시면 됩니다.",
+      "Please don't include journal or prayer text in support requests; the app version, device and screen are enough."]],
+    deletion: [
+      ["일기 화면에서 ‘일기 삭제’를 누르면 그 일기에 연결된 회고, 기도, 수정 중인 초안이 함께 지워집니다. " + UNINSTALL[0],
+        "Tap Delete entry on a journal entry to remove it together with its reflections, prayers and unsaved draft. " + UNINSTALL[1]],
+      ["내보낸 암호화 백업 파일은 보관한 곳에서 따로 삭제해 주세요.", "Delete exported encrypted backups from wherever you stored them."],
+    ],
+    notice: [["성경 본문: 성경전서 개역한글판 · 대한성서공회 1961. 대한성서공회의 안내에 따라 성명을 표시하고 본문을 변경하지 않고 사용합니다.",
+      "Bible text: Korean Revised Version (성경전서 개역한글판), Korean Bible Society, 1961. Used unaltered with attribution, as the Korean Bible Society requires."]],
+  },
+];
+
+/** AdMob + RevenueCat 고지. 기본 빌드는 off, 스토어 빌드에서만 켜질 수 있다. */
+export function commerceText(entry: PolicyEntry): Bi[] {
+  const c = entry.commerce;
+  if (c.kind === "fixed") return c.text;
+  const npaKo = c.npa ? ", 비개인화 광고 전용" : "";
+  const npaEn = c.npa ? ", non-personalized ads only" : "";
+  const out: Bi[] = [
+    [`기본 개발 빌드에서는 광고와 결제가 꺼져 있습니다(off). 스토어 출시 빌드에서는 Google AdMob 광고(Google UMP 동의 절차 적용${npaKo})와 RevenueCat을 통한 인앱 구매·구매 복원이 활성화될 수 있습니다. 앱 안의 개인 기록(${c.records[0]})은 광고·결제 SDK로 전송하지 않습니다.`,
+      `Ads and purchases are off in default development builds. Store release builds may enable Google AdMob ads (with Google UMP consent${npaEn}) and in-app purchases and restore through RevenueCat. Your personal records in the app (${c.records[1]}) are never sent to the ad or purchase SDKs.`],
+    c.npa
+      ? ["이 앱은 관심 기반 맞춤 광고를 요청하지 않고 비개인화 광고만 요청합니다. 비개인화 광고에서도 Google은 빈도 제한, 부정 행위 방지, 집계 보고를 위해 기기 정보와 IP 주소를 처리할 수 있습니다. 유럽경제지역·영국·스위스 등에서는 동의 화면이 표시되며, 앱의 개인정보 선택 메뉴에서 다시 선택할 수 있습니다.",
+        "This app never requests interest-based ads, only non-personalized ads. Even then, Google may process device information and IP address for frequency capping, fraud prevention and aggregate reporting. In the EEA, UK, Switzerland and similar regions a consent form is shown, and you can change your choice from the app's privacy options."]
+      : ["광고가 켜지면 Google은 광고 제공·측정·부정 행위 방지를 위해 기기 정보, 광고 식별자(동의와 기기 설정에 따름), IP 주소, 광고 상호작용, 진단 정보를 처리할 수 있습니다. 유럽경제지역·영국·스위스 등에서는 동의 화면이 표시되며, 앱의 개인정보 선택 메뉴에서 다시 선택할 수 있습니다. 기기 설정에서 광고 ID를 재설정하거나 맞춤 광고를 끌 수 있습니다.",
+        "When ads are on, Google may process device information, the advertising ID (subject to consent and device settings), IP address, ad interactions and diagnostics to serve and measure ads and prevent fraud. In the EEA, UK, Switzerland and similar regions a consent form is shown, and you can change your choice from the app's privacy options. You can reset the advertising ID or opt out of personalized ads in device settings."],
+    ["인앱 구매가 켜지면 결제는 App Store 또는 Google Play가 처리하고, RevenueCat은 무작위로 만든 익명 앱 사용자 ID, 구매 상품, 거래 상태와 영수증 정보로 구매 확인과 복원을 처리합니다. 회사는 카드 번호 등 결제수단 정보를 받지 않습니다. 광고 제거를 구매하거나 복원하면 광고를 요청하지 않습니다.",
+      "When in-app purchases are on, payment is handled by the App Store or Google Play, and RevenueCat uses a random anonymous app user ID, the product, transaction status and receipt to verify and restore purchases. SANDA never receives card numbers or other payment details. After you buy or restore ad removal, no ads are requested."],
+  ];
+  return [...out, ...(c.extra ?? [])];
+}
+
+export const thirdPartyLinks = [
+  { href: "https://policies.google.com/privacy", label: ["Google 개인정보처리방침", "Google Privacy Policy"] as Bi },
+  { href: "https://policies.google.com/technologies/partner-sites", label: ["Google 파트너 사이트·앱의 데이터 사용", "How Google uses data from partner sites and apps"] as Bi },
+  { href: "https://www.revenuecat.com/privacy", label: ["RevenueCat 개인정보처리방침", "RevenueCat Privacy Policy"] as Bi },
+];
+
+export const policyKinds = ["privacy", "support", "data-deletion"] as const;
+export type PolicyKind = (typeof policyKinds)[number];
+export type PolicyLang = "ko" | "en";
+export const byApp = (slug: string) => policies.find(entry => entry.slug === slug);
+export const isPolicy = (value: string): value is PolicyKind => policyKinds.some(kind => kind === value);
+export const policyHref = (lang: PolicyLang, slug: string, kind: PolicyKind) =>
+  (lang === "en" ? "/en" : "") + "/apps/" + slug + "/" + kind + "/";
+export const policyLabels: Record<PolicyKind, Bi> = {
+  privacy: ["개인정보 처리방침", "Privacy policy"],
+  support: ["고객지원", "Support"],
+  "data-deletion": ["데이터 삭제 안내", "Data deletion"],
+};
