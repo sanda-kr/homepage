@@ -1,5 +1,6 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
+import { appSlugs } from "./expected-apps.mjs";
 import { fileURLToPath } from "node:url";
 
 const output = path.resolve(fileURLToPath(new URL("../out/", import.meta.url)));
@@ -12,12 +13,10 @@ const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
   "/apps/", "/support/", ...["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready", "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"].flatMap(slug =>
     ["", "terms/", "privacy/"].map(section => `/apps/${slug}/${section}`)),
-  ...["mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet", "sanda-ledger", "sanda-pocket", "sociallens", "folvilo",
-    "rosemoon", "packready", "moimsettle", "hakgisallim", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat"].flatMap(slug =>
+  ...appSlugs.flatMap(slug =>
     ["privacy/", "support/", "data-deletion/"].flatMap(section => [`/apps/${slug}/${section}`, `/en/apps/${slug}/${section}`])),
   "/en/apps/", "/ja/apps/",
-  ...["fastwell", "dosedock", "tunebeat", "malsseum-yeobaek", "sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo",
-    "hushmark", "packready", "moimsettle", "hakgisallim", "sociallens", "rowdoro", "nuvipet", "folvilo"].flatMap(slug =>
+  ...appSlugs.flatMap(slug =>
     ["", "en/", "ja/"].map(prefix => `/${prefix}apps/${slug}/`)),
   ...["linkmarry", "highland", "mimo", "commerce", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone", "zipnote", "folvilo"].map(slug => `/projects/${slug}/`)];
 const publicServices = [

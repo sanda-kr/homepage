@@ -6,6 +6,7 @@ import {
   type PolicyKind, type PolicyLang,
 } from "@/lib/app-policy-registry";
 import { appPath, landing } from "@/lib/app-landing";
+import { supportApps } from "@/lib/support";
 import "./app-policy.css";
 
 const descriptions: Record<PolicyKind, readonly [string, string]> = {
@@ -86,7 +87,8 @@ export function AppPolicy({ lang, slug, kind }: { lang: PolicyLang; slug: string
         {app.commerce.kind === "store" && <><h2>{en ? "Purchases and restore" : "구매와 복원"}</h2>
           <p>{en ? "Where purchases are available, use Restore purchases in the app after reinstalling or changing devices with the same store account. Refunds follow the App Store or Google Play refund process."
             : "구매를 제공하는 빌드에서는 앱을 다시 설치하거나 기기를 바꾼 뒤 같은 스토어 계정으로 앱의 ‘구매 복원’을 눌러 주세요. 환불은 App Store 또는 Google Play의 환불 절차를 따릅니다."}</p></>}
-        <p><Link href={"/support/?app=" + slug + "#report"}>{en ? "Report a problem (Korean form)" : "문제 신고하기"}</Link></p>
+        {supportApps.some(item => item.slug === slug) &&
+          <p><Link href={"/support/?app=" + slug + "#report"}>{en ? "Report a problem (Korean form)" : "문제 신고하기"}</Link></p>}
       </> : <>
         <h2>{en ? "Remove data in this app" : "이 앱에서 사용한 데이터 지우기"}</h2><P items={app.deletion} />
         <h2>{en ? "Copies and support messages" : "사본과 문의 내용"}</h2>

@@ -66,6 +66,7 @@ function softwareSchema(app: Landing, lang: Lang) {
     "@type": "SoftwareApplication",
     "@id": url + "#app",
     name: tr(app.name, lang),
+    ...(app.bundleId ? { identifier: app.bundleId } : {}),
     alternateName: [...new Set(app.name)].filter(n => n !== tr(app.name, lang)),
     url,
     description: tr(app.summary, lang),

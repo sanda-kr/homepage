@@ -1,18 +1,20 @@
-// Checks the exported app policy pages: 18 apps × (privacy, support, data-deletion) × (ko, en),
+// Checks the exported app policy pages: 26 apps × (privacy, support, data-deletion) × (ko, en),
 // the older Korean terms/privacy documents, showcase links, indexability and the ad/purchase disclosures.
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
+import { appSlugs as slugs, bannerSlots } from "./expected-apps.mjs";
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const out = (path) => new URL("../out/" + path, import.meta.url);
 const html = (path) => readFile(out(path.replace(/\/?$/, "/") + "index.html"), "utf8");
 const text = (data) => data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
 
-const slugs = ["mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet", "sanda-ledger", "sanda-pocket", "sociallens", "folvilo",
-  "rosemoon", "packready", "moimsettle", "hakgisallim", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat"];
+assert.equal(slugs.length, 26);
+assert.equal(new Set(slugs).size, 26);
+const utilities = Object.keys(bannerSlots);
 const storeApps = ["sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo", "hushmark", "packready", "moimsettle",
-  "hakgisallim", "sociallens", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat"];
-const npaApps = ["rosemoon", "malsseum-yeobaek", "dosedock"];
+  "hakgisallim", "sociallens", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat", ...utilities];
+const npaApps = ["rosemoon", "malsseum-yeobaek", "dosedock", ...utilities];
 const noCommerce = ["rowdoro", "nuvipet"];
 const kinds = ["privacy", "support", "data-deletion"];
 const legacy = ["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready",
@@ -46,7 +48,11 @@ for (const s of slugs) for (const k of kinds) for (const prefix of ["", "en/"]) 
     if (noCommerce.includes(s)) assert(prefix ? /no ads|no ad requests/i.test(body) : /광고(, 인앱 결제| 요청, 인앱 결제)/.test(body), "Ad-free statement missing: " + where);
     assert(!/광고·인앱 결제 없음/.test(body), "Obsolete no-ads wording: " + where);
   }
-  if (k === "privacy" && ["fastwell", "dosedock", "tunebeat"].includes(s)) {
+  if (k === "privacy" && ["fastwell", "dosedock", "tunebeat", ...utilities].includes(s)) {
+    if (utilities.includes(s)) {
+      assert(body.includes(bannerSlots[s]), "Wrong banner placement: " + where);
+      assert(body.includes(s + "_remove_ads, ad_free"), "Wrong ad removal product: " + where);
+    }
     assert(prefix ? /one-time purchase, not a subscription/.test(body) : /한 번 구매하는 상품이며 구독이 아닙니다/.test(body), "Missing ad_free one-time wording: " + where);
     if (s === "fastwell") assert(/summary-footer/.test(body), "FastWell banner placement missing: " + where);
     if (s === "tunebeat") assert(/setlist-footer/.test(body) && (prefix ? /never records or saves audio/.test(body) : /녹음하거나 파일로 저장하지 않고/.test(body)), "TuneBeat microphone boundary missing: " + where);
@@ -80,7 +86,7 @@ for (const prefix of ["apps", "apps/en", "en/apps"]) {
 // KO / EN / JA hubs and landing pages: hreflang, H1, structured data, store CTA and tool links.
 const langs = { ko: "", en: "en/", ja: "ja/" };
 const site = "https://sanda-kr.github.io/homepage/";
-const ldTypes = (data) => [...data.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1])["@type"]);
+const structuredData = (data) => [...data.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
 const hreflang = (data, route) => {
   for (const [code, pre] of Object.entries(langs)) assert(data.includes('hrefLang="' + code + '" href="' + site + pre + route + '"'), "Missing hreflang " + code + " on " + route);
   assert(data.includes('hrefLang="x-default" href="' + site + "en/" + route + '"'), "Missing x-default on " + route);
@@ -91,7 +97,11 @@ for (const [code, pre] of Object.entries(langs)) {
   hreflang(hub, "apps/");
   assert(hub.includes('lang="' + code + '"'), "Hub language missing: " + code);
   assert(hub.includes("https://sanda-kr.github.io/sanda-tools-hub/"), "Hub lacks the tools hub link: " + code);
-  for (const t of ["ItemList", "BreadcrumbList"]) assert(ldTypes(hub).includes(t), "Hub JSON-LD " + t + " missing: " + code);
+  const hubData = structuredData(hub);
+  for (const t of ["ItemList", "BreadcrumbList"]) assert(hubData.some(j => j["@type"] === t), "Hub JSON-LD " + t + " missing: " + code);
+  const list = hubData.find(j => j["@type"] === "ItemList");
+  assert.equal(list.numberOfItems, slugs.length);
+  assert.deepEqual(list.itemListElement.map(item => item.url).sort(), slugs.map(s => site + pre + "apps/" + s + "/").sort());
   const policyPrefix = code === "ko" ? "" : "en/";
   for (const s of slugs) {
     assert(hub.includes('href="' + basePath + "/" + pre + "apps/" + s + '/"'), "Hub omits " + s + " (" + code + ")");
@@ -101,12 +111,19 @@ for (const [code, pre] of Object.entries(langs)) {
     hreflang(data, "apps/" + s + "/");
     assert(data.includes('<link rel="canonical" href="' + site + where + '/"'), "Wrong canonical: " + where);
     assert((data.match(/<h1[\s>]/g) || []).length === 1, "Exactly one H1 expected: " + where);
-    const types = ldTypes(data);
+    const schemas = structuredData(data);
+    const types = schemas.map(j => j["@type"]);
     for (const t of ["SoftwareApplication", "FAQPage", "BreadcrumbList"]) assert(types.includes(t), "JSON-LD " + t + " missing: " + where);
-    const app = [...data.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1])).find(j => j["@type"] === "SoftwareApplication");
+    const app = schemas.find(j => j["@type"] === "SoftwareApplication");
     assert(app.offers && app.applicationCategory && app.featureList.length === 4 && app.operatingSystem, "SoftwareApplication fields missing: " + where);
-    const faq = [...data.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1])).find(j => j["@type"] === "FAQPage");
+    const faq = schemas.find(j => j["@type"] === "FAQPage");
     assert(faq.mainEntity.length === 4, "FAQPage needs 4 questions: " + where);
+    assert.equal(app.inLanguage, code);
+    assert.equal(faq.inLanguage, code);
+    if (utilities.includes(s)) {
+      assert.equal(app.identifier, "kr.sanda." + s);
+      assert(app.hasAdvertising && app.offers.description.includes("ad_free") && !app.downloadUrl, "Wrong store model: " + where);
+    }
     for (const target of ["privacy", "support", "data-deletion"]) assert(data.includes('href="' + basePath + "/" + policyPrefix + "apps/" + s + "/" + target + '/"'), "Landing lacks " + target + ": " + where);
     assert(data.includes("https://sanda-kr.github.io/sanda-tools-hub/"), "Landing lacks the tools hub link: " + where);
     const body = text(data);
@@ -124,7 +141,16 @@ for (const [s, tool] of [["fastwell", "fasting-calculator"], ["dosedock", "pill-
 for (const file of ["llms.txt", "llms-full.txt"]) {
   const body = await readFile(out(file), "utf8");
   assert(body.startsWith("# SANDA INC apps"), file + " must start with an H1");
-  for (const s of slugs) assert(body.includes(site + "en/apps/" + s + "/"), file + " omits " + s);
+  assert(body.includes("builds " + slugs.length + " privacy-first utility apps"), file + " app count mismatch");
+  for (const s of slugs) {
+    const url = site + "en/apps/" + s + "/";
+    if (file === "llms.txt") assert(body.includes("](" + url + ")"), file + " omits " + s);
+    else {
+      if (utilities.includes(s)) assert(body.includes("App identifier: kr.sanda." + s + "\n"), "Missing identifier for " + s);
+      for (const pre of Object.values(langs)) assert(body.includes(site + pre + "apps/" + s + "/"), "Missing localized link for " + pre + s);
+      for (const kind of kinds) assert(body.includes(url + kind + "/"), "Missing policy link for " + s + "/" + kind);
+    }
+  }
   assert(!/is (now )?available (on|in) the (App Store|Google Play)/i.test(body), file + " must not claim store availability");
 }
 const llms = await readFile(out("llms.txt"), "utf8");

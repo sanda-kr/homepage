@@ -1,5 +1,5 @@
 /**
- * 출시 대상 18개 앱의 한국어·영어 개인정보 처리방침, 고객지원, 데이터 삭제 안내.
+ * 출시 대상 앱의 한국어·영어 개인정보 처리방침, 고객지원, 데이터 삭제 안내.
  * 광고·결제 문구는 각 앱 저장소의 기본값과 ops 원장(ADMOB-REVENUECAT-CONSOLE-INVENTORY, 2026-12-22)을 따른다.
  * 기본 빌드는 commerce `off`이고, 스토어 출시 빌드에서만 AdMob(UMP)·RevenueCat이 켜질 수 있다.
  */
@@ -41,6 +41,31 @@ const UNINSTALL: Bi = [
   "앱을 삭제하면 기기 안의 앱 데이터가 함께 지워집니다. 직접 내보내거나 공유한 사본은 보관한 곳에서 따로 삭제해 주세요.",
   "Uninstalling the app removes its data from the device. Delete any copies you exported or shared from wherever you stored them.",
 ];
+
+/** Offline utilities share the same store identifiers and one optional footer banner. */
+function utilityPolicy(app: {
+  slug: string; name: string; category: Bi; records: Bi; data: Bi; permissions: Bi;
+  placement: string; screen: Bi; protectedScreen?: Bi; support: Bi; deletion: Bi;
+}): PolicyEntry {
+  const { slug, name, screen, placement, protectedScreen } = app;
+  const product = slug + "_remove_ads";
+  const banner: Bi = [
+    `광고가 켜진 경우 ${screen[0]} 하단(${placement})에만 배너가 표시됩니다.${protectedScreen ? " " + protectedScreen[0] + "에는 광고가 없습니다." : ""}`,
+    `When enabled, the only ad is a banner at the bottom of ${screen[1]} (${placement}).${protectedScreen ? " No ads appear on " + protectedScreen[1] + "." : ""}`,
+  ];
+  return {
+    slug, name: [name, name], category: app.category,
+    data: [app.data, NO_ACCOUNT],
+    permissions: [app.permissions],
+    commerce: { kind: "store", records: app.records, npa: true, extra: [
+      banner,
+      [`광고 제거(${product}, ad_free)는 한 번 구매하는 상품이며 구독이 아닙니다.`,
+        `Ad removal (${product}, ad_free) is a one-time purchase, not a subscription.`],
+    ] },
+    support: [app.support],
+    deletion: [app.deletion, UNINSTALL],
+  };
+}
 
 export const policies: readonly PolicyEntry[] = [
   {
@@ -435,6 +460,117 @@ export const policies: readonly PolicyEntry[] = [
       UNINSTALL,
     ],
   },
+  utilityPolicy({
+    slug: "milevault", name: "MileVault", category: ["차량 주유·충전·정비", "Fuel, EV charging and maintenance"],
+    records: ["차량·주행·주유·충전·정비 기록", "vehicles, mileage, fuel, charging and service records"],
+    data: ["차량별 주행거리계 값, 주유량·충전량, 비용과 정비 주기를 기기 안의 SQLite 데이터베이스에만 보관합니다.",
+      "MileVault keeps each vehicle’s odometer readings, fuel and energy amounts, costs and service intervals in a local SQLite database on your device."],
+    permissions: ["주행거리는 직접 입력하며 연비 계산에 위치 정보가 필요하지 않습니다. 리포트에서 내보낸 CSV와 JSON은 평문 파일입니다.",
+      "You enter mileage manually. Efficiency calculations need no location access. CSV and JSON exports from Reports are plain text."],
+    placement: "reports-footer-banner", screen: ["리포트", "Reports"],
+    protectedScreen: ["입력·정비 화면", "entry and maintenance screens"],
+    support: ["연비가 보이지 않으면 주행거리 단위와 가득 주유한 두 시점의 기록을 확인해 주세요. 중간에 일부만 넣은 양은 다음에 가득 채울 때 합산됩니다.",
+      "If efficiency is missing, check the distance unit and the two full fills that define the interval. Partial fills count toward the next full fill."],
+    deletion: ["잘못 입력한 주유·충전 기록은 해당 항목에서 삭제하세요. 앱 저장공간을 지우면 모든 차량과 정비 이력이 삭제됩니다.",
+      "Delete incorrect fuel or charge entries individually. Clearing app storage removes all vehicles and maintenance history."],
+  }),
+  utilityPolicy({
+    slug: "streakgrid", name: "StreakGrid", category: ["습관·금단 기록", "Habits and quit counters"],
+    records: ["습관, 금단·재시작 이력, 다짐, 유혹 요인과 절약액", "habits, quit and restart history, pledges, triggers and savings"],
+    data: ["습관 목표와 달성일, 금단 시작 시각, 재시작 사유, 다짐, 유혹 요인, 하루 비용과 시간을 기기에만 저장합니다. 기록을 공개하는 커뮤니티가 없습니다.",
+      "Habit targets, check-ins, quit dates, restart reasons, pledges, triggers, daily costs and time stay on your device. There is no public community."],
+    permissions: ["기록과 통계는 오프라인으로 처리합니다. 직접 내보낸 CSV·JSON에는 사적인 기록이 평문으로 들어가므로 보관 장소를 확인해 주세요.",
+      "Logging and statistics work offline. CSV and JSON exports contain private entries in plain text. Choose a private location for these files."],
+    placement: "insights-footer-banner", screen: ["통계", "Insights"],
+    protectedScreen: ["다짐·유혹 요인·재시작 기록 화면", "pledge, trigger or restart screens"],
+    support: ["달성 기록이 예상과 다르면 요일과 주간 목표를 확인해 주세요. 문의할 때 다짐이나 재시작 사유, PIN은 보내지 마세요.",
+      "Check your scheduled days and weekly target if a streak looks wrong. Keep pledges, restart reasons and your PIN out of support messages."],
+    deletion: ["습관은 해당 항목에서 삭제하세요. 금단 카운터를 다시 시작해도 이전 이력은 남습니다. 이력까지 모두 지우려면 앱 저장공간을 지우세요.",
+      "Delete a habit from its entry. Restarting a quit counter preserves earlier runs. Clear app storage to erase all history."],
+  }),
+  utilityPolicy({
+    slug: "passdeck", name: "PassDeck", category: ["멤버십·쿠폰 지갑", "Loyalty and coupon wallet"],
+    records: ["카드 번호, 바코드·QR 코드, 쿠폰과 사용 기록", "card numbers, barcodes, QR codes, coupons and usage history"],
+    data: ["멤버십 번호, 바코드·QR 코드, 쿠폰, 만료일과 표시 이력을 기기에서 SQLCipher로 암호화해 보관합니다. 기기 이전용 백업은 별도 비밀번호로 XChaCha20-Poly1305 암호화를 적용합니다.",
+      "PassDeck encrypts membership numbers, barcodes, QR codes, coupons, expiry dates and display history on your device with SQLCipher. Transfer backups use XChaCha20-Poly1305 encryption with a separate password."],
+    permissions: ["카메라로 코드를 등록할 때 카메라 권한을 요청합니다. 직접 입력할 수도 있습니다. 백업 파일을 저장하거나 공유할 위치는 사용자가 선택합니다.",
+      "Camera access is requested for scanning a code into the wallet. You can also type it in. You choose where to save or share a backup."],
+    placement: "manage-footer-banner", screen: ["관리", "Manage"],
+    protectedScreen: ["스캔 화면", "the scan screen"],
+    support: ["인식이 안 되면 원본 코드 형식과 화면 밝기를 확인하세요. 카드 번호, 쿠폰 이미지, 백업 파일이나 비밀번호는 보내지 마세요. 회사는 백업 비밀번호를 복구할 수 없습니다.",
+      "If a code fails to scan, check its format against the original and adjust brightness. Never send card numbers, coupon images, backups or passwords. SANDA cannot recover backup passwords."],
+    deletion: ["카드를 개별 삭제하거나 설정에서 기기 데이터 전체 삭제를 선택하세요. 이전한 기기의 카드와 암호화 백업 파일은 별도로 지워야 합니다.",
+      "Delete individual cards or choose Delete all local data in Settings. Remove cards on other devices and encrypted backups separately."],
+  }),
+  utilityPolicy({
+    slug: "tempohiit", name: "TempoHIIT", category: ["오디오 인터벌 타이머", "Audio interval timer"],
+    records: ["타이머 구성·운동 기록·소리 설정", "timer routines, workout history and sound settings"],
+    data: ["운동·휴식 시간, 라운드 수, 저장한 타이머와 실행 이력, 소리 설정을 기기에 보관합니다.",
+      "Work and rest durations, rounds, saved timers, session history and sound preferences are stored on your device."],
+    permissions: ["구간 전환음은 기기에서 자체 합성합니다. 소리 안내에 마이크 권한이나 녹음은 필요하지 않습니다.",
+      "TempoHIIT synthesizes interval cues on your device. Playing cues requires no microphone access or recording."],
+    placement: "history-footer-banner", screen: ["기록", "History"],
+    protectedScreen: ["타이머 실행 화면", "the running timer"],
+    support: ["전환음을 들으려면 타이머 화면을 열어 두세요. 소리가 나지 않으면 무음·진동 설정과 미디어 음량, 연결한 이어폰을 확인해 주세요.",
+      "Keep the timer in the foreground to hear cues. If cues are silent, check the vibration-only setting, media volume and connected headphones."],
+    deletion: ["앱 저장공간을 지우면 직접 만든 타이머, 실행 이력과 설정이 삭제됩니다.",
+      "Clearing app storage removes custom timers, session history and preferences."],
+  }),
+  utilityPolicy({
+    slug: "subradar", name: "SubRadar", category: ["구독·무료 체험 관리", "Subscription and trial tracker"],
+    records: ["구독 목록·금액·결제 주기·알림 날짜", "subscriptions, prices, billing cycles and reminder dates"],
+    data: ["서비스 이름, 가격 변동, 결제 주기, 무료 체험 종료일과 환율 설정을 기기에 저장합니다. 은행 로그인이나 계좌 연결을 요구하지 않습니다.",
+      "SubRadar stores service names, price changes, billing cycles, trial end dates and exchange rate settings on your device. No bank login or linked account is required."],
+    permissions: ["사전 알림을 켜면 알림 권한을 요청하고 기기에서 알림을 예약합니다. 잠금 화면에 표시되는 내용은 기기 설정에서 관리할 수 있습니다.",
+      "Enabling reminders requests notification permission and schedules alerts locally. Your device settings control lock screen previews."],
+    placement: "analytics-footer-banner", screen: ["분석", "Analytics"],
+    support: ["알림이 오지 않으면 알림 권한, 결제일과 사전 알림 설정을 확인하세요. 실제 구독 해지는 해당 서비스에서 진행해 주세요.",
+      "Check notification permission, the renewal date and reminder settings if alerts are missing. Cancel actual subscriptions with the service provider."],
+    deletion: ["구독 항목을 삭제하면 해당 가격 이력도 지워집니다. 이 작업으로 실제 정기 결제가 해지되지는 않습니다.",
+      "Deleting an entry also removes its price history. The provider will continue billing until you cancel with them."],
+  }),
+  utilityPolicy({
+    slug: "unitcraft", name: "UnitCraft", category: ["여행 환율·단위 변환", "Travel currency and unit converter"],
+    records: ["계산 입력값·사용자 환율·즐겨찾기", "calculation inputs, custom rates and favorites"],
+    data: ["금액, 팁, 세금, 단위와 사이즈는 기기에서 계산합니다. 직접 입력한 환율, 즐겨찾기와 표시 설정은 기기에 보관합니다.",
+      "Amounts, tips, taxes, units and sizes are calculated locally. Custom exchange rates, favorites and display preferences stay on the device."],
+    permissions: ["저장된 참고 환율로 오프라인에서 계산합니다. 실제 결제에 적용되는 환율은 은행이나 카드사에서 확인해 주세요.",
+      "Offline calculations use stored reference rates. Check with your bank or card issuer for the rate applied to a transaction."],
+    placement: "presets-footer-banner", screen: ["프리셋", "Presets"],
+    protectedScreen: ["키패드 화면", "the keypad"],
+    support: ["환산 결과가 다르면 기준 통화, 직접 입력한 환율과 소수점 설정을 확인하세요. 사이즈는 브랜드별 실측표와 비교해 주세요.",
+      "Check the base currency, custom rate and decimal settings if a conversion looks wrong. Compare sizes with the brand’s measurements."],
+    deletion: ["설정에서 사용자 환율을 초기화할 수 있습니다. 즐겨찾기와 표시 설정까지 지우려면 앱 저장공간을 지우세요.",
+      "Reset custom rates in Settings. Clear app storage to remove favorites and display preferences as well."],
+  }),
+  utilityPolicy({
+    slug: "levelkit", name: "LevelKit", category: ["수평계·각도기·나침반·눈금자", "Level, angle gauge, compass and ruler"],
+    records: ["센서 입력·측정값·메모·보정값", "sensor readings, measurements, notes and calibration values"],
+    data: ["기울기와 방위 계산에 필요한 센서 입력을 기기 안에서 실시간으로 처리합니다. 직접 저장한 측정값, 메모와 보정 설정은 기기에 보관합니다.",
+      "LevelKit processes sensor readings for tilt and heading on the device in real time. Saved measurements, notes and calibration settings stay on the device."],
+    permissions: ["수평계와 나침반은 기기의 동작 센서와 자기장 센서를 사용합니다. 사용할 수 있는 기능은 기기 센서와 접근 설정에 따라 달라집니다.",
+      "The level and compass use motion and magnetic field sensors. Availability depends on the sensors and access settings on your device."],
+    placement: "tools-index-footer-banner", screen: ["공구 목록", "Tools"],
+    protectedScreen: ["계측 화면", "measurement screens"],
+    support: ["평평한 곳에서 영점을 다시 맞추고 나침반은 자석에서 떨어져 확인하세요. 눈금자는 화면 크기에 맞춰 보정한 뒤 사용해 주세요.",
+      "Reset zero on a flat surface and check the compass away from magnets. Calibrate the ruler to your screen before measuring."],
+    deletion: ["앱 저장공간을 지우면 저장한 측정값과 메모, 영점과 눈금자 보정 설정이 삭제됩니다.",
+      "Clearing app storage erases saved readings, notes, zero offsets and ruler calibration."],
+  }),
+  utilityPolicy({
+    slug: "shiftflow", name: "ShiftFlow", category: ["교대 근무표·급여 추정", "Shift calendar and pay estimates"],
+    records: ["근무 일정·시간·시급·예상 수당", "shift schedules, hours, hourly rates and estimated allowances"],
+    data: ["근무 유형, 반복 패턴, 근무 시간, 시급과 수당 설정을 기기에 저장합니다. 예상 급여는 입력값을 바탕으로 계산한 참고 금액입니다.",
+      "Shift types, rotations, hours, pay rates and allowance settings are stored on your device. Pay amounts are estimates based on your inputs."],
+    permissions: ["근무표는 오프라인으로 작성합니다. ICS 내보내기를 선택하면 근무 일정이 파일에 포함되며, 가져온 캘린더의 공유 설정에 따라 다른 사람에게 보일 수 있습니다.",
+      "Schedules work offline. ICS exports contain shift details that may be visible to others depending on the sharing settings of the calendar you import them into."],
+    placement: "pay-summary-footer-banner", screen: ["급여 요약", "Pay summary"],
+    protectedScreen: ["근무표 입력·패턴 편집 화면", "schedule and pattern editors"],
+    support: ["급여 추정치가 다르면 자정을 넘긴 근무의 시작·종료 시각, 휴게 시간, 시급과 수당 설정을 확인하세요. 실제 급여는 급여명세서와 대조해 주세요.",
+      "Check overnight start and end times, breaks, hourly rates and allowance settings. Compare estimates with your payslip."],
+    deletion: ["앱 저장공간을 지우면 근무표와 급여 설정이 삭제됩니다. ICS 파일과 다른 캘린더에 가져온 일정은 해당 위치에서 직접 지워 주세요.",
+      "Clearing app storage erases schedules and pay settings. Delete ICS files and imported events from their respective calendars and folders."],
+  }),
 ];
 
 /** AdMob + RevenueCat 고지. 기본 빌드는 off, 스토어 빌드에서만 켜질 수 있다. */
