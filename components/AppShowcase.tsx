@@ -4,6 +4,8 @@ import Link from "next/link";
 import { showcase } from "@/lib/app-showcase";
 import { assetPath } from "@/lib/site";
 import "./app-showcase.css";
+import { PolicyLinks } from "@/components/AppPolicy";
+import { byApp, policies } from "@/lib/app-policy-registry";
 
 export default function AppShowcase({ lang }: { lang: "ko" | "en" }) {
   const en = lang === "en";
@@ -32,6 +34,7 @@ export default function AppShowcase({ lang }: { lang: "ko" | "en" }) {
               <p>{app.intro[i]}</p>
               <p className="app-showcase-state">{app.state[i]}</p>
               {app.more && <Link href={app.more.href}>{app.more.label[i]}</Link>}
+              {byApp(app.slug) && <PolicyLinks lang={lang} slug={app.slug}/>}
             </div>
             {hasCapture ? <figure>
               <a href={assetPath(path)} aria-label={en ? "View " + app.name[i] + " image in full" : app.name[i] + " 화면 크게 보기"}>
@@ -43,5 +46,11 @@ export default function AppShowcase({ lang }: { lang: "ko" | "en" }) {
         </li>;
       })}
     </ul>
+    <aside className="policy-extra-index" aria-labelledby="more-app-policy-title">
+      <h2 id="more-app-policy-title">{en ? "Support and policies for more apps" : "그 밖의 앱 지원과 정책"}</h2>
+      {policies.filter(app => !showcase.some(card => card.slug === app.slug)).map(app => <div key={app.slug}>
+        <h3>{app.name[i]} <small>{app.category[i]}</small></h3><PolicyLinks lang={lang} slug={app.slug}/>
+      </div>)}
+    </aside>
   </section>;
 }

@@ -12,6 +12,9 @@ const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
   "/apps/", "/support/", ...["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready", "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"].flatMap(slug =>
     ["", "terms/", "privacy/"].map(section => `/apps/${slug}/${section}`)),
+  ...["mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet", "sanda-ledger", "sanda-pocket", "sociallens", "folvilo",
+    "rosemoon", "packready", "moimsettle", "hakgisallim", "malsseum-yeobaek"].flatMap(slug =>
+    ["privacy/", "support/", "data-deletion/"].flatMap(section => [`/apps/${slug}/${section}`, `/en/apps/${slug}/${section}`])),
   ...["linkmarry", "highland", "mimo", "commerce", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone", "zipnote", "folvilo"].map(slug => `/projects/${slug}/`)];
 const publicServices = [
   "https://www.linkmarry.com/",

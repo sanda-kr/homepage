@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { assetPath, COMPANY_LEGAL_NAME, CONTACT_EMAIL } from "@/lib/site";
 import type { PolicyApp } from "@/lib/app-policies";
+import { PolicyLinks } from "@/components/AppPolicy";
+import { byApp, policyHref, thirdPartyLinks } from "@/lib/app-policy-registry";
 
 export function PolicyAppInfo({ app }: { app: PolicyApp }) {
   const path = "/apps/" + app.slug + "/";
@@ -26,7 +28,7 @@ export function PolicyAppInfo({ app }: { app: PolicyApp }) {
       {app.faq.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </section>
     <nav className="mobile-links" aria-label={app.name + " 정책"}>
-      <Link href={path + "terms/"}>이용약관</Link><Link href={path + "privacy/"}>개인정보 처리방침</Link><Link href="/support/">고객센터</Link>
+      <Link href={path + "terms/"}>이용약관</Link><Link href={path + "privacy/"}>개인정보 처리방침</Link><Link href={path + "support/"}>고객지원</Link><Link href={path + "data-deletion/"}>데이터 삭제 안내</Link><Link href="/support/">고객센터</Link><Link href={policyHref("en", app.slug, "privacy")} hrefLang="en" lang="en">English</Link>
     </nav>
   </>;
 }
@@ -37,8 +39,14 @@ export function PolicyAppDocument({ app, policy }: { app: PolicyApp; policy: "te
   return <article className="mobile-policy">
     <Link className="mobile-back" href={"/apps/" + app.slug + "/"}>← {app.name}</Link>
     <h1>{title}</h1>
+    {policy === "privacy" && byApp(app.slug) && <>
+      <Link href={policyHref("en", app.slug, "privacy")} hrefLang="en" lang="en">English</Link>
+      <PolicyLinks lang="ko" slug={app.slug} current="privacy" />
+    </>}
     <p>{app.name} {app.version} ({app.status}), {app.effective} 시행</p>
     {sections.map(s => <section key={s.h}><h2>{s.h}</h2>{s.p.map(t => <p key={t}>{t}</p>)}</section>)}
+    {policy === "privacy" && byApp(app.slug)?.commerce.kind === "store" && <ul>{thirdPartyLinks.map(link =>
+      <li key={link.href}><a href={link.href} rel="noopener">{link.label[0]}</a></li>)}</ul>}
     <h2>운영자 연락처</h2>
     <p>{COMPANY_LEGAL_NAME}, <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>, <Link href="/support/">고객센터</Link></p>
   </article>;
