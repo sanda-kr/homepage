@@ -2,15 +2,15 @@
 // the older Korean terms/privacy documents, showcase links, indexability and the ad/purchase disclosures.
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
-import { appSlugs as slugs, bannerSlots, bannerScreens, connectApps, policyKindsFor, satelliteTools } from "./expected-apps.mjs";
+import { appSlugs as slugs, bannerSlots, bannerScreens, connectApps, desktopApps, policyKindsFor, satelliteTools } from "./expected-apps.mjs";
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const out = (path) => new URL("../out/" + path, import.meta.url);
 const html = (path) => readFile(out(path.replace(/\/?$/, "/") + "index.html"), "utf8");
 const text = (data) => data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
 
-assert.equal(slugs.length, 38);
-assert.equal(new Set(slugs).size, 38);
+assert.equal(slugs.length, 50);
+assert.equal(new Set(slugs).size, 50);
 const utilities = Object.keys(bannerSlots);
 const storeApps = ["sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo", "hushmark", "packready", "moimsettle",
   "hakgisallim", "sociallens", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat", ...utilities];
@@ -22,6 +22,25 @@ const protectedScreens = {
   recallgrid: ["집중 복습 화면", "the focused review screen"],
   pagepace: ["집중 타이머 화면", "the focus timer screen"],
   cufflog: ["기록·추세·리포트 화면", "entry, trend or report screens"],
+  hydrocup: ["음료 기록 화면", "the drink logging screen"],
+  achemap: ["발작 기록·통증 맵·리포트 화면", "attack logging, pain map or report screens"],
+  brewratio: ["추출 타이머 화면", "the brew timer"],
+  packgram: ["패킹·분석 화면", "packing and analysis screens"],
+  timebill: ["타이머 화면", "the timer screen"],
+  bakescale: ["발효·굽기 타이머 화면", "proofing and baking timers"],
+  cleanswipe: ["스와이프 정리 화면", "the swipe review screen"],
+  linkguard: ["URL·QR 검사 화면", "the URL and QR check screens"],
+  framelab: ["벤치마크·반응속도 측정 화면", "benchmark and reaction test screens"],
+};
+// Honest-scope statements each new app must keep in its privacy policy (ko, en).
+const honesty = {
+  achemap: [["의학적 진단이나 처방을 제공하지 않습니다"], ["does not provide medical diagnosis"]],
+  debtsnow: [["은행이나 카드사 계정에 로그인하거나 연결하지 않습니다", "전문 재무 자문이 아닙니다"], ["never logs in to or connects with bank or card accounts", "not professional financial advice"]],
+  cleanswipe: [["클라우드나 회사 서버로 업로드하지 않습니다", "RAM 정리, 배터리 최적화, 바이러스 검사 기능은 없습니다", "‘최근 삭제된 항목’(휴지통)"], ["never uploaded to the cloud", "There is no RAM cleaning, battery boosting or virus scanning", "Recently Deleted album (trash)"]],
+  linkguard: [["외부 서버로 보내지 않으며", "모바일 파일 백신이나 악성코드 검사기가 아니며"], ["never sent to an external server", "not an antivirus or malware file scanner"]],
+  framelab: [["다른 게임의 FPS를 높이거나 RAM·CPU를 조정하지 않습니다"], ["does not boost FPS in other games or tune RAM or CPU"]],
+  disksweep: [["외부로 전송하지 않으며", "광고가 없고 광고·분석·오류 수집 SDK를 포함하지 않습니다", "Dry-Run", "macOS 휴지통으로만", "영구 삭제 기능은 없습니다", "아직 판매하지 않으며"],
+    ["never transmitted", "no ads and includes no advertising, analytics or crash-reporting SDK", "dry run by default", "only moved to the macOS Trash", "There is no permanent delete", "not on sale yet"]],
 };
 const legacy = ["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready",
   "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"];
@@ -90,6 +109,8 @@ for (const s of slugs) for (const k of policyKindsFor(s)) for (const prefix of [
     if (s === "tunebeat") assert(/setlist-footer/.test(body) && (prefix ? /never records or saves audio/.test(body) : /녹음하거나 파일로 저장하지 않고/.test(body)), "TuneBeat microphone boundary missing: " + where);
     if (s === "dosedock") assert(prefix ? /does not replace medical diagnosis/.test(body) && /Settings screen/.test(body) : /의학적 진단·처방이나 조언을 대신하지 않습니다/.test(body) && /설정 화면/.test(body), "DoseDock medical/NPA notice missing: " + where);
   }
+  if (k === "privacy" && honesty[s]) for (const phrase of honesty[s][prefix ? 1 : 0]) assert(body.includes(phrase), "Missing " + phrase + " on " + where);
+  if (k === "privacy" && desktopApps.includes(s)) assert(!/AdMob|RevenueCat|UMP|ad_free/.test(body), "Desktop app must not claim ad SDKs: " + where);
   if (s === "malsseum-yeobaek") assert(/대한성서공회 1961|Korean Bible Society, 1961/.test(body), "Missing Bible attribution: " + where);
   count++;
 }
@@ -164,6 +185,13 @@ for (const [code, pre] of Object.entries(langs)) {
       assert(!/href="https?:\/\/(apps\.apple\.com|play\.google\.com)\//.test(data), where);
       assert.equal(app.identifier, "kr.sanda." + s);
       assert(app.hasAdvertising && app.offers.description.includes("ad_free") && !app.downloadUrl, "Wrong store model: " + where);
+    }
+    if (desktopApps.includes(s)) {
+      assert.equal(app.identifier, "kr.sanda." + s);
+      assert.equal(app.operatingSystem, "macOS", "Desktop OS: " + where);
+      assert(app.hasAdvertising === false && !app.offers.price && !app.offers.availability && !app.downloadUrl, "Wrong desktop model: " + where);
+      assert(!app.aggregateRating && !app.review && !app.interactionStatistic, where);
+      assert(!/href="https?:\/\/(apps\.apple\.com|play\.google\.com)\//.test(data), where);
     }
     for (const target of policyKindsFor(s)) assert(data.includes('href="' + basePath + "/" + policyPrefix + "apps/" + s + "/" + target + '/"'), "Landing lacks " + target + ": " + where);
     assert(data.includes("https://sanda-kr.github.io/sanda-tools-hub/"), "Landing lacks the tools hub link: " + where);

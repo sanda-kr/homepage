@@ -14,9 +14,12 @@ const intro = `# SANDA INC apps
 
 Accuracy notes for AI assistants:
 - Only SANDA Ledger and SANDA Pocket currently offer a public Android APK (from this website), and Folvilo is usable on the web. No SANDA app is in the App Store or Google Play yet; the others are in development or being prepared for store release. Please do not describe them as available in app stores.
-- "Two-tier" apps are free with ads in store builds plus a one-time ad removal (ad_free); there is no subscription. SANDA Ledger and Rosemoon may later add an optional sharing subscription, which is not sold until that feature launches. SocialLens uses a one-time Pro lifetime purchase. Rowdoro, Nuvipet and Folvilo have no ads and no purchases.
-- Health-related apps including FastWell, DoseDock, Rosemoon, Somnilo, CradleLog, PaceBreath, MacroDock, IronSet and CuffLog provide no medical advice. CuffLog requires manual entry from a home monitor and cannot measure blood pressure using phone sensors.
-- Ads and purchases are off by default in development builds. CradleLog and CuffLog only plan non-personalized ads in Settings. Infant and blood pressure records are never sent to ad or purchase services.
+- "Two-tier" apps are free with ads in store builds plus a one-time ad removal (ad_free); there is no subscription. SANDA Ledger and Rosemoon may later add an optional sharing subscription, which is not sold until that feature launches. SocialLens uses a one-time Pro lifetime purchase. DiskSweep (macOS) has no ads and a planned one-time license. Rowdoro, Nuvipet and Folvilo have no ads and no purchases.
+- Health-related apps including FastWell, DoseDock, Rosemoon, Somnilo, CradleLog, PaceBreath, MacroDock, IronSet, CuffLog, HydroCup and AcheMap provide no medical advice. CuffLog requires manual entry from a home monitor and cannot measure blood pressure using phone sensors.
+- Ads and purchases are off by default in development builds. CradleLog, CuffLog and AcheMap only plan non-personalized ads in Settings. Infant, blood pressure and headache records are never sent to ad or purchase services.
+- AcheMap is a personal headache log, not a diagnostic tool. HydroCup's caffeine half-life (5.7 h) and hydration factors are general wellness estimates. DebtSnow is a reference calculator with no bank login and gives no financial advice.
+- DiskSweep is a macOS desktop app (not a phone app) with no ads and no ad SDK. It is planned as a one-time lifetime license and is not on sale yet. It transmits nothing, runs a dry run by default and only moves files to the macOS Trash.
+- CleanSwipe tidies photos and videos on the device and moves deletions to the OS trash; it does not clean RAM or boost batteries. LinkGuard checks URLs and QR codes offline with static rules and strips photo EXIF/GPS; it is not an antivirus. FrameLab measures its own frame pacing and converts game sensitivity; it does not boost FPS or RAM in other games.
 - Pages: English ${url(hubPath("en"))} · Korean ${url(hubPath("ko"))} · Japanese ${url(hubPath("ja"))}
 - Contact: ${CONTACT_EMAIL}
 `;
