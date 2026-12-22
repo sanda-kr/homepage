@@ -74,8 +74,8 @@ export function AppPolicy({ lang, slug, kind }: { lang: PolicyLang; slug: string
           <li key={link.href}><a href={link.href} rel="noopener">{link.label[i]}</a></li>)}</ul>}
         <h2>{en ? "Deleting your data" : "기록 삭제"}</h2><P items={app.deletion} />
         <h2>{en ? "Children" : "아동의 개인정보"}</h2>
-        <p>{en ? "The app is not directed at children under 13 and does not knowingly collect their personal information."
-          : "이 앱은 만 14세 미만 아동을 대상으로 하지 않으며 아동의 개인정보를 알면서 수집하지 않습니다."}</p>
+        <p>{app.children?.[i] ?? (en ? "The app is not directed at children under 13 and does not knowingly collect their personal information."
+          : "이 앱은 만 14세 미만 아동을 대상으로 하지 않으며 아동의 개인정보를 알면서 수집하지 않습니다.")}</p>
         <h2>{en ? "Changes and your rights" : "변경과 이용자의 권리"}</h2>
         <p>{en ? "We post changes to this policy on this page. You can ask to access, correct or delete any support messages we hold by emailing us."
           : "방침이 바뀌면 이 페이지에 게시합니다. 회사가 보관한 문의 내용의 열람·정정·삭제는 이메일로 요청할 수 있습니다."}</p>

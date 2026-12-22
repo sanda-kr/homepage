@@ -8,6 +8,34 @@ export const bannerSlots = {
   unitcraft: "presets-footer-banner",
   levelkit: "tools-index-footer-banner",
   shiftflow: "pay-summary-footer-banner",
+  cradlelog: "settings-only-npa-banner",
+  pawcare: "summary-footer-banner",
+  freshshelf: "shopping-footer-banner",
+  pacebreath: "journal-footer-banner",
+  taskforge: "archive-footer-banner",
+  macrodock: "trends-footer-banner",
+  ironset: "history-footer-banner",
+  recallgrid: "decks-footer-banner",
+  billcraft: "archive-footer-banner",
+  cufflog: "settings-only-npa-banner",
+  leafkeep: "journal-footer-banner",
+  pagepace: "stats-footer-banner",
+};
+
+export const satelliteTools = {
+  fastwell: "fasting-calculator",
+  dosedock: "pill-refill-calculator",
+  tunebeat: "tuner-tone-metronome",
+  cradlelog: "baby-wake-window-calculator",
+  pawcare: "pet-food-rer-calculator",
+  pacebreath: "box-breathing-pacer",
+  macrodock: "tdee-macro-calculator",
+  ironset: "barbell-plate-1rm-calculator",
+  recallgrid: "spaced-repetition-exam-planner",
+  billcraft: "freelance-invoice-tax-calculator",
+  cufflog: "blood-pressure-map-checker",
+  leafkeep: "plant-watering-schedule-calculator",
+  pagepace: "book-reading-speed-eta-calculator",
 };
 
 export const appSlugs = [

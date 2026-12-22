@@ -1,21 +1,28 @@
-// Checks the exported app policy pages: 26 apps × (privacy, support, data-deletion) × (ko, en),
+// Checks the exported app policy pages: 38 apps × (privacy, support, data-deletion) × (ko, en),
 // the older Korean terms/privacy documents, showcase links, indexability and the ad/purchase disclosures.
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
-import { appSlugs as slugs, bannerSlots } from "./expected-apps.mjs";
+import { appSlugs as slugs, bannerSlots, satelliteTools } from "./expected-apps.mjs";
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const out = (path) => new URL("../out/" + path, import.meta.url);
 const html = (path) => readFile(out(path.replace(/\/?$/, "/") + "index.html"), "utf8");
 const text = (data) => data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
 
-assert.equal(slugs.length, 26);
-assert.equal(new Set(slugs).size, 26);
+assert.equal(slugs.length, 38);
+assert.equal(new Set(slugs).size, 38);
 const utilities = Object.keys(bannerSlots);
 const storeApps = ["sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo", "hushmark", "packready", "moimsettle",
   "hakgisallim", "sociallens", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat", ...utilities];
 const npaApps = ["rosemoon", "malsseum-yeobaek", "dosedock", ...utilities];
 const noCommerce = ["rowdoro", "nuvipet"];
+const protectedScreens = {
+  cradlelog: ["수유·수면·기저귀 기록 화면", "feeding, sleep or diaper screens"],
+  pacebreath: ["호흡 세션 화면", "the breathing session screen"],
+  recallgrid: ["집중 복습 화면", "the focused review screen"],
+  pagepace: ["집중 타이머 화면", "the focus timer screen"],
+  cufflog: ["기록·추세·리포트 화면", "entry, trend or report screens"],
+};
 const kinds = ["privacy", "support", "data-deletion"];
 const legacy = ["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready",
   "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"];
@@ -50,6 +57,15 @@ for (const s of slugs) for (const k of kinds) for (const prefix of ["", "en/"]) 
   }
   if (k === "privacy" && ["fastwell", "dosedock", "tunebeat", ...utilities].includes(s)) {
     if (utilities.includes(s)) {
+      if (s === "cradlelog") assert(body.includes(prefix ? "Sensitive infant data" : "영유아 민감정보"), where);
+      if (s === "cufflog") {
+        assert(body.includes(prefix ? "home blood pressure monitor" : "가정용 혈압계"), where);
+        assert(body.includes(prefix ? "does not measure blood pressure with phone sensors" : "스마트폰 센서로 혈압을 측정하지 않습니다"), where);
+      }
+      if (protectedScreens[s]) {
+        const [ko, en] = protectedScreens[s];
+        assert(body.includes(prefix ? "No ads appear on " + en : ko + "에는 광고가 없습니다"), where);
+      }
       assert(body.includes(bannerSlots[s]), "Wrong banner placement: " + where);
       assert(body.includes(s + "_remove_ads, ad_free"), "Wrong ad removal product: " + where);
     }
@@ -121,6 +137,9 @@ for (const [code, pre] of Object.entries(langs)) {
     assert.equal(app.inLanguage, code);
     assert.equal(faq.inLanguage, code);
     if (utilities.includes(s)) {
+      assert(data.includes("mailto:official.sanda.kr@gmail.com"), where);
+      assert(!app.aggregateRating && !app.review && !app.interactionStatistic && !app.offers.availability, where);
+      assert(!/href="https?:\/\/(apps\.apple\.com|play\.google\.com)\//.test(data), where);
       assert.equal(app.identifier, "kr.sanda." + s);
       assert(app.hasAdvertising && app.offers.description.includes("ad_free") && !app.downloadUrl, "Wrong store model: " + where);
     }
@@ -132,7 +151,7 @@ for (const [code, pre] of Object.entries(langs)) {
     landingCount++;
   }
 }
-for (const [s, tool] of [["fastwell", "fasting-calculator"], ["dosedock", "pill-refill-calculator"], ["tunebeat", "tuner-tone-metronome"]]) {
+for (const [s, tool] of Object.entries(satelliteTools)) {
   for (const [code, pre] of Object.entries(langs)) {
     const tools = "https://sanda-kr.github.io/sanda-tools-hub/" + (code === "en" ? "" : code + "/") + "tools/" + tool + "/";
     assert((await html(pre + "apps/" + s)).includes(tools), "Missing satellite tool link " + tools);
@@ -144,6 +163,7 @@ for (const file of ["llms.txt", "llms-full.txt"]) {
   assert(body.includes("builds " + slugs.length + " privacy-first utility apps"), file + " app count mismatch");
   for (const s of slugs) {
     const url = site + "en/apps/" + s + "/";
+    if (satelliteTools[s]) assert(body.includes("/tools/" + satelliteTools[s] + "/"), "Missing tool in " + file + ": " + s);
     if (file === "llms.txt") assert(body.includes("](" + url + ")"), file + " omits " + s);
     else {
       if (utilities.includes(s)) assert(body.includes("App identifier: kr.sanda." + s + "\n"), "Missing identifier for " + s);
@@ -163,8 +183,22 @@ for (const pre of Object.values(langs)) {
   assert(sitemap.includes("<loc>" + site + pre + "apps/</loc>"), "Sitemap omits hub " + pre);
   for (const s of slugs) assert(sitemap.includes("<loc>" + site + pre + "apps/" + s + "/</loc>"), "Sitemap omits landing " + pre + s);
 }
-for (const s of slugs) for (const k of kinds) for (const prefix of ["", "en/"]) {
-  assert(sitemap.includes("https://sanda-kr.github.io/homepage/" + prefix + "apps/" + s + "/" + k + "/"), "Sitemap omits " + prefix + s + "/" + k);
+const sitemapEntries = new Map();
+for (const [, entry] of sitemap.matchAll(/<url>(.*?)<\/url>/gs)) {
+  const loc = entry.match(/<loc>(.*?)<\/loc>/)[1];
+  assert(!sitemapEntries.has(loc), "Duplicate sitemap URL: " + loc);
+  sitemapEntries.set(loc, entry);
+}
+for (const s of slugs) for (const k of kinds) {
+  const path = "apps/" + s + "/" + k + "/";
+  for (const prefix of ["", "en/"]) {
+    const loc = site + prefix + path;
+    const entry = sitemapEntries.get(loc);
+    assert(entry, "Sitemap omits " + loc);
+    for (const code of ["ko", "en"]) {
+      assert(entry.includes('hreflang="' + code + '" href="' + site + langs[code] + path + '"'), "Missing " + code + " alternate on " + loc);
+    }
+  }
 }
 const robots = await readFile(out("robots.txt"), "utf8");
 assert(/Allow: \//.test(robots) && !/Disallow:/.test(robots), "robots.txt must not block app pages");
