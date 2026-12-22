@@ -8,6 +8,7 @@ import ContactBanner from "@/components/ContactBanner";
 import ServiceDirectory from "@/components/ServiceDirectory";
 import { businessAreas, portfolio } from "@/lib/portfolio";
 import { absoluteUrl } from "@/lib/site";
+import { landings, TOOLS_HUB } from "@/lib/app-landing";
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -67,6 +68,21 @@ export default function Home() {
           <PortfolioExplorer />
           <ServiceDirectory />
           <Link className="text-link" href="/apps/" style={{ marginTop: 28 }}>산다 모바일 앱 둘러보기 <ArrowUpRight size={19} aria-hidden="true" /></Link>
+        </div>
+      </section>
+      <section id="apps" className="section apps-hub-section" aria-labelledby="apps-hub-heading">
+        <div className="shell">
+          <div className="section-heading"><div><p className="eyebrow">SANDA APPS · {landings.length}</p><h2 id="apps-hub-heading">계정 없이 쓰는,<br />기기 안의 유틸리티 앱.</h2></div>
+            <div className="section-heading-aside"><p className="section-description">단식·복약·튜너부터 가계부·주기 기록·성경 묵상까지.<br />기록은 기기에 두고, 광고는 한 번 구매로 없앨 수 있게 만듭니다.</p></div></div>
+          <ul className="apps-hub-list" aria-label="산다 앱">
+            {landings.map(app => <li key={app.slug}><Link href={"/apps/" + app.slug + "/"}><strong>{app.name[0]}</strong><span>{app.category[0]}</span></Link></li>)}
+          </ul>
+          <div className="apps-hub-links">
+            <Link className="text-link" href="/apps/">앱 18종 한국어 안내 <ArrowUpRight size={19} aria-hidden="true" /></Link>
+            <Link className="text-link" href="/en/apps/" hrefLang="en" lang="en">Apps in English <ArrowUpRight size={19} aria-hidden="true" /></Link>
+            <Link className="text-link" href="/ja/apps/" hrefLang="ja" lang="ja">日本語でアプリを見る <ArrowUpRight size={19} aria-hidden="true" /></Link>
+            <a className="text-link" href={TOOLS_HUB + "ko/"} rel="noopener">무료 웹 도구 모음 <ArrowUpRight size={19} aria-hidden="true" /></a>
+          </div>
         </div>
       </section>
       <section className="section company-section" aria-labelledby="company-heading">

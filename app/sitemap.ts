@@ -4,14 +4,27 @@ import { absoluteUrl } from "@/lib/site";
 import { mobileApps } from "@/lib/mobile-apps";
 import { policyApps } from "@/lib/app-policies";
 import { policies, policyHref, policyKinds } from "@/lib/app-policy-registry";
+import { alternates, appPath, hubPath, landings, langs } from "@/lib/app-landing";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // KO / EN / JA app hubs and landing pages, each with hreflang alternates.
+  const landingPages: MetadataRoute.Sitemap = [
+    ...langs.map(lang => ({ url: absoluteUrl(hubPath(lang)), changeFrequency: "weekly" as const, priority: 0.9,
+      alternates: { languages: alternates(hubPath) } })),
+    ...landings.flatMap(({ slug }) => langs.map(lang => ({ url: absoluteUrl(appPath(lang, slug)), changeFrequency: "weekly" as const, priority: 0.8,
+      alternates: { languages: alternates(l => appPath(l, slug)) } }))),
+  ];
+  const listed = new Set(landingPages.map(page => page.url));
+  const policyPages = [...new Set(["/support/", ...[...mobileApps, ...policyApps].flatMap(({slug})=>["","terms/","privacy/"].map(t=>"/apps/"+slug+"/"+t)),
+    ...policies.flatMap(({slug}) => policyKinds.flatMap(kind => [policyHref("ko",slug,kind), policyHref("en",slug,kind)]))])]
+    .map(path => absoluteUrl(path)).filter(url => !listed.has(url))
+    .map(url => ({ url, changeFrequency: "monthly" as const, priority: 0.7 }));
   return [
-    ...[...new Set(["/apps/", "/support/", ...[...mobileApps, ...policyApps].flatMap(({slug})=>["","terms/","privacy/"].map(t=>"/apps/"+slug+"/"+t)),
-      ...policies.flatMap(({slug}) => policyKinds.flatMap(kind => [policyHref("ko",slug,kind), policyHref("en",slug,kind)]))])].map(path=>({url:absoluteUrl(path),changeFrequency:"monthly" as const,priority:0.7})),
     { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1 },
+    ...landingPages,
+    ...policyPages,
     { url: absoluteUrl("/about/"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/business/"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/contact/"), changeFrequency: "monthly", priority: 0.7 },

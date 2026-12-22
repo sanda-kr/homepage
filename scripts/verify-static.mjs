@@ -13,8 +13,12 @@ const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
   "/apps/", "/support/", ...["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready", "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"].flatMap(slug =>
     ["", "terms/", "privacy/"].map(section => `/apps/${slug}/${section}`)),
   ...["mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet", "sanda-ledger", "sanda-pocket", "sociallens", "folvilo",
-    "rosemoon", "packready", "moimsettle", "hakgisallim", "malsseum-yeobaek"].flatMap(slug =>
+    "rosemoon", "packready", "moimsettle", "hakgisallim", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat"].flatMap(slug =>
     ["privacy/", "support/", "data-deletion/"].flatMap(section => [`/apps/${slug}/${section}`, `/en/apps/${slug}/${section}`])),
+  "/en/apps/", "/ja/apps/",
+  ...["fastwell", "dosedock", "tunebeat", "malsseum-yeobaek", "sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo",
+    "hushmark", "packready", "moimsettle", "hakgisallim", "sociallens", "rowdoro", "nuvipet", "folvilo"].flatMap(slug =>
+    ["", "en/", "ja/"].map(prefix => `/${prefix}apps/${slug}/`)),
   ...["linkmarry", "highland", "mimo", "commerce", "education", "stay", "newzip", "media", "damsojeong", "mandeulbom", "routeone", "zipnote", "folvilo"].map(slug => `/projects/${slug}/`)];
 const publicServices = [
   "https://www.linkmarry.com/",
@@ -28,6 +32,8 @@ const publicServices = [
   "https://newzip-media.web.app/partnership/",
   "https://www.youtube.com/@SANDACaseFiles",
 ];
+/** Sibling GitHub Pages projects on the same origin, linked on purpose (checked in their own repositories). */
+const siblingProjects = ["/sanda-tools-hub/"];
 const allowedProductOrigins = [
   ...publicServices.map(url => new URL(url).origin),
   "https://highland-frontend-yjz7.vercel.app",
@@ -84,6 +90,7 @@ async function checkLink(reference, fromRoute, kind) {
   try { url = new URL(reference, production.origin + basePath + fromRoute); }
   catch { fail(`${fromRoute}: malformed ${kind} ${reference}`); return; }
   if (url.origin !== production.origin) return;
+  if (siblingProjects.some(prefix => url.pathname.startsWith(prefix))) return;
   const pathname = localPath(url);
   if (pathname === null) { fail(`${fromRoute}: ${kind} escapes the deployment base path: ${reference}`); return; }
   const target = await exportedFile(pathname);
@@ -126,6 +133,7 @@ else {
   }
   for (const route of criticalRoutes) if (!canonicalRoutes.has(route)) fail(`Sitemap omits required route ${route}`);
 }
+for (const file of ["/llms.txt", "/llms-full.txt"]) if (!await exportedFile(file)) fail(`Missing ${file}`);
 if (!robotsFile) fail("Missing robots.txt");
 else if (!(await fileText(robotsFile)).includes(production.href + "sitemap.xml")) fail("robots.txt must reference the production sitemap");
 
