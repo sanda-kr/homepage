@@ -4,6 +4,7 @@
  * Rules: no store-availability claim for unreleased apps, no invented numbers, competitor columns
  * describe common structures ("often"), never a named product's current terms.
  */
+import { byApp } from "@/lib/app-policy-registry";
 import { absoluteUrl } from "@/lib/site";
 
 export type Tri = readonly [ko: string, en: string, ja: string];
@@ -924,7 +925,7 @@ export const landings: readonly Landing[] = [
       q(T("깨시에 맞춰 꼭 재워야 하나요?", "Is the wake window a fixed bedtime?", "目安の時刻に必ず寝かせますか？"),
         T("아기마다 차이가 있습니다. 월령별 범위는 참고용이며 의학적 진단을 제공하지 않습니다.", "Timing varies by baby. The age range is a guide and provides no medical diagnosis.", "個人差があります。月齢別の時間は参考用で、医学的な診断は行いません。")),
       q(T("아기 기록을 광고에 쓰나요?", "Are baby records used for ads?", "育児記録を広告に使いますか？"),
-        T("영유아 민감정보는 기기에만 저장하며 광고에 쓰지 않습니다. 광고를 켜도 설정 하단에만 비개인화 광고를 표시합니다.", "Sensitive infant data stays on the device and is never used for ads. Only a non-personalized banner at the bottom of Settings is planned.", "乳幼児の機微な情報は端末に保存し、広告には使いません。広告を有効にしても設定画面下部の非パーソナライズ広告だけです。")),
+        T("영유아 민감정보는 기기에만 저장하며 광고에 쓰지 않습니다.", "Sensitive infant data stays on the device and is never used for ads.", "乳幼児の機微な情報は端末に保存し、広告には使いません。")),
     ],
     tool: { slug: "baby-wake-window-calculator", name: T("아기 깨시 계산기", "Baby wake window calculator", "赤ちゃんの活動時間計算") },
     queries: ["offline baby feeding sleep and diaper tracker", "baby wake window by age", "아기 수유 수면 깨시 기록", "授乳 睡眠 おむつ 記録"],
@@ -1156,7 +1157,7 @@ export const landings: readonly Landing[] = [
       q(T("휴대폰만으로 혈압을 알 수 있나요?", "Can my phone alone take a reading?", "スマホだけで血圧を測れますか？"),
         T("아니요. 별도 혈압계로 잰 값을 기록하는 도구이며 진단을 제공하지 않습니다.", "No. Enter readings from a separate monitor. CuffLog provides no diagnosis.", "いいえ。別の血圧計で測った値を記録するためのもので、診断は行いません。")),
       q(T("리포트에 광고가 나오나요?", "Are there ads on reports?", "レポートに広告は出ますか？"),
-        T("기록·추세·리포트에는 광고가 없습니다. 광고가 켜져도 설정 하단에만 비개인화 광고를 표시합니다.", "Entries, trends and reports stay ad-free. Only a non-personalized banner at the bottom of Settings is planned.", "記録・推移・レポートには出ません。有効な場合も設定画面下部の非パーソナライズ広告だけです。")),
+        T("기록·추세·리포트에는 광고가 없습니다.", "Entries, trends and reports stay ad-free.", "記録・推移・レポートには出ません。")),
     ],
     tool: { slug: "blood-pressure-map-checker", name: T("혈압 기록 MAP 계산기", "Blood pressure MAP calculator", "平均動脈圧計算") },
     queries: ["offline manual blood pressure log for home cuff", "pulse pressure and MAP report", "가정용 혈압계 수동 기록", "家庭血圧 朝晩 記録"],
@@ -1237,9 +1238,20 @@ export const availabilityFaq = (app: Landing): { q: Tri; a: Tri } => {
   return { q: qq, a: a[app.status] };
 };
 
+function pricingAnswer(app: Landing): Tri {
+  const price = modelText[app.model];
+  const screen = byApp(app.slug)?.bannerScreen;
+  if (!screen) return price;
+  return T(
+    `${price[0]} 광고를 켜면 ${screen[0]} 하단에만 비개인화 배너가 표시됩니다.`,
+    `${price[1]} If enabled, a non-personalized banner appears only at the bottom of ${screen[1]}.`,
+    `${price[2]} 広告を有効にした場合、非パーソナライズ広告のバナーは「${screen[2]}」の下部にのみ表示されます。`,
+  );
+}
+
 export const pricingFaq = (app: Landing): { q: Tri; a: Tri } => ({
   q: T(`${app.name[0]} 앱은 무료인가요? 구독이 있나요?`, `Is ${app.name[1]} free? Is there a subscription?`, `${app.name[2]}は無料ですか? サブスクはありますか?`),
-  a: modelText[app.model],
+  a: pricingAnswer(app),
 });
 
 /** The four FAQ entries shown on each page and in FAQPage JSON-LD. */
@@ -1270,6 +1282,7 @@ export const ui = {
   get: T("다운로드와 출시 알림", "Download and release updates", "ダウンロードと配信のお知らせ"),
   notify: T("출시 알림 요청", "Ask for a release notice", "配信のお知らせを受け取る"),
   support: T("고객지원", "Support", "サポート"),
+  terms: T("이용약관", "Terms of Use", "利用規約"),
   privacy: T("개인정보 처리방침", "Privacy policy", "プライバシーポリシー"),
   deletion: T("데이터 삭제 안내", "Data deletion", "データ削除"),
   apk: T("Android APK 다운로드", "Download the Android APK", "Android APKをダウンロード"),

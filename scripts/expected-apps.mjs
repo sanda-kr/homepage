@@ -8,9 +8,9 @@ export const bannerSlots = {
   unitcraft: "presets-footer-banner",
   levelkit: "tools-index-footer-banner",
   shiftflow: "pay-summary-footer-banner",
-  cradlelog: "settings-only-npa-banner",
-  pawcare: "summary-footer-banner",
-  freshshelf: "shopping-footer-banner",
+  cradlelog: "settings-summary-npa-banner",
+  pawcare: "records-footer-banner",
+  freshshelf: "stats-footer-banner",
   pacebreath: "journal-footer-banner",
   taskforge: "archive-footer-banner",
   macrodock: "trends-footer-banner",
@@ -20,6 +20,26 @@ export const bannerSlots = {
   cufflog: "settings-only-npa-banner",
   leafkeep: "journal-footer-banner",
   pagepace: "stats-footer-banner",
+};
+
+export const connectApps = ["rosemoon", "sanda-ledger"];
+export const policyKindsFor = slug => [
+  "privacy", "support", "data-deletion", ...(connectApps.includes(slug) ? ["terms"] : []),
+];
+
+export const bannerScreens = {
+  cradlelog: ["설정 화면", "Settings", "設定"],
+  pawcare: ["병원·기록 화면", "Records", "通院記録"],
+  freshshelf: ["‘절약’ 탭의 통계", "the statistics on the Savings tab", "節約タブの統計"],
+  pacebreath: ["기록 화면", "Journal", "記録"],
+  taskforge: ["마일스톤 화면", "Milestones", "マイルストーン"],
+  macrodock: ["추세 화면", "Trends", "推移"],
+  ironset: ["기록 화면", "History", "履歴"],
+  recallgrid: ["덱 목록", "the Decks list", "デッキ一覧"],
+  billcraft: ["보관함 문서 목록", "the Documents list", "書類一覧"],
+  cufflog: ["설정 화면", "Settings", "設定"],
+  leafkeep: ["일지 화면", "Journal", "日誌"],
+  pagepace: ["통계 화면", "Stats", "統計"],
 };
 
 export const satelliteTools = {

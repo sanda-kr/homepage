@@ -1,5 +1,5 @@
 /**
- * 출시 대상 앱의 한국어·영어 개인정보 처리방침, 고객지원, 데이터 삭제 안내.
+ * 출시 대상 앱의 한국어·영어 개인정보 처리방침, 고객지원, 데이터 삭제 안내 및 Connect 이용약관.
  * 광고·결제 문구는 각 앱 저장소의 기본값과 ops 원장(ADMOB-REVENUECAT-CONSOLE-INVENTORY, 2026-12-22)을 따른다.
  * 기본 빌드는 commerce `off`이고, 스토어 출시 빌드에서만 AdMob(UMP)·RevenueCat이 켜질 수 있다.
  */
@@ -20,6 +20,8 @@ export type PolicyEntry = {
   /** 권한과 네트워크. */
   permissions: Bi[];
   commerce: StoreCommerce | FixedCommerce;
+  connect?: { offline: Bi; sharing: Bi; limitation: Bi };
+  bannerScreen?: readonly [ko: string, en: string, ja: string];
   /** 고객지원: 문의 전에 확인할 것. */
   support: Bi[];
   /** 데이터 삭제 방법. */
@@ -46,7 +48,7 @@ const UNINSTALL: Bi = [
 /** Offline utilities share the same store identifiers and one optional footer banner. */
 function utilityPolicy(app: {
   slug: string; name: string; category: Bi; records: Bi; data: Bi; children?: Bi; permissions: Bi;
-  placement: string; screen: Bi; protectedScreen?: Bi; support: Bi; deletion: Bi;
+  placement: string; screen: Bi | NonNullable<PolicyEntry["bannerScreen"]>; protectedScreen?: Bi; support: Bi; deletion: Bi;
 }): PolicyEntry {
   const { slug, name, screen, placement, protectedScreen } = app;
   const product = slug + "_remove_ads";
@@ -56,6 +58,7 @@ function utilityPolicy(app: {
   ];
   return {
     slug, name: [name, name], category: app.category,
+    bannerScreen: screen.length === 3 ? screen : undefined,
     data: [app.data, NO_ACCOUNT], children: app.children,
     permissions: [app.permissions],
     commerce: { kind: "store", records: app.records, npa: true, extra: [
@@ -207,6 +210,14 @@ export const policies: readonly PolicyEntry[] = [
   },
   {
     slug: "sanda-ledger", name: ["산다가계부", "SANDA Ledger"], category: ["일상 가계부", "Personal budgeting"],
+    connect: {
+      offline: ["수입과 지출을 기록하고 예산과 잔액을 확인할 수 있습니다. 홈페이지에서 배포한 Android 1.1.0 APK에는 광고와 결제가 없습니다.",
+        "Record income and expenses and check budgets and balances. The Android 1.1.0 APK from this website has no ads or purchases."],
+      sharing: ["가족과 공유 장부에 거래를 함께 기록하고 기기 간에 동기화할 수 있습니다.",
+        "You and your family can record transactions in a shared ledger and sync it across devices."],
+      limitation: ["잔액과 통계는 사용자가 입력한 기록을 바탕으로 계산합니다. 앱은 실제 이체나 결제를 실행하지 않으며 재무 진단이나 투자 자문을 제공하지 않습니다.",
+        "Balances and statistics are based on your entries. The app does not transfer money, make payments, assess your financial health or provide investment advice."],
+    },
     data: [
       ["계좌 이름과 시작 잔액, 날짜별 거래·금액·분류·메모, 월 예산을 기기 안에 저장합니다. 입력한 장부와 실제 금융기관 잔액은 별개입니다.",
         "SANDA Ledger stores account names and starting balances, dated transactions with amounts, categories and notes, and monthly budgets on the device. Your ledger is separate from actual bank balances."],
@@ -292,6 +303,14 @@ export const policies: readonly PolicyEntry[] = [
   },
   {
     slug: "rosemoon", name: ["로즈문", "Rosemoon"], category: ["생리 주기 기록", "Period tracker"],
+    connect: {
+      offline: ["생리일과 증상을 기록하고 주기 예상일을 확인할 수 있습니다.",
+        "Log periods and symptoms and view estimated cycle dates."],
+      sharing: ["연결한 파트너와 선택한 주기 요약을 공유하고 동기화할 수 있습니다.",
+        "You can share selected cycle summaries with a paired partner and keep them in sync."],
+      limitation: ["주기 예상일은 입력한 기록으로 계산한 참고값입니다. 피임이나 의학적 진단에 사용하지 마세요. 건강 문제는 의료 전문가와 상담해 주세요.",
+        "Cycle predictions are estimates based on your entries. Do not rely on them for contraception or medical diagnosis. Consult a healthcare professional about health concerns."],
+    },
     data: [
       ["생리 시작·종료일, 증상, 출혈량, 기초체온, 메모와 앱 설정을 기기 안에 저장합니다. 예측은 입력한 기록으로 계산한 참고값이며 피임이나 진단에 쓰면 안 됩니다.",
         "Rosemoon stores period start and end dates, symptoms, flow, basal body temperature, notes and settings on the device. Predictions are reference estimates from your entries and must not be used for contraception or diagnosis."],
@@ -579,7 +598,7 @@ export const policies: readonly PolicyEntry[] = [
     children: ["보호자를 위한 앱입니다. 보호자가 입력한 영유아 민감정보는 기기 안에서 처리하며 회사 서버나 광고·결제 서비스로 전송하지 않습니다. 직접 내보낸 사본은 보호자가 관리합니다.",
       "CradleLog is for caregivers. Sensitive infant data entered by a caregiver is processed on the device and never sent to SANDA servers or advertising or purchase services. Caregivers control any copies they export."],
     permissions: ["기록과 타이머는 오프라인으로 작동합니다. 직접 내보낸 JSON 백업에는 모든 아기의 기록이 포함되므로 저장 위치를 확인하세요.", "Logs and timers work offline. A JSON backup you export includes all babies’ records. Choose its destination carefully."],
-    placement: "settings-only-npa-banner", screen: ["설정 화면", "Settings"],
+    placement: "settings-summary-npa-banner", screen: ["설정 화면", "Settings", "設定"],
     protectedScreen: ["수유·수면·기저귀 기록 화면", "feeding, sleep or diaper screens"],
     support: ["요약이 다르면 선택한 아기와 타이머 종료 시각, mL·oz 단위를 확인하세요. 문의에 아기 이름이나 기록을 첨부하지 마세요.", "Check the selected profile, timer end times and mL or oz units. Do not send a baby’s name or records to support."],
     deletion: ["타임라인에서 항목을 선택해 삭제하세요. 모든 아기의 프로필과 기록을 지우려면 앱 저장공간을 지우세요.", "Select an entry on the timeline to delete it. Clear app storage to erase all profiles and records."],
@@ -589,7 +608,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["반려동물 프로필·진료 기록·체중·급여량", "pet profiles, vet records, weight and food portions"],
     data: ["반려동물의 생일, 마이크로칩 번호, 알레르기, 예방접종·구충 일정, 진료 메모, 체중과 사료 정보를 기기에 저장합니다.", "Pet birthdays, microchip numbers, allergies, vaccination and deworming schedules, visit notes, weights and food details are stored on your device."],
     permissions: ["급여량은 기기에서 계산합니다. 백업을 공유하면 칩 번호와 진료 메모도 포함될 수 있습니다.", "Food portions are estimated offline. Shared backups may contain chip numbers and vet notes."],
-    placement: "summary-footer-banner", screen: ["요약 화면", "Summary"],
+    placement: "records-footer-banner", screen: ["병원·기록 화면", "Records", "通院記録"],
     support: ["가장 최근 체중과 단위, 사료의 kcal/kg, 하루 급여 횟수를 확인하세요. 질환이 있는 반려동물의 급여량은 수의사와 상의하세요.", "Check the latest weight and unit, kcal/kg and meals per day. Consult a vet about portions for a pet with a medical condition."],
     deletion: ["프로필을 삭제하면 해당 동물의 기록도 지워집니다. 전체 기록은 앱 저장공간을 지워 삭제하세요.", "Deleting a profile removes that pet’s records. Clear app storage to remove all profiles and entries."],
   }),
@@ -598,7 +617,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["재고·기한·가격·장보기 목록", "inventory, dates, prices and shopping lists"],
     data: ["보관 구역, 품목, 수량, 소비기한, 가격, 소비·폐기 이력과 장보기 목록을 기기에 저장합니다.", "Storage areas, items, quantities, use-by dates, prices, usage, discarded items and shopping lists stay on your device."],
     permissions: ["기한 정렬과 금액 집계는 오프라인으로 처리합니다. 내보낸 파일에는 구매 품목과 가격이 포함될 수 있습니다.", "Sorting and totals work offline. Exported files may include purchases and prices."],
-    placement: "shopping-footer-banner", screen: ["장보기 화면", "Shopping"],
+    placement: "stats-footer-banner", screen: ["‘절약’ 탭의 통계", "the statistics on the Savings tab", "節約タブの統計"],
     support: ["남은 일수가 다르면 기기 날짜와 입력한 소비기한을 확인하세요. 보관일수 기본값은 포장에 표시된 기한으로 수정하세요.", "Check the device date and entered expiry date. Replace preset dates with the dates on the packaging."],
     deletion: ["앱 저장공간을 지우면 모든 구역의 재고, 소비 이력과 장보기 목록이 삭제됩니다.", "Clearing app storage removes stock in every area, usage history and shopping lists."],
   }),
@@ -607,7 +626,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["호흡 패턴·세션·평온도", "breathing patterns, sessions and calmness ratings"],
     data: ["맞춤 호흡 단계와 시간, 소리와 진동 설정, 완료한 세션과 선택한 평온도 점수를 기기에 저장합니다.", "Custom phases and durations, sound and vibration preferences, completed sessions and optional calmness ratings stay on the device."],
     permissions: ["호흡 안내는 기기에서 차임을 재생하고 진동을 사용합니다. 실제 호흡을 녹음하지 않습니다.", "The pacer plays chimes and uses vibration locally. It does not record your breathing."],
-    placement: "journal-footer-banner", screen: ["호흡 일지", "the journal"],
+    placement: "journal-footer-banner", screen: ["기록 화면", "Journal", "記録"],
     protectedScreen: ["호흡 세션 화면", "the breathing session screen"],
     support: ["진동이나 차임이 없으면 앱과 기기의 소리·햅틱 설정을 확인하세요. 이 앱은 일반 이완용이며 치료를 제공하지 않습니다.", "Check app and device settings for sound and haptics. The app is for general relaxation and provides no medical treatment."],
     deletion: ["앱 저장공간을 지우면 맞춤 패턴, 완료 세션, 평온도 점수와 환경 설정이 삭제됩니다.", "Clearing app storage erases custom patterns, completed sessions, calmness ratings and preferences."],
@@ -617,7 +636,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["이슈·기한·의존성·활동 이력", "issues, deadlines, dependencies and activity logs"],
     data: ["이슈 제목과 내용, 하위 작업, 우선순위, 라벨, 기한, 의존성, 마일스톤과 변경 이력을 기기에 저장합니다.", "Issue titles and descriptions, subtasks, priorities, labels, dates, dependencies, milestones and change history are stored locally."],
     permissions: ["GitHub나 Linear 계정에 연결하지 않습니다. Markdown이나 JSON을 내보낼 때 업무 정보가 포함될 수 있습니다.", "TaskForge does not connect to GitHub or Linear accounts. Markdown or JSON exports may contain work details."],
-    placement: "archive-footer-banner", screen: ["보관함", "the archive"],
+    placement: "archive-footer-banner", screen: ["마일스톤 화면", "Milestones", "マイルストーン"],
     support: ["작업이 보이지 않으면 필터와 상태를 확인하세요. 의존성을 추가할 수 없다면 선행 작업이 서로를 가리키는지 확인하세요.", "Check filters and status for missing tasks. If a dependency fails, look for a cycle in the linked tasks."],
     deletion: ["앱 저장공간을 지우면 이슈, 의존성, 마일스톤과 활동 이력이 삭제됩니다.", "Clearing app storage removes issues, dependencies, milestones and activity logs."],
   }),
@@ -626,7 +645,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["신체 정보·식단·영양 목표·체중", "body measurements, meals, nutrition targets and weight"],
     data: ["신체 정보와 활동량, 영양 목표, 음식별 섭취량, 식단 템플릿과 체중 기록을 기기에 보관합니다.", "Body measurements, activity level, nutrition goals, portions, meal templates and weight entries stay on your device."],
     permissions: ["내장 식품 검색, TDEE 추정과 7일 EMA 계산은 기기에서 처리합니다. 내보낸 파일에 건강 정보가 포함될 수 있습니다.", "Food lookup, TDEE estimates and seven-day EMA calculations run locally. Exports may contain health information."],
-    placement: "trends-footer-banner", screen: ["추세 화면", "Trends"],
+    placement: "trends-footer-banner", screen: ["추세 화면", "Trends", "推移"],
     support: ["수치가 다르면 kg·lb 단위, 섭취량과 활동량을 확인하세요. 목표값은 일반적인 영양 참고용입니다.", "Check kg or lb units, portion sizes and activity level. Goals are general nutrition estimates."],
     deletion: ["앱 저장공간을 지우면 신체 정보, 식단, 직접 추가한 음식, 목표와 체중 기록이 삭제됩니다.", "Clearing app storage removes body measurements, meals, custom foods, goals and weight history."],
   }),
@@ -635,7 +654,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["운동 종목·루틴·세트·개인 기록", "exercises, routines, sets and personal records"],
     data: ["운동 순서, 세트별 중량과 반복 횟수, 휴식 시간, 루틴과 개인 기록을 기기에 저장합니다.", "Exercise order, weights and reps per set, rest times, routines and personal records are stored on the device."],
     permissions: ["1RM 추정과 원판 조합 계산은 인터넷 연결 없이 기기에서 처리합니다.", "The app estimates one-rep max and calculates plate combinations offline."],
-    placement: "history-footer-banner", screen: ["운동 기록", "History"],
+    placement: "history-footer-banner", screen: ["기록 화면", "History", "履歴"],
     protectedScreen: ["운동 세션 화면", "the workout screen"],
     support: ["원판 조합이 다르면 목표 중량과 바 무게, kg·lb 설정을 확인하세요. 1RM은 반복 횟수에서 추정한 값입니다.", "Check the target weight, bar weight and kg or lb setting. The one-rep max is estimated from your reps."],
     deletion: ["앱 저장공간을 지우면 사용자 종목과 루틴, 세트 이력과 개인 기록이 삭제됩니다.", "Clearing app storage removes custom exercises, routines, set history and personal records."],
@@ -645,7 +664,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["덱·카드 내용·복습 이력·시험일", "decks, card content, review history and exam dates"],
     data: ["카드 앞뒷면, 빈칸 텍스트, 덱, 평가, 다음 복습일, 시험일과 학습 이력을 기기에 저장합니다.", "Card fronts and backs, cloze text, decks, ratings, review dates, exam dates and study history stay on the device."],
     permissions: ["복습 간격은 기기에서 계산합니다. 직접 선택한 TSV·CSV 파일에서 카드를 읽으며 내보낸 파일에도 카드 내용이 포함됩니다.", "Review intervals are computed locally. Cards are read from TSV or CSV files you select. Exports include card content."],
-    placement: "decks-footer-banner", screen: ["덱 목록", "the deck list"],
+    placement: "decks-footer-banner", screen: ["덱 목록", "the Decks list", "デッキ一覧"],
     protectedScreen: ["집중 복습 화면", "the focused review screen"],
     support: ["가져오기에 실패하면 TSV·CSV 구분자와 앞면·뒷면 열을 확인하세요. 문의에 실제 학습 자료를 보내지 마세요.", "Check TSV or CSV delimiters and front and back columns. Do not send study materials to support."],
     deletion: ["앱 저장공간을 지우면 덱, 가져온 카드와 복습 이력이 삭제됩니다. 가져온 원본 파일은 그대로 남습니다.", "Clearing app storage removes decks, imported cards and review history. Source files remain where you saved them."],
@@ -655,7 +674,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["사업자·고객 정보·계좌·견적·청구·입금 내역", "business and client details, bank details, quotes, invoices and payment entries"],
     data: ["상호, 사업자번호, 계좌, 고객사, 품목과 단가, 세율, 견적서, 청구서와 입금 기록을 기기에 저장합니다.", "Business names, tax IDs, bank details, clients, items, rates, taxes, estimates, invoices and payment records are stored locally."],
     permissions: ["금액은 오프라인으로 계산하며 자금을 이체하지 않습니다. 인쇄하거나 공유할 문서에 계좌와 고객 정보가 들어갈 수 있으니 수신처를 확인하세요.", "Totals are calculated offline. The app does not move money. Verify the destination before sharing or printing documents with client or bank details."],
-    placement: "archive-footer-banner", screen: ["보관함", "the archive"],
+    placement: "archive-footer-banner", screen: ["보관함 문서 목록", "the Documents list", "書類一覧"],
     protectedScreen: ["문서 작성·인쇄 화면", "the editor or print screen"],
     support: ["잔액이 다르면 통화, 할인, 세율과 부분 입금을 확인하세요. 문의에 계좌번호, 고객 정보나 청구서 원본을 보내지 마세요.", "Check currency, discounts, tax and partial payments. Never send bank details, client information or original invoices to support."],
     deletion: ["앱 저장공간을 지우면 사업자·고객 정보, 문서와 입금 내역이 삭제됩니다. 발송한 문서나 실제 거래에는 영향을 주지 않습니다.", "Clearing app storage removes business and client details, documents and payment entries. Sent documents and actual transactions are unaffected."],
@@ -665,7 +684,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["혈압·맥박·측정 조건·메모·리포트", "blood pressure, pulse, reading details, notes and reports"],
     data: ["가정용 혈압계로 측정한 혈압과 맥박을 수동으로 입력합니다. 측정 시각, 팔, 자세, 메모와 함께 기기에 보관합니다.", "Manually enter blood pressure and pulse from a home blood pressure monitor. Readings, times, arm, posture and notes are stored on your device."],
     permissions: ["스마트폰 센서로 혈압을 측정하지 않습니다. 평균동맥압(MAP)과 진료용 요약은 기기에서 계산합니다. 건강 정보가 담긴 내보내기 파일은 직접 관리해 주세요.", "CuffLog does not measure blood pressure with phone sensors. It estimates MAP and prepares visit reports locally. Keep exported health files private."],
-    placement: "settings-only-npa-banner", screen: ["설정 화면", "Settings"],
+    placement: "settings-only-npa-banner", screen: ["설정 화면", "Settings", "設定"],
     protectedScreen: ["기록·추세·리포트 화면", "entry, trend or report screens"],
     support: ["입력한 수치와 측정 시각, 선택 기간과 기준을 확인하세요. 앱은 진단을 제공하지 않습니다. 문의에 혈압 기록이나 리포트를 보내지 마세요.", "Check entries, times, period and reference settings. The app provides no diagnosis. Do not send readings or reports to support."],
     deletion: ["앱 저장공간을 지우면 측정 기록, 메모와 설정이 삭제됩니다. 진료용 HTML이나 CSV·JSON 사본도 저장 위치에서 삭제하세요.", "Clearing app storage removes readings, notes and preferences. Delete HTML reports and CSV or JSON backups from their saved locations."],
@@ -675,7 +694,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["식물·공간·물주기 일정·성장 기록", "plants, rooms, watering schedules and growth history"],
     data: ["식물 이름과 품종, 공간과 채광, 화분 재질, 관리 일정과 성장 일지를 기기에 저장합니다.", "Plant names and varieties, room and light conditions, pot material, care schedules and growth logs stay on your device."],
     permissions: ["계절과 화분 재질에 따른 일정은 기기에서 계산합니다. 기기 알림을 사용하려면 알림 권한이 필요합니다.", "Schedules are calculated locally from season and pot material. Local reminders require notification permission."],
-    placement: "journal-footer-banner", screen: ["가드닝 일지", "the garden journal"],
+    placement: "journal-footer-banner", screen: ["일지 화면", "Journal", "日誌"],
     support: ["물주기 예정일이 다르면 계절과 화분 재질, 마지막 관리일을 확인하세요. 알림이 오지 않으면 기기의 알림 설정을 확인하세요.", "Check the season, pot material and last care date. For missing reminders, check device notification settings."],
     deletion: ["앱 저장공간을 지우면 식물별 설정, 관리 일정과 성장 이력이 삭제됩니다.", "Clearing app storage removes plant settings, care schedules and growth history."],
   }),
@@ -684,7 +703,7 @@ export const policies: readonly PolicyEntry[] = [
     records: ["서재·독서 시간·문장·메모", "library, reading time, quotes and notes"],
     data: ["책 제목, ISBN, 읽은 쪽수, 평점, 독서 시간과 목표, 페이지별 문장, 태그와 메모를 기기에 저장합니다.", "Book titles, ISBNs, page counts, ratings, reading times and goals, quotes, tags and notes are stored on the device."],
     permissions: ["타이머와 완독 시간 계산은 오프라인으로 작동합니다. 복사하거나 내보낸 문장과 메모는 선택한 앱 또는 파일에 남을 수 있습니다.", "Timing and finish estimates work offline. Copied or exported passages and notes may remain in the destination app or file."],
-    placement: "stats-footer-banner", screen: ["통계 화면", "Statistics"],
+    placement: "stats-footer-banner", screen: ["통계 화면", "Stats", "統計"],
     protectedScreen: ["집중 타이머 화면", "the focus timer screen"],
     support: ["독서 속도가 다르면 시작·종료 쪽수와 일시정지 시간을 확인하세요. 완독 예상 시간은 읽는 속도에 따라 달라집니다.", "Check start and end pages and paused time. The finish estimate changes with your reading speed."],
     deletion: ["앱 저장공간을 지우면 서재, 독서 이력, 목표와 문장 노트가 삭제됩니다.", "Clearing app storage removes your library, reading history, goals and quote cards."],
@@ -717,14 +736,19 @@ export const thirdPartyLinks = [
   { href: "https://www.revenuecat.com/privacy", label: ["RevenueCat 개인정보처리방침", "RevenueCat Privacy Policy"] as Bi },
 ];
 
-export const policyKinds = ["privacy", "support", "data-deletion"] as const;
-export type PolicyKind = (typeof policyKinds)[number];
+const standardPolicies = ["privacy", "support", "data-deletion"] as const;
+const connectPolicies = [...standardPolicies, "terms"] as const;
+export type PolicyKind = (typeof connectPolicies)[number];
 export type PolicyLang = "ko" | "en";
 export const byApp = (slug: string) => policies.find(entry => entry.slug === slug);
-export const isPolicy = (value: string): value is PolicyKind => policyKinds.some(kind => kind === value);
+export const policyKinds = (slug: string): readonly PolicyKind[] =>
+  byApp(slug)?.connect ? connectPolicies : standardPolicies;
+export const isPolicy = (slug: string, value: string): value is PolicyKind =>
+  policyKinds(slug).some(kind => kind === value);
 export const policyHref = (lang: PolicyLang, slug: string, kind: PolicyKind) =>
   (lang === "en" ? "/en" : "") + "/apps/" + slug + "/" + kind + "/";
 export const policyLabels: Record<PolicyKind, Bi> = {
+  terms: ["이용약관", "Terms of Use"],
   privacy: ["개인정보 처리방침", "Privacy policy"],
   support: ["고객지원", "Support"],
   "data-deletion": ["데이터 삭제 안내", "Data deletion"],

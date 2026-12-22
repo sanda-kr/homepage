@@ -1,6 +1,6 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
-import { appSlugs } from "./expected-apps.mjs";
+import { appSlugs, policyKindsFor } from "./expected-apps.mjs";
 import { fileURLToPath } from "node:url";
 
 const output = path.resolve(fileURLToPath(new URL("../out/", import.meta.url)));
@@ -14,7 +14,7 @@ const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
   "/apps/", "/support/", ...["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready", "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"].flatMap(slug =>
     ["", "terms/", "privacy/"].map(section => `/apps/${slug}/${section}`)),
   ...appSlugs.flatMap(slug =>
-    ["privacy/", "support/", "data-deletion/"].flatMap(section => [`/apps/${slug}/${section}`, `/en/apps/${slug}/${section}`])),
+    policyKindsFor(slug).flatMap(kind => [`/apps/${slug}/${kind}/`, `/en/apps/${slug}/${kind}/`])),
   "/en/apps/", "/ja/apps/",
   ...appSlugs.flatMap(slug =>
     ["", "en/", "ja/"].map(prefix => `/${prefix}apps/${slug}/`)),

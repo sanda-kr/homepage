@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...landings.flatMap(({ slug }) => langs.map(lang => ({ url: absoluteUrl(appPath(lang, slug)), changeFrequency: "weekly" as const, priority: 0.8,
       alternates: { languages: alternates(l => appPath(l, slug)) } }))),
   ];
-  const policyPages: MetadataRoute.Sitemap = policies.flatMap(({ slug }) => policyKinds.flatMap(kind => {
+  const policyPages: MetadataRoute.Sitemap = policies.flatMap(({ slug }) => policyKinds(slug).flatMap(kind => {
     const languages = {
       ko: absoluteUrl(policyHref("ko", slug, kind)),
       en: absoluteUrl(policyHref("en", slug, kind)),
