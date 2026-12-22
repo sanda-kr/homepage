@@ -639,3 +639,14 @@ h1, h2, h3, p { margin-top: 0; }
   .service-directory ul { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 420px) { .hero-brand-strip { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Home: SANDA apps hub section */
+.apps-hub-section { background: var(--paper); }
+.apps-hub-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.apps-hub-list a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 76px; height: 100%; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s; }
+.apps-hub-list a:hover { border-color: #b9b2e8; }
+.apps-hub-list strong { font-size: 15px; letter-spacing: -.02em; }
+.apps-hub-list span { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.apps-hub-links { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 36px; }
+@media (max-width: 1100px) { .apps-hub-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .apps-hub-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .apps-hub-links { gap: 8px 24px; } }

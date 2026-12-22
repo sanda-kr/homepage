@@ -7,17 +7,19 @@ import "./app-showcase.css";
 import { PolicyLinks } from "@/components/AppPolicy";
 import { byApp, policies } from "@/lib/app-policy-registry";
 
-export default function AppShowcase({ lang }: { lang: "ko" | "en" }) {
+/** embedded: shown under an app hub that already has the page heading and language switch. */
+export default function AppShowcase({ lang, embedded = false }: { lang: "ko" | "en"; embedded?: boolean }) {
+  const Heading = embedded ? "h2" : "h1";
   const en = lang === "en";
   const i = en ? 1 : 0;
   return <section className="app-showcase" aria-labelledby="app-showcase-title" lang={lang}>
     <header className="app-showcase-header">
-      <div><h1 id="app-showcase-title">{en ? "SANDA mobile apps" : "산다 모바일 앱"}</h1>
+      <div><Heading id="app-showcase-title">{embedded ? (en ? "App screens" : "앱 화면 둘러보기") : en ? "SANDA mobile apps" : "산다 모바일 앱"}</Heading>
         <p>{en ? "Explore each app with sample screens. Check the caption to see whether you’re looking at a design or a working build."
           : "어떤 일을 할 수 있는지 앱별 화면으로 살펴보세요. 실제 실행 화면과 디자인 시안을 구분해 두었어요."}</p></div>
-      <Link href={en ? "/apps/" : "/apps/en/"} hrefLang={en ? "ko" : "en"} lang={en ? "ko" : "en"} className="app-showcase-language">
+      {!embedded && <Link href={en ? "/apps/" : "/apps/en/"} hrefLang={en ? "ko" : "en"} lang={en ? "ko" : "en"} className="app-showcase-language">
         {en ? "한국어" : "English"}
-      </Link>
+      </Link>}
     </header>
     <ul className="app-showcase-index" aria-label={en ? "Apps on this page" : "앱 바로가기"}>
       {showcase.map(app => <li key={app.slug}><a href={"#showcase-" + app.slug}>{app.name[i]}</a></li>)}

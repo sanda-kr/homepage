@@ -1,5 +1,5 @@
 /**
- * 출시 대상 15개 앱의 한국어·영어 개인정보 처리방침, 고객지원, 데이터 삭제 안내.
+ * 출시 대상 18개 앱의 한국어·영어 개인정보 처리방침, 고객지원, 데이터 삭제 안내.
  * 광고·결제 문구는 각 앱 저장소의 기본값과 ops 원장(ADMOB-REVENUECAT-CONSOLE-INVENTORY, 2026-12-22)을 따른다.
  * 기본 빌드는 commerce `off`이고, 스토어 출시 빌드에서만 AdMob(UMP)·RevenueCat이 켜질 수 있다.
  */
@@ -365,6 +365,75 @@ export const policies: readonly PolicyEntry[] = [
     ],
     notice: [["성경 본문: 성경전서 개역한글판 · 대한성서공회 1961. 대한성서공회의 안내에 따라 성명을 표시하고 본문을 변경하지 않고 사용합니다.",
       "Bible text: Korean Revised Version (성경전서 개역한글판), Korean Bible Society, 1961. Used unaltered with attribution, as the Korean Bible Society requires."]],
+  },
+  {
+    slug: "fastwell", name: ["FastWell", "FastWell"], category: ["간헐적 단식·수분 기록", "Intermittent fasting and hydration"],
+    data: [
+      ["단식 기록(프로토콜, 목표 시간, 시작·종료 시각, 메모, 달성 여부), 수분 기록(시각, 음료 종류, 용량, 수분 환산 계수와 환산량, 단식 해제 여부, 메모), 날짜별 전해질 체크, 체중·활동량·일일 목표·단위·언어·알림 설정을 기기 안의 SQLite 데이터베이스(fastwell.db)에 저장합니다.",
+        "FastWell stores fasting sessions (protocol, target length, start and end times, notes, completion), hydration logs (time, beverage, volume, hydration factor and effective amount, whether it breaks a fast, notes), daily electrolyte checks, and your weight, activity level, daily goal, units, language and reminder settings in an on-device SQLite database (fastwell.db)."],
+      NO_ACCOUNT,
+      ["JSON 백업이나 CSV를 내보내면 기록이 담긴 파일을 기기의 공유 메뉴로 전달합니다. 받을 곳은 직접 고르며, 그 사본은 선택한 곳의 정책에 따라 관리됩니다. 대사 단계 안내는 일반 참고 정보이며 의학적 조언이 아닙니다.",
+        "Exporting a JSON backup or CSV hands a file with your records to the share sheet. You choose where it goes, and that copy is governed by the destination's policy. Metabolic-stage guidance is general information, not medical advice."],
+      BACKUP_IOS,
+    ],
+    permissions: [["단식 목표 도달 알림을 켤 때만 알림 권한을 요청합니다. 카메라, 마이크, 위치, 연락처, 건강 앱 연동 권한은 사용하지 않습니다.",
+      "Notification permission is requested only if you turn on fasting-goal reminders. Camera, microphone, location, contacts and health-app access are not used."]],
+    commerce: { kind: "store", records: ["단식·수분·전해질 기록과 체중", "fasting, hydration and electrolyte records and body weight"],
+      extra: [["광고는 기록 탭 요약 하단(summary-footer) 한 곳에만 표시하며, 타이머 조작 화면과 음료 기록 창에는 표시하지 않습니다. 광고 제거(ad_free)는 한 번 구매하는 상품이며 구독이 아닙니다.",
+        "Ads appear only below the summary on the History tab (summary-footer), never on the timer controls or the drink-logging sheet. Ad removal (ad_free) is a one-time purchase, not a subscription."]] },
+    support: [["단식 시간이 이상하면 시작·종료 시각과 기기 시간대를 확인해 주세요. 과거 시각은 기록을 열어 고칠 수 있습니다. FastWell은 의료기기가 아니며, 지병이 있거나 임신·수유 중이라면 단식 전에 의료 전문가와 상담해 주세요. 문의에 실제 체중이나 건강 정보를 적지 마세요.",
+      "If a fast length looks wrong, check its start and end times and the device time zone; you can edit past times by opening the entry. FastWell is not a medical device. If you have a medical condition or are pregnant or breastfeeding, talk to a healthcare professional before fasting. Please don't include your real weight or health details in support requests."]],
+    deletion: [
+      ["기록을 열어 단식이나 수분 기록을 하나씩 삭제할 수 있습니다. 기기에서 앱 데이터를 지우면 모든 기록과 설정이 지워집니다.",
+        "Open a fasting or hydration entry to delete it. Clearing the app's data removes all records and settings."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "dosedock", name: ["DoseDock", "DoseDock"], category: ["복약·영양제 알림", "Medication and supplement reminders"],
+    data: [
+      ["약과 영양제(이름, 종류, 1회 용량과 단위, 식전·식후 시점, 복용 시각과 요일, 재고 수량, 리필 기준일, 주의 메모), 복용 기록(예정 일시, 복용·미룸·건너뜀 상태, 복용 시각, 메모), 언어·알림·글자 크기 설정을 기기 안의 SQLite 데이터베이스(dosedock.db)에 저장합니다. 복약 기록은 민감한 건강 정보로 취급합니다.",
+        "DoseDock stores medications and supplements (name, type, dose and unit, meal timing, schedule times and days, stock count, refill threshold, caution notes), dose logs (scheduled date and time, taken/snoozed/skipped status, time taken, notes) and language, reminder and text-size settings in an on-device SQLite database (dosedock.db). Medication records are treated as sensitive health information."],
+      NO_ACCOUNT,
+      ["CSV나 인쇄용 요약, JSON 백업을 내보내면 파일을 기기의 공유 메뉴로 전달합니다. 의사나 보호자에게 보낼 곳은 직접 고르며, 그 사본은 선택한 곳의 정책에 따라 관리됩니다. DoseDock은 복용 기록 보조 도구이며 의학적 진단·처방이나 조언을 대신하지 않습니다.",
+        "Exporting a CSV, printable summary or JSON backup hands the file to the share sheet. You choose whether it goes to a doctor or caregiver, and that copy is governed by the destination's policy. DoseDock is a dose-logging aid and does not replace medical diagnosis, prescriptions or advice."],
+      BACKUP_IOS,
+    ],
+    permissions: [["복약 알림을 켤 때만 알림 권한을 요청합니다. 잠금 화면 알림에는 기본적으로 약 이름 대신 ‘복용할 항목이 있어요’라고 표시합니다. 카메라, 마이크, 위치, 연락처 권한은 사용하지 않습니다.",
+      "Notification permission is requested only if you turn on dose reminders. By default, lock-screen notifications say “You have a dose due” instead of the medication name. Camera, microphone, location and contacts are not used."]],
+    commerce: { kind: "store", npa: true, records: ["약 이름·용량·복용 시각·복용 기록·재고", "medication names, doses, schedules, dose logs and stock"],
+      extra: [["광고는 설정 화면 요약 하단의 비개인화 배너 한 곳에만 표시하며, 오늘 복용·알림·약통·리포트 화면에는 표시하지 않습니다. 약 이름, 용량, 복용 기록은 광고나 분석 도구로 보내지 않습니다. 광고 제거(ad_free)는 한 번 구매하는 상품이며 구독이 아닙니다.",
+        "Ads appear only as a non-personalized banner below the summary on the Settings screen, never on the Today, reminder, Medicine cabinet or Report screens. Medication names, doses and dose logs are never sent to ad or analytics tools. Ad removal (ad_free) is a one-time purchase, not a subscription."]] },
+    support: [["알림이 오지 않으면 알림 권한과 기기의 배터리 절약 설정을 확인해 주세요. 재고가 맞지 않으면 약통에서 현재 수량을 직접 고칠 수 있습니다. 복용량이나 약 변경은 반드시 의사·약사와 상의해 주세요. 문의에 실제 약 이름이나 복용 기록을 적지 마세요.",
+      "If reminders don't arrive, check notification permission and the device's battery-saving settings. If stock counts are off, edit the current quantity in the medicine cabinet. Always talk to your doctor or pharmacist before changing doses or medications. Please don't include real medication names or dose logs in support requests."]],
+    deletion: [
+      ["약통에서 항목을 삭제하면 그 약의 예정 알림이 함께 취소됩니다. 설정의 ‘전체 삭제’를 누르면 약, 복용 기록, 설정과 예약된 알림이 모두 지워집니다.",
+        "Deleting a medication from the cabinet cancels its scheduled reminders. Tap Delete all in Settings to remove medications, dose logs, settings and scheduled reminders."],
+      UNINSTALL,
+    ],
+  },
+  {
+    slug: "tunebeat", name: ["TuneBeat", "TuneBeat"], category: ["악기 튜너·메트로놈", "Instrument tuner and metronome"],
+    data: [
+      ["세트리스트(곡명, 아티스트·메모, BPM, 박자표, 튜닝 프리셋, A4 기준음)와 언어·음이름 표기·A4 기본값·화면 꺼짐 방지 설정을 기기 안에 저장합니다.",
+        "TuneBeat stores your setlist (song title, artist or notes, BPM, time signature, tuning preset, A4 reference) and language, note-naming, default A4 and keep-screen-on settings on the device."],
+      ["튜너는 마이크 입력을 기기 안에서 실시간으로 분석해 음높이만 계산합니다. 소리를 녹음하거나 파일로 저장하지 않고, 음성이나 분석 결과를 서버로 보내지 않습니다. 기준음과 메트로놈 소리는 기기에서 합성합니다.",
+        "The tuner analyzes microphone input on the device in real time to calculate pitch only. It never records or saves audio, and never sends audio or analysis results to a server. Reference tones and metronome clicks are synthesized on the device."],
+      NO_ACCOUNT,
+      BACKUP_IOS,
+    ],
+    permissions: [["마이크 권한은 튜너에서 소리를 듣기 시작할 때만 요청합니다. 권한을 허용하지 않아도 기준음 재생과 메트로놈은 사용할 수 있습니다. 카메라, 위치, 연락처 권한은 사용하지 않습니다.",
+      "Microphone permission is requested only when you start listening in the tuner. Reference tones and the metronome work without it. Camera, location and contacts are not used."]],
+    commerce: { kind: "store", records: ["세트리스트·튜닝·템포 설정", "setlists, tunings and tempo settings"],
+      extra: [["광고는 세트리스트 탭 하단(setlist-footer) 한 곳에만 표시하며, 실시간 튜너와 메트로놈 실행 화면에는 표시하지 않습니다. 마이크 입력은 광고·결제 SDK로 보내지 않습니다. 광고 제거(ad_free)는 한 번 구매하는 상품이며 구독이 아닙니다.",
+        "Ads appear only at the bottom of the Setlist tab (setlist-footer), never on the live tuner or a running metronome. Microphone input is never passed to the ad or purchase SDKs. Ad removal (ad_free) is a one-time purchase, not a subscription."]] },
+    support: [["튜너가 반응하지 않으면 마이크 권한을 확인하고 악기를 휴대폰 가까이에서 한 줄씩 울려 주세요. 다른 악기와 음이 다르면 A4 기준음(기본 440Hz)을 확인해 주세요. 문의에는 앱 버전, 기기, 악기와 튜닝만 적어 주세요.",
+      "If the tuner doesn't respond, check microphone permission and pluck one string at a time close to the phone. If you're out of tune with other players, check the A4 reference (440 Hz by default). Tell support only your app version, device, instrument and tuning."]],
+    deletion: [
+      ["세트리스트에서 곡을 삭제할 수 있습니다. 기기에서 앱 데이터를 지우면 세트리스트와 설정이 모두 지워집니다. 녹음 파일은 만들지 않으므로 지울 음성 기록이 없습니다.",
+        "Delete songs from the setlist individually. Clearing the app's data removes the setlist and settings. No recordings are ever created, so there is no audio to delete."],
+      UNINSTALL,
+    ],
   },
 ];
 

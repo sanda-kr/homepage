@@ -5,6 +5,7 @@ import {
   POLICY_EFFECTIVE, byApp, commerceText, policyHref, policyKinds, policyLabels, thirdPartyLinks,
   type PolicyKind, type PolicyLang,
 } from "@/lib/app-policy-registry";
+import { appPath, landing } from "@/lib/app-landing";
 import "./app-policy.css";
 
 const descriptions: Record<PolicyKind, readonly [string, string]> = {
@@ -53,7 +54,8 @@ export function AppPolicy({ lang, slug, kind }: { lang: PolicyLang; slug: string
   const P = ({ items }: { items: readonly (readonly [string, string])[] }) => <>{items.map(t => <p key={t[i]}>{t[i]}</p>)}</>;
   return <article className="policy-sheet" lang={lang}>
     <div className="policy-sheet-top">
-      <Link href={en ? "/apps/en/" : "/apps/"}>{en ? "← All SANDA apps" : "← 산다 앱 전체"}</Link>
+      <Link href={en ? "/en/apps/" : "/apps/"}>{en ? "← All SANDA apps" : "← 산다 앱 전체"}</Link>
+      {landing(slug) && <Link href={appPath(lang, slug)}>{en ? "About " + app.name[1] : app.name[0] + " 소개"}</Link>}
       <Link href={policyHref(other, slug, kind)} hrefLang={other} lang={other}>{other === "en" ? "English" : "한국어"}</Link>
     </div>
     <header className="policy-sheet-head">
