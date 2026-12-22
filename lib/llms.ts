@@ -50,7 +50,7 @@ export function llmsFullTxt() {
     return `## ${app.name[1]} (${app.name[0]} / ${app.name[2]})
 
 - Category: ${app.category[1]} · ${app.category[0]} · ${app.category[2]}
-- Status: ${statusText[app.status][1]}
+${app.bundleId ? `- App identifier: ${app.bundleId}\n` : ""}- Status: ${statusText[app.status][1]}
 - Pricing: ${modelText[app.model][1]}
 - Highlights: ${app.badges.map(key => badges[key][1]).join(" · ")}
 - Pages: EN ${url(appPath("en", app.slug))} · KO ${url(appPath("ko", app.slug))} · JA ${url(appPath("ja", app.slug))}

@@ -1,5 +1,5 @@
 /**
- * KO / EN / JA landing content for the 18 SANDA apps (app hubs, detail pages, JSON-LD, llms.txt).
+ * KO / EN / JA landing content for SANDA apps (app hubs, detail pages, JSON-LD, llms.txt).
  * Facts follow lib/app-policy-registry.ts and the ops monetization ledger (2026-12-22).
  * Rules: no store-availability claim for unreleased apps, no invented numbers, competitor columns
  * describe common structures ("often"), never a named product's current terms.
@@ -20,6 +20,7 @@ type Badge = keyof typeof badges;
 
 export type Landing = {
   slug: string;
+  bundleId?: string;
   name: Tri;
   category: Tri;
   schemaCategory: string;
@@ -96,6 +97,19 @@ const STORAGE_ROW = (us: Tri, them: Tri) => row(T("기록 저장 위치", "Where
 const PRICE_ROW = (us: Tri, them: Tri) => row(T("요금 구조", "Pricing", "料金体系"), us, them);
 const ONE_TIME: Tri = T("무료 + 광고 제거 1회 구매", "Free + one-time ad removal", "無料+広告削除の買い切り");
 const ON_DEVICE: Tri = T("기기 안 데이터베이스", "On-device database", "端末内のデータベース");
+
+function offlineUtility(slug: string, name: string): Pick<Landing, "slug" | "bundleId" | "name" | "status" | "model" | "badges" | "npa"> {
+  return {
+    slug, bundleId: "kr.sanda." + slug, name: T(name, name, name),
+    status: "dev", model: "two", npa: true, badges: ["offline", "noAccount", "npa", "oneTime"],
+  };
+}
+
+const utilityComparison = (detail: ReturnType<typeof row>) => [
+  ACCOUNT_ROW(T("동기화 시 계정이 필요할 수 있음", "Sync may require an account", "同期にアカウントが必要な場合がある")),
+  detail,
+  PRICE_ROW(ONE_TIME, T("월간 또는 연간 구독", "Monthly or annual subscription", "月額・年額プラン")),
+];
 
 export const landings: readonly Landing[] = [
   {
@@ -691,6 +705,198 @@ export const landings: readonly Landing[] = [
     status: "web", model: "free", web: "https://folvilo.vercel.app/",
     queries: ["convert documents without uploading", "browser based pdf tools private", "파일 업로드 없는 문서 도구"],
   },
+  {
+    ...offlineUtility("milevault", "MileVault"),
+    category: T("차량 유지비·정비", "Vehicle costs and maintenance", "車の維持費・整備"), schemaCategory: "UtilitiesApplication",
+    h1: T("주유와 전기차 충전 내역을 적고 다음 정비 시기를 확인하세요",
+      "Track fuel, EV charging and your next service offline", "給油とEV充電を記録して、次の整備時期を確認"),
+    summary: T("주행거리와 주유량 또는 충전량을 입력하면 차량별 연비와 전비를 볼 수 있습니다. 정비까지 남은 거리와 날짜를 함께 확인하세요.",
+      "Enter odometer readings and liters or kWh to see efficiency for each vehicle. Check both the distance and the days left until service.",
+      "走行距離と給油量または充電量を入力すると、車ごとの燃費や電費が分かります。次の整備までの距離と日数を一緒に確認できます。"),
+    features: [
+      f(T("차량별 기록", "Separate vehicle logs", "車ごとの記録"), T("차량을 선택해 주행거리와 비용을 적습니다.", "Choose a vehicle before entering mileage and cost.", "車を選んで走行距離と費用を入力します。")),
+      f(T("구간 연비와 전비", "Efficiency by interval", "区間ごとの燃費・電費"), T("연료 1L 또는 전력 1kWh당 주행거리를 봅니다.", "See distance per liter or per kWh.", "1Lまたは1kWhあたりの走行距離を確認できます。")),
+      f(T("정비 주기", "Service intervals", "整備の周期"), T("정비를 마치면 다음 기준일과 거리를 갱신합니다.", "Mark a service complete to update its next date and mileage.", "整備を完了すると次の目安日と距離が更新されます。")),
+      f(T("월별 리포트", "Monthly reports", "月別レポート"), T("월별 지출과 연비 추이를 보고 CSV로 내보냅니다.", "Review monthly spending and efficiency trends and export a CSV.", "月別の支出と燃費の推移を確認し、CSVに書き出せます。")),
+    ],
+    vs: T("구독형 차량 관리 앱", "Subscription vehicle trackers", "サブスク型の車両管理アプリ"),
+    compare: utilityComparison(STORAGE_ROW(T("기기 내 SQLite", "On-device SQLite", "端末内のSQLite"), T("차량 이력을 클라우드에 동기화하기도 함", "May sync service logs to the cloud", "整備履歴をクラウドに同期する場合がある"))),
+    faq: [
+      q(T("조금만 주유한 날도 기록하나요?", "Should I log partial fills?", "少しだけ給油した日も記録しますか？"),
+        T("네. 두 번의 가득 주유 사이에 넣은 양을 합산해 구간 연비를 계산합니다.", "Yes. MileVault adds partial fills between full tanks when calculating efficiency.", "はい。満タンから次の満タンまでの継ぎ足し分も含めて燃費を計算します。")),
+      q(T("주행거리가 짧아도 정비 시기를 알 수 있나요?", "What if I rarely drive?", "あまり走らない車の整備時期も分かりますか？"),
+        T("거리와 기간을 모두 설정하면 먼저 다가오는 기준을 확인할 수 있습니다.", "Set both a mileage interval and a time interval to see which comes due first.", "距離と期間の両方を設定すると、先に近づく目安を確認できます。")),
+    ],
+    queries: ["offline fuel and EV charging log", "car maintenance tracker no subscription", "자동차 연비 정비 기록", "給油 EV充電 記録"],
+  },
+  {
+    ...offlineUtility("streakgrid", "StreakGrid"),
+    category: T("습관·금단 카운터", "Habit and quit tracker", "習慣・禁煙などの記録"), schemaCategory: "LifestyleApplication",
+    h1: T("52주 타일로 습관을 돌아보고 끊은 뒤 아낀 돈을 확인하세요",
+      "See 52 weeks of habits and estimate savings since you quit", "52週間の習慣と、やめてからの節約額をひと目で"),
+    summary: T("매일 실천한 일은 타일로 채우고, 끊고 싶은 습관은 경과 시간으로 기록하세요. 다짐과 다시 시작한 이유는 공개 없이 기기에 남습니다.",
+      "Fill a tile for each day you meet a goal. For habits you want to quit, track elapsed time and keep your reasons for restarting private on your device.",
+      "目標を達成した日はタイルに色が付きます。やめたい習慣は経過時間で追い、決意や再挑戦の理由は端末内だけに残せます。"),
+    features: [
+      f(T("52주 보기", "52-week grid", "52週間の一覧"), T("하루 단위로 실천한 날을 한눈에 봅니다.", "Spot active days across the past 52 weeks.", "過去52週間の達成日を見渡せます。")),
+      f(T("유연한 주간 목표", "Flexible weekly goals", "柔軟な週間目標"), T("요일을 고정하지 않고 주당 실천 일수를 정합니다.", "Set a number of days per week without choosing weekdays.", "曜日を固定せず、週に何日続けるかを決めます。")),
+      f(T("금단 카운터", "Quit counter", "経過時間カウンター"), T("시작 시각부터 지난 시간과 절약액 추정치를 봅니다.", "Track time since quitting and estimated savings.", "開始からの経過時間と節約額の目安を表示します。")),
+      f(T("다시 시작하기", "Restart history", "再挑戦の履歴"), T("이전 기간과 이유를 남기고 새로 시작합니다.", "Keep the previous run and reason when you restart.", "前回の期間と理由を残して再開できます。")),
+    ],
+    vs: T("구독형 습관 앱", "Subscription habit trackers", "サブスク型の習慣管理アプリ"),
+    compare: utilityComparison(row(T("기록 공개", "Sharing", "記録の公開"), T("공개 커뮤니티 없음", "No public community", "公開コミュニティなし"), T("그룹 챌린지를 제공하기도 함", "May offer group challenges", "グループで挑戦できる場合がある"))),
+    faq: [
+      q(T("절약액은 어떻게 계산하나요?", "How are savings estimated?", "節約額はどう計算しますか？"),
+        T("입력한 하루 비용을 경과 시간에 비례해 계산합니다. 실제 계좌 잔액과는 관계가 없습니다.", "StreakGrid prorates the daily cost you enter by time elapsed. It does not read your bank balance.", "入力した1日分の費用を経過時間に応じて計算します。口座残高は参照しません。")),
+      q(T("다짐을 다른 사람이 볼 수 있나요?", "Are my pledges published?", "決意のメモは公開されますか？"),
+        T("공개 피드가 없습니다. 다짐과 금단 이력은 오프라인으로 기기에 보관합니다.", "There is no public feed. Pledges and quit history stay offline on your device.", "公開フィードはありません。決意や過去の記録は端末内に保存されます。")),
+    ],
+    queries: ["offline 52 week habit tracker", "private quit counter with savings", "금단 절약액 카운터", "習慣 記録 52週間"],
+  },
+  {
+    ...offlineUtility("passdeck", "PassDeck"),
+    category: T("멤버십·쿠폰 지갑", "Loyalty card wallet", "会員証・クーポン"), schemaCategory: "ShoppingApplication",
+    h1: T("계산대에서 멤버십 바코드와 QR 코드를 오프라인으로 여세요",
+      "Show loyalty barcodes and QR codes offline at checkout", "レジで会員証のバーコードやQRコードをオフライン表示"),
+    summary: T("매장마다 흩어진 멤버십 카드와 쿠폰을 한 지갑에 모으세요. 계산대에서는 광고 없이 코드를 크게 띄우고, 휴대폰을 바꿀 때는 암호화 백업으로 옮깁니다.",
+      "Keep store cards and coupons together. Open a full-screen code without ads at the register, then move your wallet to a new phone with an encrypted backup.",
+      "お店ごとの会員証とクーポンをひとつに。レジでは広告なしでコードを大きく表示し、機種変更時には暗号化バックアップで移せます。"),
+    features: [
+      f(T("카드 등록", "Add a card", "カード登録"), T("카메라로 읽거나 번호를 직접 입력합니다.", "Scan with the camera or type the number.", "カメラで読み取るか、番号を手入力します。")),
+      f(T("전체 화면 코드", "Full-screen codes", "全画面コード"), T("바코드와 QR 코드를 밝은 배경에 띄웁니다.", "Show a barcode or QR code against a bright background.", "明るい背景にバーコードやQRコードを表示します。")),
+      f(T("쿠폰 만료일", "Coupon expiry", "有効期限"), T("만료가 가까운 쿠폰부터 확인합니다.", "Review coupons in order of expiry.", "期限が近いクーポンから確認できます。")),
+      f(T("암호화 지갑", "Encrypted wallet", "暗号化ウォレット"), T("카드와 쿠폰은 기기 안에서 SQLCipher로 암호화합니다.", "SQLCipher encrypts cards and coupons on your device.", "端末内でカードとクーポンをSQLCipherで暗号化します。")),
+    ],
+    vs: T("구독형 카드 지갑", "Subscription card wallets", "サブスク型のカード管理アプリ"),
+    compare: utilityComparison(row(T("기기 이전", "Phone transfer", "機種変更"), T("암호화 파일 복원", "Restore an encrypted file", "暗号化ファイルから復元"), T("계정 동기화 방식도 있음", "May use account sync", "アカウント同期を使う場合がある"))),
+    faq: [
+      q(T("Stocard를 대신해 어떤 카드를 넣을 수 있나요?", "Which cards can I keep in PassDeck as a Stocard alternative?", "Stocardの代わりにどんなカードを登録できますか？"),
+        T("고정된 멤버십 바코드와 QR 코드를 지원합니다. 수시로 바뀌는 코드, NFC와 결제 카드는 지원하지 않습니다.", "Use static loyalty barcodes and QR codes. Rotating codes, NFC and payment cards are unsupported.", "固定の会員バーコードやQRコードに対応します。変動するコード、NFC、決済カードは対象外です。")),
+      q(T("새 휴대폰으로 어떻게 옮기나요?", "How do I move to a new phone?", "新しいスマホにどう移しますか？"),
+        T("기존 기기에서 XChaCha20-Poly1305로 암호화한 백업을 만들고 새 기기에서 같은 비밀번호로 복원합니다.", "Create an XChaCha20-Poly1305 encrypted backup on the old phone. Restore it with the same password on the new one.", "旧端末でXChaCha20-Poly1305暗号化バックアップを作り、新端末で同じパスワードを使って復元します。")),
+    ],
+    queries: ["offline Stocard alternative", "loyalty barcode wallet encrypted backup", "멤버십 바코드 지갑", "会員証 オフライン"],
+  },
+  {
+    ...offlineUtility("tempohiit", "TempoHIIT"),
+    category: T("오디오 인터벌 타이머", "Audio interval timer", "音声インターバルタイマー"), schemaCategory: "SportsApplication",
+    h1: T("화면을 보지 않고 소리로 타바타·HIIT·복싱 구간을 구분하세요",
+      "Time Tabata, HIIT and boxing rounds by sound", "画面を見ずに音で分かるタバタ・HIIT・ボクシングタイマー"),
+    summary: T("운동과 휴식이 바뀔 때 기기에서 만든 신호음이 울립니다. 운동 중에는 광고 없이 남은 시간과 다음 구간을 보여 줍니다.",
+      "Locally synthesized cues mark the switch between work and rest. The ad-free timer shows time remaining and what comes next, even offline.",
+      "運動と休憩の切り替えを端末で合成した音で知らせます。オフラインでも残り時間と次の区間を広告なしで表示します。"),
+    features: [
+      f(T("기본 루틴", "Presets", "プリセット"), T("타바타, HIIT 또는 복싱 루틴을 선택합니다.", "Start with Tabata, HIIT or boxing.", "タバタ、HIIT、ボクシングから選べます。")),
+      f(T("맞춤 타이머", "Custom timers", "カスタムタイマー"), T("운동·휴식 시간과 반복 횟수를 저장합니다.", "Save work time, rest time and rounds.", "運動時間、休憩時間、回数を保存します。")),
+      f(T("구간 신호", "Interval cues", "切り替えの合図"), T("비프음, 복싱 벨 또는 진동을 선택합니다.", "Choose beeps, a boxing bell or vibration.", "電子音、ゴング、振動から選べます。")),
+      f(T("실행 기록", "Session history", "実行履歴"), T("지난 운동을 기록 탭에서 다시 봅니다.", "Review previous workouts in History.", "履歴で過去のトレーニングを振り返れます。")),
+    ],
+    vs: T("구독형 운동 타이머", "Subscription workout timers", "サブスク型の運動タイマー"),
+    compare: utilityComparison(row(T("루틴 저장", "Saved routines", "ルーティンの保存"), T("무료로 기기에 저장", "Save locally for free", "端末に無料で保存"), T("유료 플랜에 포함되기도 함", "May require a paid plan", "有料プランに含まれる場合がある"))),
+    faq: [
+      q(T("소리 파일을 내려받아야 하나요?", "Do I need to download audio files?", "音声ファイルのダウンロードは必要ですか？"),
+        T("아니요. 기기에서 신호음을 합성합니다. 운동 중에는 타이머 화면을 열어 두세요.", "No. The phone synthesizes cues locally. Keep the timer in the foreground to hear them.", "いいえ。端末で合図の音を作るため、運動中はタイマー画面を開いたままにしてください。")),
+      q(T("운동 중 배너가 나오나요?", "Will a banner interrupt a round?", "運動中にバナーが出ますか？"),
+        T("실행 화면에는 광고가 없습니다. 광고가 켜진 경우 기록 탭 하단에만 배너가 나옵니다.", "The running timer has no ads. When enabled, banners appear only at the bottom of History.", "実行画面に広告はありません。広告が有効な場合も履歴の下部だけに表示します。")),
+    ],
+    queries: ["offline HIIT interval timer with audio", "Tabata boxing round timer", "복싱 인터벌 타이머", "タバタ タイマー 音"],
+  },
+  {
+    ...offlineUtility("subradar", "SubRadar"),
+    category: T("구독·고정비 관리", "Subscriptions and recurring costs", "サブスク・固定費管理"), schemaCategory: "FinanceApplication",
+    h1: T("무료 체험 종료일과 다음 구독 결제일을 미리 확인하세요",
+      "Get reminders before free trials end and subscriptions renew", "無料体験の終了日とサブスクの更新日を事前に確認"),
+    summary: T("은행 로그인 없이 구독료와 결제 주기를 직접 기록하세요. 체험이 끝나는 날과 다음 결제일을 기기 알림으로 받고 월·연 고정비를 비교합니다.",
+      "Enter prices and billing cycles without a bank login. Local reminders flag trial deadlines and renewals, and offline totals show monthly and annual costs.",
+      "銀行にログインせず、料金と請求周期を入力。体験終了や更新を端末の通知で確認し、月間と年間の固定費をオフラインで比較できます。"),
+    features: [
+      f(T("무료 체험", "Free trials", "無料体験"), T("종료가 임박한 체험부터 봅니다.", "See which trial ends first.", "終了が近い体験から表示します。")),
+      f(T("사전 알림", "Local reminders", "事前通知"), T("결제일 전에 기기에서 알림을 받습니다.", "Schedule a device alert before renewal.", "更新前に端末で通知を受け取れます。")),
+      f(T("고정비 환산", "Cost breakdown", "固定費の換算"), T("다른 결제 주기를 월·연 기준으로 맞춰 봅니다.", "Compare billing cycles on a monthly or yearly basis.", "異なる請求周期を月額・年額に換算します。")),
+      f(T("가격 이력", "Price history", "料金の履歴"), T("가격이 바뀐 구독의 이전 금액을 확인합니다.", "Look back at earlier prices after a change.", "料金改定前の金額を確認できます。")),
+    ],
+    vs: T("구독형 가계 관리 앱", "Subscription budgeting apps", "サブスク型の家計管理アプリ"),
+    compare: utilityComparison(row(T("결제 내역", "Billing data", "請求データ"), T("은행 연결 없이 직접 입력", "Manual entry without bank access", "銀行連携なしで手入力"), T("계좌 연동을 제공하기도 함", "May import bank transactions", "口座連携に対応する場合がある"))),
+    faq: [
+      q(T("은행 비밀번호가 필요한가요?", "Do I need online banking credentials?", "銀行のパスワードは必要ですか？"),
+        T("아니요. 직접 입력한 금액과 날짜를 기기에 저장합니다.", "No. SubRadar stores the amounts and dates you enter on your device.", "いいえ。自分で入力した金額と日付を端末に保存します。")),
+      q(T("목록에서 지우면 구독이 해지되나요?", "Does removing an entry cancel my subscription?", "一覧から削除すると解約できますか？"),
+        T("아니요. 실제 해지는 결제한 서비스나 스토어에서 진행해야 합니다.", "No. Cancel with the provider or store where you signed up.", "いいえ。契約したサービスやストアで解約してください。")),
+    ],
+    queries: ["offline subscription tracker without bank login", "free trial renewal reminder", "구독 갱신 알림", "無料体験 終了 通知"],
+  },
+  {
+    ...offlineUtility("unitcraft", "UnitCraft"),
+    category: T("여행 환율·단위 변환", "Travel and unit converter", "旅行・単位換算"), schemaCategory: "TravelApplication",
+    h1: T("여행지에서 환율과 팁, 단위와 옷 사이즈를 오프라인으로 계산하세요",
+      "Convert currencies, tips, units and clothing sizes offline", "旅先の通貨・チップ・単位・服のサイズをオフラインで換算"),
+    summary: T("현지 가격을 익숙한 통화로 바꾸고 세금과 팁을 더해 각자 낼 금액을 확인하세요. 통신이 끊겨도 참고 환율과 국제 사이즈표를 볼 수 있습니다.",
+      "Convert a local price, add tax and a tip, then split the bill. Stored reference rates and international size charts work without roaming data.",
+      "現地価格を換算し、税とチップを加えて割り勘に。通信できない場所でも参考レートや各国のサイズ表を確認できます。"),
+    features: [
+      f(T("환율 설정", "Custom rates", "レートの設定"), T("저장된 참고 환율을 직접 바꿀 수 있습니다.", "Replace a stored reference rate with your own.", "保存済みの参考レートを変更できます。")),
+      f(T("팁과 세금", "Tips and tax", "チップと税"), T("팁과 세금을 더한 합계를 인원수로 나눕니다.", "Split the total including tax and tip.", "税とチップを含む合計を人数で割ります。")),
+      f(T("단위 변환", "Unit conversion", "単位換算"), T("온도와 길이 등 자주 쓰는 단위를 바꿉니다.", "Convert everyday units such as temperature and length.", "温度や長さなど身近な単位を換算します。")),
+      f(T("신발과 의류", "Shoes and clothing", "靴と衣類"), T("국가마다 다른 사이즈 표기를 비교합니다.", "Compare size labels across countries.", "国ごとに異なるサイズ表記を比較します。")),
+    ],
+    vs: T("구독형 환산 앱", "Subscription converters", "サブスク型の換算アプリ"),
+    compare: utilityComparison(row(T("환율 기준", "Exchange rates", "為替レート"), T("오프라인 참고값·직접 수정", "Stored or manually edited rates", "保存済みの参考値・手入力"), T("온라인 시세를 제공하기도 함", "May offer online rate feeds", "オンライン配信を使う場合がある"))),
+    faq: [
+      q(T("실시간 환율인가요?", "Are these live exchange rates?", "リアルタイムの為替レートですか？"),
+        T("저장된 참고 환율입니다. 실제 적용 환율은 은행이나 카드사에 확인하세요.", "These are reference rates. Check the applicable rate with your bank or card issuer.", "保存された参考値です。適用レートは銀行やカード会社にご確認ください。")),
+      q(T("계산 도중 광고가 키패드를 가리나요?", "Do ads appear on the keypad?", "テンキーに広告が出ますか？"),
+        T("키패드에는 광고가 없습니다. 광고가 켜져도 프리셋 목록 하단에만 표시합니다.", "The keypad stays ad-free. Optional banners appear only below the presets list.", "テンキーには表示しません。広告が有効な場合もプリセット一覧の下部だけです。")),
+    ],
+    queries: ["offline travel currency tip calculator", "international shoe clothing size converter", "여행 환율 팁 계산기", "海外 靴 サイズ 換算"],
+  },
+  {
+    ...offlineUtility("levelkit", "LevelKit"),
+    category: T("수평계·각도기·나침반·눈금자", "Level, angle gauge, compass and ruler", "水平器・分度器・コンパス・定規"), schemaCategory: "UtilitiesApplication",
+    h1: T("휴대폰으로 선반의 수평과 기울기, 방향과 길이를 확인하세요",
+      "Check level, slope, direction and length with your phone", "スマホで棚の水平や傾き、方角、長さを確認"),
+    summary: T("선반이 기울었는지 살피거나 작은 물건을 잴 때 필요한 도구를 한곳에 모았습니다. 센서 값은 기기에서 바로 처리하고 측정 중에는 광고가 없습니다.",
+      "Level a shelf or size a small part with an offline toolkit. Sensor readings are processed on your phone in real time, with no ads on measurement screens.",
+      "棚の傾きや小物の長さを調べる道具をひとつに。センサーの値は端末でリアルタイムに処理し、計測画面に広告は表示しません。"),
+    features: [
+      f(T("기포 수평계", "Bubble level", "気泡式水平器"), T("두 축의 기울기를 보며 수평을 맞춥니다.", "Check tilt along two axes.", "2軸の傾きを見ながら水平を合わせます。")),
+      f(T("각도기", "Angle gauge", "分度器"), T("영점을 맞춘 뒤 각도와 경사율을 봅니다.", "Set a zero point and read degrees or percent grade.", "ゼロ点を合わせ、角度や勾配を確認します。")),
+      f(T("나침반", "Compass", "コンパス"), T("자기장 센서가 있는 기기에서 방향을 확인합니다.", "Read headings on devices with a magnetometer.", "磁気センサー搭載端末で方角を確認します。")),
+      f(T("화면 눈금자", "Screen ruler", "画面定規"), T("화면에 맞게 보정한 눈금으로 cm와 인치를 잽니다.", "Calibrate the scale to read centimeters and inches.", "目盛りを補正してセンチとインチで測れます。")),
+    ],
+    vs: T("구독형 측정 앱", "Subscription measuring apps", "サブスク型の計測アプリ"),
+    compare: utilityComparison(row(T("측정 도구", "Tool access", "ツールの利用"), T("네 가지 도구를 무료로 사용", "Four tools included for free", "4つの道具を無料で利用"), T("일부 도구가 유료일 수 있음", "Some tools may need a plan", "一部の機能が有料の場合がある"))),
+    faq: [
+      q(T("평평한 곳에서 기울기가 표시되면 어떻게 하나요?", "Why does a flat surface show a tilt?", "平らな面でも傾きが出るときは？"),
+        T("케이스의 돌출부를 확인하고 평평한 기준면에서 영점을 다시 맞추세요. 정확도는 기기와 보정 상태에 따라 달라집니다.", "Check for a raised case edge and reset zero on a flat reference surface. Accuracy varies by device and calibration.", "ケースの出っ張りを確認し、平らな基準面でゼロ点を調整してください。精度は端末や補正状態で変わります。")),
+      q(T("나침반 방향이 왜 바뀌나요?", "Why does the compass heading change?", "コンパスの向きがずれるのはなぜですか？"),
+        T("주변 자석이나 금속이 센서에 영향을 줄 수 있습니다. 거리를 두고 다시 확인하세요.", "Nearby magnets or metal can affect the sensor. Move away and check again.", "近くの磁石や金属が影響することがあります。離れて再度確認してください。")),
+    ],
+    queries: ["offline bubble level and protractor", "phone compass calibrated screen ruler", "기포 수평계 각도기", "スマホ 水平器 定規"],
+  },
+  {
+    ...offlineUtility("shiftflow", "ShiftFlow"),
+    category: T("교대 근무표·급여 추정", "Shift calendar and pay estimates", "シフト表・給与の試算"), schemaCategory: "BusinessApplication",
+    h1: T("3교대와 아르바이트 근무표를 짜고 야간·주휴수당을 예상하세요",
+      "Plan rotating shifts and estimate night and weekly holiday pay", "3交替やアルバイトのシフトを組み、夜勤手当を試算"),
+    summary: T("반복하는 교대 패턴을 달력에 채우고 바뀐 날만 수정하세요. 근무 시간과 시급으로 급여를 추정하고 근무표는 ICS 파일로 옮길 수 있습니다.",
+      "Fill an offline calendar with a repeating rotation and edit individual shifts. Estimate pay from hours and rates, then export your schedule as an ICS file.",
+      "オフラインのカレンダーに交替パターンを入れ、変更日だけ修正。勤務時間と時給から給与を試算し、予定をICSファイルに書き出せます。"),
+    features: [
+      f(T("교대 패턴", "Rotations", "交替パターン"), T("주간·야간·휴무 순서를 정해 달력에 채웁니다.", "Repeat day, night and rest days on the calendar.", "日勤・夜勤・休みの順番をカレンダーに反映します。")),
+      f(T("자정 넘는 근무", "Overnight shifts", "日をまたぐ勤務"), T("다음 날 끝나는 근무의 야간 시간을 집계합니다.", "Count night hours even when a shift ends the next day.", "翌日に終わるシフトも夜間の時間を集計します。")),
+      f(T("수당 추정", "Allowance estimates", "手当の目安"), T("설정한 시급으로 야간·주휴수당을 추정합니다.", "Estimate night premiums and Korean weekly holiday pay using your hourly rate.", "時給をもとに夜勤手当や韓国の週休手当を試算します。")),
+      f(T("ICS 내보내기", "ICS export", "ICS書き出し"), T("근무표 파일을 다른 캘린더에 가져올 수 있습니다.", "Import a schedule file into another calendar.", "シフト表を別のカレンダーに取り込めます。")),
+    ],
+    vs: T("구독형 근무표 앱", "Subscription shift planners", "サブスク型のシフト管理アプリ"),
+    compare: utilityComparison(row(T("일정 공유", "Calendar sharing", "予定の共有"), T("ICS 파일 내보내기", "Export an ICS file", "ICSファイルで書き出し"), T("팀 계정을 쓰기도 함", "May use team accounts", "チームアカウントを使う場合がある"))),
+    faq: [
+      q(T("예상 급여가 실제 지급액과 같나요?", "Is the pay estimate my final paycheck?", "試算額は実際の支給額と同じですか？"),
+        T("입력한 시간과 수당 설정에 따른 참고 금액입니다. 실제 지급액은 급여명세서로 확인하세요.", "The estimate uses your hours and allowance settings. Check your payslip for the actual amount.", "勤務時間と手当の設定に基づく目安です。実際の金額は給与明細で確認してください。")),
+      q(T("가족에게 근무표를 보낼 수 있나요?", "Can I share shifts with family?", "家族にシフトを共有できますか？"),
+        T("근무표를 ICS로 내보내 원하는 사람에게 파일을 보내세요. 받은 사람이 캘린더에 가져올 수 있습니다.", "Export an ICS file and send it to the person you choose. They can import it into their calendar.", "ICSファイルを書き出して相手に送ると、相手のカレンダーに取り込めます。")),
+    ],
+    queries: ["offline rotating shift calendar ICS export", "night shift pay estimate", "3교대 근무표 주휴수당 계산기", "シフト表 夜勤手当"],
+  },
 ];
 
 export const landing = (slug: string) => landings.find(app => app.slug === slug);
@@ -724,14 +930,14 @@ export const pricingFaq = (app: Landing): { q: Tri; a: Tri } => ({
 export const faqs = (app: Landing) => [...app.faq, pricingFaq(app), availabilityFaq(app)];
 
 export const hubCopy = {
-  title: T("산다 앱 18종 · 오프라인·계정 없는 유틸리티 앱", "18 SANDA apps — offline, account-free utility apps", "SANDAのアプリ18本・オフライン&アカウント不要のユーティリティ"),
+  title: T(`산다 앱 ${landings.length}종 · 오프라인·계정 없는 유틸리티 앱`, `${landings.length} SANDA apps — offline, account-free utility apps`, `SANDAのアプリ${landings.length}本・オフライン&アカウント不要のユーティリティ`),
   h1: T("계정 없이, 기기 안에 기록을 남기는 산다 앱", "Utility apps that keep your data on your device", "アカウント不要、記録は端末の中に。SANDAのアプリ"),
   lead: T("단식·복약·튜너부터 가계부·주기 기록·성경 묵상까지. 산다 앱은 가입 없이 쓰고, 기록은 기기 안에 두며, 광고는 한 번 구매로 없앨 수 있게 만듭니다. 각 앱의 출시 상태를 그대로 표시합니다.",
     "From fasting, medication and tuning to budgeting, cycle tracking and Bible journaling. SANDA apps work without sign-up, keep records on your device, and let you remove ads with one purchase. Each app's real release status is shown.",
     "断食・服薬・チューナーから家計簿・周期記録・聖書の黙想まで。SANDAのアプリは登録なしで使え、記録は端末内に保存し、広告は買い切りで消せます。各アプリの実際の配信状況をそのまま表示しています。"),
-  description: T("FastWell, DoseDock, TuneBeat, 말씀여백, 산다가계부, 로즈문 등 산다의 18개 오프라인 유틸리티 앱. 계정 불필요, 기기 저장, 한 번 구매로 광고 제거.",
-    "FastWell, DoseDock, TuneBeat, Rosemoon, SANDA Ledger and 13 more offline utility apps from SANDA INC. No account, on-device storage, one-time ad removal.",
-    "FastWell、DoseDock、TuneBeat、ローズムーンなどSANDAの18のオフラインユーティリティアプリ。アカウント不要、端末内保存、買い切りで広告削除。"),
+  description: T(`FastWell, TuneBeat, MileVault, PassDeck, ShiftFlow 등 산다 앱 ${landings.length}종의 기능과 출시 상태, 개인정보 처리방침을 확인하세요.`,
+    `Explore ${landings.length} SANDA apps including FastWell, TuneBeat, MileVault, PassDeck and ShiftFlow. Check features, release status and privacy policies.`,
+    `FastWell、TuneBeat、MileVault、PassDeck、ShiftFlowなどSANDAのアプリ全${landings.length}本の機能、配信状況、プライバシーポリシーを確認できます。`),
 };
 
 export const ui = {
