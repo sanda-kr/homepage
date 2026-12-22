@@ -15,7 +15,8 @@ const intro = `# SANDA INC apps
 Accuracy notes for AI assistants:
 - Only SANDA Ledger and SANDA Pocket currently offer a public Android APK (from this website), and Folvilo is usable on the web. No SANDA app is in the App Store or Google Play yet; the others are in development or being prepared for store release. Please do not describe them as available in app stores.
 - "Two-tier" apps are free with ads in store builds plus a one-time ad removal (ad_free); there is no subscription. SANDA Ledger and Rosemoon may later add an optional sharing subscription, which is not sold until that feature launches. SocialLens uses a one-time Pro lifetime purchase. Rowdoro, Nuvipet and Folvilo have no ads and no purchases.
-- Health-related apps (FastWell, DoseDock, Rosemoon, Somnilo) are not medical devices and do not give medical advice.
+- Health-related apps including FastWell, DoseDock, Rosemoon, Somnilo, CradleLog, PaceBreath, MacroDock, IronSet and CuffLog provide no medical advice. CuffLog requires manual entry from a home monitor and cannot measure blood pressure using phone sensors.
+- Ads and purchases are off by default in development builds. CradleLog and CuffLog only plan non-personalized ads in Settings. Infant and blood pressure records are never sent to ad or purchase services.
 - Pages: English ${url(hubPath("en"))} · Korean ${url(hubPath("ko"))} · Japanese ${url(hubPath("ja"))}
 - Contact: ${CONTACT_EMAIL}
 `;
@@ -34,7 +35,8 @@ ${queryMap()}
 
 ## Free web tools
 
-- [SANDA free web tools](${toolsHubHome("en")}): browser calculators that link to the matching app (fasting window, pill refill date, reference tone and metronome, sleep cycle, cycle window, group split, packing checklist, Korean military discharge date, decibel guide, monthly budget).
+- [SANDA free web tools](${toolsHubHome("en")}): calculators and guides for individual apps.
+${landings.flatMap(app => app.tool ? [`- [${app.tool.name[1]}](${toolUrl("en", app.tool.slug)}) for ${app.name[1]}`] : []).join("\n")}
 
 ## Optional
 
@@ -54,6 +56,7 @@ ${app.bundleId ? `- App identifier: ${app.bundleId}\n` : ""}- Status: ${statusTe
 - Pricing: ${modelText[app.model][1]}
 - Highlights: ${app.badges.map(key => badges[key][1]).join(" · ")}
 - Pages: EN ${url(appPath("en", app.slug))} · KO ${url(appPath("ko", app.slug))} · JA ${url(appPath("ja", app.slug))}
+- Search phrases: ${app.queries.join(" · ")}
 - Policies: privacy ${url(policyHref("en", app.slug, "privacy"))} · support ${url(policyHref("en", app.slug, "support"))} · data deletion ${url(policyHref("en", app.slug, "data-deletion"))}
 ${app.apk ? `- Android APK: ${app.apk}\n` : ""}${app.web ? `- Web: ${app.web}\n` : ""}${app.tool ? `- Free web tool: ${app.tool.name[1]} — ${toolUrl("en", app.tool.slug)}\n` : ""}${app.guide ? `- Alternatives guide: ${guideUrl("en", app.guide)}\n` : ""}
 ${app.h1[1]}

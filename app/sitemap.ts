@@ -16,15 +16,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...landings.flatMap(({ slug }) => langs.map(lang => ({ url: absoluteUrl(appPath(lang, slug)), changeFrequency: "weekly" as const, priority: 0.8,
       alternates: { languages: alternates(l => appPath(l, slug)) } }))),
   ];
-  const listed = new Set(landingPages.map(page => page.url));
-  const policyPages = [...new Set(["/support/", ...[...mobileApps, ...policyApps].flatMap(({slug})=>["","terms/","privacy/"].map(t=>"/apps/"+slug+"/"+t)),
-    ...policies.flatMap(({slug}) => policyKinds.flatMap(kind => [policyHref("ko",slug,kind), policyHref("en",slug,kind)]))])]
-    .map(path => absoluteUrl(path)).filter(url => !listed.has(url))
+  const policyPages: MetadataRoute.Sitemap = policies.flatMap(({ slug }) => policyKinds.flatMap(kind => {
+    const languages = {
+      ko: absoluteUrl(policyHref("ko", slug, kind)),
+      en: absoluteUrl(policyHref("en", slug, kind)),
+    };
+    return Object.values(languages).map(url => ({
+      url, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages },
+    }));
+  }));
+  // Some legacy Korean app and privacy routes now have localized equivalents above.
+  const listed = new Set([...landingPages, ...policyPages].map(page => page.url));
+  const legacyPaths = [...mobileApps, ...policyApps].flatMap(({ slug }) =>
+    ["", "terms/", "privacy/"].map(section => "/apps/" + slug + "/" + section));
+  const legacyPages = [...new Set(["/support/", ...legacyPaths])].map(path => absoluteUrl(path))
+    .filter(url => !listed.has(url))
     .map(url => ({ url, changeFrequency: "monthly" as const, priority: 0.7 }));
   return [
     { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1 },
     ...landingPages,
     ...policyPages,
+    ...legacyPages,
     { url: absoluteUrl("/about/"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/business/"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/contact/"), changeFrequency: "monthly", priority: 0.7 },
