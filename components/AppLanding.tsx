@@ -1,10 +1,12 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { absoluteUrl, CONTACT_EMAIL } from "@/lib/site";
+import { absoluteUrl, assetPath, CONTACT_EMAIL } from "@/lib/site";
 import { isPolicy, policyHref } from "@/lib/app-policy-registry";
 import {
   alternates, appPath, badges, faqs, guideUrl, hubCopy, hubPath, landing, landings, langLabel, langName, langs, li, ogLocale,
@@ -44,6 +46,54 @@ export function appLandingMetadata(lang: Lang, slug: string): Metadata {
     alternates: { canonical: url, languages: alternates(l => appPath(l, slug)) },
     openGraph: { title: title + " | SANDA INC", description, url, locale: ogLocale[lang], type: "website", images: [OG_IMAGE] },
   };
+}
+
+
+/** v2.0 store visuals in public/apps-art/store/<slug>/ (hero-ko|en|ja, feature-ko|en, fg-ko|en). DiskSweep is a wide macOS frame. */
+const STORE_DIR = "apps-art/store/";
+const wideApps = new Set(["disksweep"]);
+const storeFile = (slug: string, name: string) =>
+  existsSync(join(process.cwd(), "public", STORE_DIR, slug, name)) ? STORE_DIR + slug + "/" + name : null;
+function storeShots(slug: string, lang: Lang) {
+  const hero = storeFile(slug, "hero-" + lang + ".webp") ?? storeFile(slug, "hero-en.webp");
+  const featureLang = lang === "ja" ? "en" : lang;
+  const feature = storeFile(slug, "feature-" + featureLang + ".webp") ?? storeFile(slug, "feature-en.webp");
+  return { hero, feature, wide: wideApps.has(slug), featureFallback: lang === "ja" && !!feature };
+}
+function storeThumb(slug: string, lang: Lang) {
+  const wide = wideApps.has(slug);
+  const src = wide ? storeFile(slug, "hero-" + lang + ".webp") ?? storeFile(slug, "hero-en.webp")
+    : storeFile(slug, "fg-" + (lang === "ko" ? "ko" : "en") + ".webp");
+  if (src) return { src, width: wide ? 960 : 1024, height: wide ? 600 : 500, shot: false };
+  // Apps without store art (Rowdoro, Nuvipet, Folvilo) fall back to their showcase screen, cropped from the top.
+  const shot = existsSync(join(process.cwd(), "public", "apps-art/showcase", slug + ".webp")) ? "apps-art/showcase/" + slug + ".webp" : null;
+  return shot ? { src: shot, width: 590, height: 1280, shot: true } : null;
+}
+
+function StoreGallery({ app, lang }: { app: Landing; lang: Lang }) {
+  const { hero, feature, wide, featureFallback } = storeShots(app.slug, lang);
+  const shots = [
+    hero && { src: hero, label: tr(ui.shotHero, lang), lang },
+    feature && { src: feature, label: tr(ui.shotFeature, lang), lang: featureFallback ? "en" : lang },
+  ].filter((shot): shot is { src: string; label: string; lang: Lang } => !!shot);
+  if (!shots.length) return null;
+  const name = tr(app.name, lang);
+  const [w, h] = wide ? [960, 600] : [640, 1387];
+  return <section className={"landing-gallery" + (wide ? " landing-gallery-wide" : "")} aria-labelledby="landing-preview">
+    <h2 id="landing-preview">{tr(ui.preview, lang)}</h2>
+    <ul className="landing-shots">
+      {shots.map((shot, index) => <li key={shot.src}>
+        <figure>
+          <a href={assetPath(shot.src)} aria-label={name + " " + shot.label + " · " + tr(ui.enlarge, lang)}>
+            <img src={assetPath(shot.src)} width={w} height={h} lang={shot.lang}
+              alt={name + " — " + shot.label} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+          </a>
+          <figcaption>{shot.label}</figcaption>
+        </figure>
+      </li>)}
+    </ul>
+    <p className="landing-note">{tr(ui.previewNote, lang)}{featureFallback && " " + tr(ui.previewNoteJa, lang)}</p>
+  </section>;
 }
 
 function LanguageSwitch({ lang, pathFor }: { lang: Lang; pathFor: (l: Lang) => string }) {
@@ -151,6 +201,8 @@ export function AppLandingPage({ lang, slug, children }: { lang: Lang; slug: str
       {store && app.badges.includes("offline") && <p className="landing-note">{tr(ui.offlineNote, lang)}</p>}
     </header>
 
+    <StoreGallery app={app} lang={lang} />
+
     <section className="landing-cta" aria-labelledby="landing-get">
       <div>
         <h2 id="landing-get">{tr(ui.get, lang)}</h2>
@@ -228,7 +280,13 @@ export function AppHubPage({ lang, children }: { lang: Lang; children?: ReactNod
       <p><a className="landing-button landing-button-quiet" href={toolsHubHome(lang)} rel="noopener">{tr(ui.toolsHub, lang)} <ArrowUpRight size={16} aria-hidden="true" /></a></p>
     </header>
     <ul className="landing-cards">
-      {landings.map(app => <li key={app.slug} className="landing-card">
+      {landings.map((app, index) => {
+        const thumb = storeThumb(app.slug, lang);
+        return <li key={app.slug} className="landing-card">
+        {thumb && <Link href={appPath(lang, app.slug)} className={"landing-card-art" + (thumb.shot ? " landing-card-art-shot" : "")} tabIndex={-1} aria-hidden="true">
+          <img src={assetPath(thumb.src)} width={thumb.width} height={thumb.height} alt=""
+            loading={index < 6 ? "eager" : "lazy"} decoding="async" />
+        </Link>}
         <p className="landing-eyebrow">{app.category[i]}</p>
         <h2><Link href={appPath(lang, app.slug)}>{app.name[i]}</Link></h2>
         <p>{app.summary[i]}</p>
@@ -239,7 +297,8 @@ export function AppHubPage({ lang, children }: { lang: Lang; children?: ReactNod
           <Link href={policyHref(pl, app.slug, "support")}>{tr(ui.support, lang)}</Link>
           {app.tool && <a href={toolUrl(lang, app.tool.slug)} rel="noopener">{app.tool.name[i]}</a>}
         </p>
-      </li>)}
+      </li>;
+      })}
     </ul>
     {children}
   </section>;
