@@ -35,6 +35,7 @@ export const bannerSlots = {
   cleanday: "settings-footer-banner",
   moodpulse: "settings-footer-banner",
   wealthdeck: "reports-footer-banner",
+  keythock: "settings-footer-banner",
 };
 
 /** macOS desktop apps: no ads, no ad SDK, one-time license planned. */
@@ -73,6 +74,7 @@ export const bannerScreens = {
   cleanday: ["설정 화면", "Settings", "設定"],
   moodpulse: ["설정 화면", "Settings", "設定"],
   wealthdeck: ["플랜(리밸런싱·FIRE) 화면", "the Plan (rebalancing and FIRE) screen", "プラン(リバランス・FIRE)"],
+  keythock: ["앱의 설정 화면", "the host app’s Setup screen", "アプリの設定"],
 };
 
 export const satelliteTools = {
@@ -101,6 +103,7 @@ export const satelliteTools = {
   cleanday: "quit-savings",
   moodpulse: "mood-checkin",
   wealthdeck: "fire-calculator",
+  keythock: "mechanical-keyboard-tester",
 };
 
 export const appSlugs = [
