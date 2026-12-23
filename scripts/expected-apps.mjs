@@ -31,6 +31,10 @@ export const bannerSlots = {
   cleanswipe: "summary-footer-banner",
   linkguard: "checklist-footer-banner",
   framelab: "presets-footer-banner",
+  vaultotp: "settings-footer-banner",
+  cleanday: "settings-footer-banner",
+  moodpulse: "settings-footer-banner",
+  wealthdeck: "reports-footer-banner",
 };
 
 /** macOS desktop apps: no ads, no ad SDK, one-time license planned. */
@@ -65,6 +69,10 @@ export const bannerScreens = {
   cleanswipe: ["요약 화면", "the Overview", "概要"],
   linkguard: ["보안 체크리스트", "the Security checklist", "セキュリティチェック"],
   framelab: ["감도 화면", "the Aim screen", "感度"],
+  vaultotp: ["설정 화면", "Settings", "設定"],
+  cleanday: ["설정 화면", "Settings", "設定"],
+  moodpulse: ["설정 화면", "Settings", "設定"],
+  wealthdeck: ["플랜(리밸런싱·FIRE) 화면", "the Plan (rebalancing and FIRE) screen", "プラン(リバランス・FIRE)"],
 };
 
 export const satelliteTools = {
@@ -89,6 +97,10 @@ export const satelliteTools = {
   bakescale: "bakers-percentage-recipe-scaler",
   linkguard: "url-phishing-tracker-cleaner",
   framelab: "game-edpi-cm360-converter",
+  vaultotp: "totp-tester",
+  cleanday: "quit-savings",
+  moodpulse: "mood-checkin",
+  wealthdeck: "fire-calculator",
 };
 
 export const appSlugs = [
