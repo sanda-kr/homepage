@@ -45,6 +45,8 @@ export type Landing = {
   queries: string[];
   /** Defaults to iOS and Android (or Web for web apps). */
   os?: string;
+  /** Localized labels for apps with additional preview screens. */
+  gallery?: { hero: Tri; feature: Tri; extra?: { file: string; label: Tri }; note: Tri };
 };
 
 export const TOOLS_HUB = "https://sanda-kr.github.io/sanda-tools-hub/";
@@ -1671,6 +1673,59 @@ export const landings: readonly Landing[] = [
     ],
     tool: { slug: "fire-calculator", name: T("FIRE 계산기", "FIRE calculator", "FIRE計算機") },
     queries: ["offline net worth tracker no bank login", "FIRE calculator 4% rule app multi currency", "순자산 관리 앱 계좌 연동 없이", "純資産 管理 アプリ 口座連携なし"],
+  },
+  {
+    ...offlineUtility("keythock", "KeyThock"),
+    name: T("KeyThock (키톡 기계식 키보드)", "KeyThock", "KeyThock"),
+    category: T("기계식 ASMR 키보드·상용구", "Mechanical ASMR keyboard & snippets", "メカニカルASMRキーボード・定型文"),
+    schemaCategory: "UtilitiesApplication",
+    badges: ["onDevice", "noAccount", "npa", "oneTime"],
+    h1: T("익숙한 한글 자판에 좋아하는 타건음을 입혀 보세요",
+      "Give your phone keyboard the sound and feel of a mechanical switch",
+      "いつもの配列で、好みの打鍵音と振動を楽しむ"),
+    summary: T("스튜디오에서 같은 문장을 여러 스위치로 쳐 보고 키캡을 골라 보세요. iOS와 Android에서 오프라인으로 입력하고 자주 쓰는 답장을 한 번에 넣을 수 있습니다. 키보드와 타건 스튜디오에는 항상 광고가 없습니다.",
+      "Try the same sentence on different switches in Studio, then choose your keycaps. Type offline and insert saved replies with one tap on iOS and Android. The keyboard and typing studio always stay ad-free.",
+      "スタジオで同じ文を打ち比べ、スイッチとキーキャップを選べます。iOSとAndroidでオフライン入力に対応し、よく使う返信はワンタップで挿入できます。キーボードと打鍵スタジオには広告が出ません。"),
+    gallery: {
+      hero: T("타건 스튜디오", "Typing studio", "打鍵スタジオ"),
+      feature: T("키캡 공방", "Keycap workshop", "キーキャップ工房"),
+      extra: { file: "snippets", label: T("상용구와 카오모지", "Snippets and kaomoji", "定型文と顔文字") },
+      note: T("개발 중인 앱의 브라우저 미리보기입니다. 이미지를 누르면 크게 볼 수 있습니다.", "Browser previews of the app in development. Select a screen to enlarge it.", "開発中のアプリのブラウザ表示です。画像をタップすると拡大できます。"),
+    },
+    features: [
+      f(T("직접 합성한 타건음 8종", "Eight original switch sounds", "独自に合成した8種類の打鍵音"),
+        T("크림축, 청축, 갈축, 적축, 흑축, 무접점 45g, 타자기, 크리스탈 마블마다 진동이 다릅니다. 타자기는 Enter를 누르면 종이 울립니다.",
+          "Each synthesized sound has its own haptic pattern. Choose Creamy Thock, Crisp Blue, Tactile Brown, Silent Red, Heavy Black, Electro-Cap 45g, Vintage Typewriter with an Enter bell, or Crystal Glass.",
+          "クリーミー、クリスプ青、タクタイル茶、サイレント赤、ヘビー黒、静電容量45g、タイプライター、クリスタルで振動が変わります。タイプライターではEnterでベルが鳴ります。")),
+      f(T("한글 자판 5종과 영어·일본어", "Eight offline layouts", "オフラインで使える8配列"),
+        T("두벌식, 천지인, 천지인+, 나랏글, 단모음, 영어 QWERTY, 일본어 로마자와 12키 가나까지 8종을 지원합니다.",
+          "Use Korean 두벌식, 천지인, 천지인+, 나랏글 or 단모음, English QWERTY, or Japanese Romaji or 12-key kana.",
+          "日本語はローマ字と12キーかな、英語はQWERTY、韓国語は두벌식・천지인・천지인+・나랏글・단모음に対応します。")),
+      f(T("나만의 키캡 공방", "Custom keycap workshop", "キーキャップ工房"),
+        T("테마 8종에서 고르거나 입체 키캡의 색, 높이, 모서리 깊이를 조절해 세로와 가로로 미리 봅니다.",
+          "Pick one of eight themes or tune the colors, height and bevel of the 3D vector keycaps. Preview your design in portrait and landscape.",
+          "8つのテーマから選ぶか、立体キーの色、高さ、縁の深さを調整して、縦向きと横向きで確認できます。")),
+      f(T("한 번에 넣는 상용구와 카오모지", "One-tap snippets and kaomoji", "定型文と顔文字をワンタップで"),
+        T("도구 모음에서 상용구를 누르면 {date}, {time}, {weekday}가 현재 날짜, 시각, 요일로 바뀝니다. 최대 40개 폴더에 정리하고 JSON으로 백업·복원하세요.",
+          "Tap a saved reply to fill in {date}, {time} and {weekday} as you type. Organize snippets in up to 40 folders and back up or restore them with JSON.",
+          "定型文を押すと{date}・{time}・{weekday}にその時点の日付・時刻・曜日が入ります。最大40フォルダで整理し、JSONでバックアップと復元ができます。")),
+    ],
+    vs: T("클라우드 동기화 구독형 키보드", "Subscription keyboards with cloud sync", "クラウド同期型のサブスクキーボード"),
+    compare: utilityComparison(row(T("상용구 이동", "Moving snippets", "定型文の移行"),
+      T("JSON 파일로 직접 이동", "Manual JSON backup and restore", "JSONファイルで手動移行"),
+      T("서버를 통해 동기화", "Sync through a server", "サーバー経由で同期"))),
+    faq: [
+      q(T("iOS에서 전체 접근을 꼭 켜야 하나요?", "Do I need Full Access on iOS?", "iOSのフルアクセスは必要ですか？"),
+        T("아니요. 전체 접근을 꺼도 자판 8종, 테마, 상용구와 기본 키 클릭음을 쓸 수 있습니다. 켜면 기기 안에서 스위치별 WAV 타건음과 Taptic 진동이 추가됩니다.",
+          "No. With Full Access off, you can type with all eight layouts, themes, snippets and the system key click. Turning it on adds local switch WAV sounds and switch-specific Taptic feedback.",
+          "いいえ。フルアクセスがオフでも全8配列、テーマ、定型文と標準のキークリック音が使えます。オンにすると端末内でスイッチごとのWAV音とTapticの振動が加わります。")),
+      q(T("키 입력을 서버로 보내나요?", "Does the keyboard send keystrokes to a server?", "キー入力はサーバーに送られますか？"),
+        T("iOS와 Android 키보드에는 네트워크 코드가 없어 입력 내용을 서버로 보내지 않습니다. iOS 전체 접근을 켜도 같습니다.",
+          "Neither the iOS nor the Android keyboard contains networking code. They never send keystrokes to a server, even with Full Access on in iOS.",
+          "iOSとAndroidのキーボードに通信コードはなく、キー入力をサーバーに送りません。iOSでフルアクセスをオンにしても同じです。")),
+    ],
+    tool: { slug: "mechanical-keyboard-tester", name: T("기계식 키보드 테스트", "Mechanical keyboard tester", "メカニカルキーボードテスター") },
+    queries: ["offline mechanical keyboard ASMR", "Korean keyboard with one-tap snippets", "천지인 무접점 타건음 키보드", "打鍵音 キーボード 定型文"],
   },
 ];
 

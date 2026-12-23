@@ -49,21 +49,21 @@ export function appLandingMetadata(lang: Lang, slug: string): Metadata {
 }
 
 
-/** v2.0 store visuals in public/apps-art/store/<slug>/ (hero-ko|en|ja, feature-ko|en, fg-ko|en). DiskSweep is a wide macOS frame. */
+/** Localized store visuals in public/apps-art/store/<slug>/. DiskSweep is a wide macOS frame. */
 const STORE_DIR = "apps-art/store/";
 const wideApps = new Set(["disksweep"]);
 const storeFile = (slug: string, name: string) =>
   existsSync(join(process.cwd(), "public", STORE_DIR, slug, name)) ? STORE_DIR + slug + "/" + name : null;
 function storeShots(slug: string, lang: Lang) {
   const hero = storeFile(slug, "hero-" + lang + ".webp") ?? storeFile(slug, "hero-en.webp");
-  const featureLang = lang === "ja" ? "en" : lang;
-  const feature = storeFile(slug, "feature-" + featureLang + ".webp") ?? storeFile(slug, "feature-en.webp");
-  return { hero, feature, wide: wideApps.has(slug), featureFallback: lang === "ja" && !!feature };
+  const localFeature = storeFile(slug, "feature-" + lang + ".webp");
+  const feature = localFeature ?? storeFile(slug, "feature-en.webp");
+  return { hero, feature, wide: wideApps.has(slug), featureFallback: lang === "ja" && !localFeature && !!feature };
 }
 function storeThumb(slug: string, lang: Lang) {
   const wide = wideApps.has(slug);
   const src = wide ? storeFile(slug, "hero-" + lang + ".webp") ?? storeFile(slug, "hero-en.webp")
-    : storeFile(slug, "fg-" + (lang === "ko" ? "ko" : "en") + ".webp");
+    : storeFile(slug, "fg-" + lang + ".webp") ?? storeFile(slug, "fg-en.webp");
   if (src) return { src, width: wide ? 960 : 1024, height: wide ? 600 : 500, shot: false };
   // Apps without store art (Rowdoro, Nuvipet, Folvilo) fall back to their showcase screen, cropped from the top.
   const shot = existsSync(join(process.cwd(), "public", "apps-art/showcase", slug + ".webp")) ? "apps-art/showcase/" + slug + ".webp" : null;
@@ -72,16 +72,19 @@ function storeThumb(slug: string, lang: Lang) {
 
 function StoreGallery({ app, lang }: { app: Landing; lang: Lang }) {
   const { hero, feature, wide, featureFallback } = storeShots(app.slug, lang);
+  const extra = app.gallery?.extra;
+  const extraSrc = extra && storeFile(app.slug, extra.file + "-" + lang + ".webp");
   const shots = [
-    hero && { src: hero, label: tr(ui.shotHero, lang), lang },
-    feature && { src: feature, label: tr(ui.shotFeature, lang), lang: featureFallback ? "en" : lang },
+    hero && { src: hero, label: tr(app.gallery?.hero ?? ui.shotHero, lang), lang },
+    feature && { src: feature, label: tr(app.gallery?.feature ?? ui.shotFeature, lang), lang: featureFallback ? "en" : lang },
+    extra && extraSrc && { src: extraSrc, label: tr(extra.label, lang), lang },
   ].filter((shot): shot is { src: string; label: string; lang: Lang } => !!shot);
   if (!shots.length) return null;
   const name = tr(app.name, lang);
   const [w, h] = wide ? [960, 600] : [640, 1387];
   return <section className={"landing-gallery" + (wide ? " landing-gallery-wide" : "")} aria-labelledby="landing-preview">
     <h2 id="landing-preview">{tr(ui.preview, lang)}</h2>
-    <ul className="landing-shots">
+    <ul className={shots.length === 3 ? "landing-shots landing-shots-three" : "landing-shots"}>
       {shots.map((shot, index) => <li key={shot.src}>
         <figure>
           <a href={assetPath(shot.src)} aria-label={name + " " + shot.label + " · " + tr(ui.enlarge, lang)}>
@@ -92,7 +95,7 @@ function StoreGallery({ app, lang }: { app: Landing; lang: Lang }) {
         </figure>
       </li>)}
     </ul>
-    <p className="landing-note">{tr(ui.previewNote, lang)}{featureFallback && " " + tr(ui.previewNoteJa, lang)}</p>
+    <p className="landing-note">{tr(app.gallery?.note ?? ui.previewNote, lang)}{featureFallback && " " + tr(ui.previewNoteJa, lang)}</p>
   </section>;
 }
 

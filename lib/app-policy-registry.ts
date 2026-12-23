@@ -47,7 +47,7 @@ const UNINSTALL: Bi = [
 
 /** Offline utilities share the same store identifiers and one optional footer banner. */
 function utilityPolicy(app: {
-  slug: string; name: string; category: Bi; records: Bi; data: Bi; children?: Bi; permissions: Bi;
+  slug: string; name: string; koName?: string; category: Bi; records: Bi; data: Bi; children?: Bi; permissions: Bi;
   placement: string; screen: Bi | NonNullable<PolicyEntry["bannerScreen"]>; protectedScreen?: Bi; support: Bi; deletion: Bi;
 }): PolicyEntry {
   const { slug, name, screen, placement, protectedScreen } = app;
@@ -57,7 +57,7 @@ function utilityPolicy(app: {
     `If ads are enabled in the store version, the only planned placement is a non-personalized banner at the bottom of ${screen[1]} (${placement}).${protectedScreen ? " No ads appear on " + protectedScreen[1] + "." : ""}`,
   ];
   return {
-    slug, name: [name, name], category: app.category,
+    slug, name: [app.koName ?? name, name], category: app.category,
     bannerScreen: screen.length === 3 ? screen : undefined,
     data: [app.data, NO_ACCOUNT], children: app.children,
     permissions: [app.permissions],
@@ -917,6 +917,20 @@ export const policies: readonly PolicyEntry[] = [
       "Check each item’s currency and the exchange rates you entered if totals look wrong. Real returns and taxes can differ from the simulation. Never send account numbers or financial login details to support."],
     deletion: ["자산·부채와 스냅샷을 개별 삭제할 수 있습니다. 앱 저장공간을 지우면 모든 자산 기록과 설정이 삭제됩니다. 실제 금융 계좌에는 영향을 주지 않습니다.",
       "Delete assets, debts and snapshots individually. Clear app storage to erase all records and settings. Your actual financial accounts are unaffected."],
+  }),
+  utilityPolicy({
+    slug: "keythock", name: "KeyThock", koName: "KeyThock (키톡 기계식 키보드)", category: ["기계식 키보드·상용구", "Mechanical keyboard and snippets"],
+    records: ["입력 내용·상용구·키 입력 통계·설정", "typed text, snippets, typing statistics and settings"],
+    data: ["자판, 스위치, 테마, 진동 설정과 폴더, 상용구, 카오모지를 기기에 저장합니다. 앱은 설정과 상용구 최대 40개(고정 항목 우선), 카오모지 최대 40개를 기기 안에서 키보드와 공유합니다. 직접 내보낸 JSON 백업에는 상용구 원문과 설정이 담기므로 보관하거나 공유할 곳을 신중하게 선택하세요.",
+      "Layouts, switches, themes, haptic settings, folders, snippets and kaomoji are stored on your device. The app shares settings, up to 40 snippets (pinned first) and up to 40 kaomoji locally with the keyboard. JSON backups include your snippets in plain text and your settings. Choose where to save or share them carefully."],
+    permissions: ["iOS와 Android 키보드에는 네트워크 코드가 없으며 키 입력을 서버로 보내지 않습니다. iOS에서 전체 접근을 꺼도 자판 8종, 테마, 상용구, 기본 키 클릭음을 쓸 수 있습니다. 전체 접근을 켜면 기기 안에서 스위치별 WAV 타건음과 Taptic 진동을 사용합니다. 이때도 키보드는 통신하지 않습니다. 입력한 글은 사용 중인 앱에 전달되며 해당 앱의 정책이 적용됩니다.",
+      "The iOS and Android keyboards contain no networking code and never send keystrokes to a server. With Full Access off on iOS, typing, all eight layouts, themes, snippets and the system key click work. Turning it on enables local switch WAV sounds and switch-specific Taptic feedback. The keyboard still makes no network requests. Text goes to the app you type in, which handles it under its own policy."],
+    placement: "settings-footer-banner", screen: ["앱의 설정 화면", "the host app’s Setup screen", "アプリの設定"],
+    protectedScreen: ["키보드 확장과 타건 스튜디오·키캡 공방·상용구 화면", "the keyboard extension or the Studio, Workshop or Snippets screens"],
+    support: ["기기 설정에서 KeyThock 키보드를 추가한 뒤 입력창에서 선택하세요. iOS에서 기본 클릭음만 들린다면 스위치 음량과 전체 접근 설정을 확인하세요. 전체 접근은 선택 사항입니다. 원하는 상용구가 보이지 않으면 고정한 뒤 키보드를 다시 여세요. 문의에 입력 내용이나 JSON 백업을 첨부하지 마세요.",
+      "Enable KeyThock in your device’s keyboard settings and select it in a text field. If you hear only the system click on iOS, check switch volume and the optional Full Access setting. Pin a missing snippet and reopen the keyboard. Keep typed text and JSON backups out of support requests."],
+    deletion: ["상용구 화면에서 저장한 문구를 개별 삭제한 뒤 키보드를 다시 열어 변경을 확인하세요. 다른 앱에 이미 입력한 글은 해당 앱에서, JSON 백업은 파일을 저장한 곳에서 삭제하세요.",
+      "Delete individual entries in Snippets and reopen the keyboard to check the change. Delete text you inserted in other apps within those apps. Remove JSON backups from the locations where you saved them."],
   }),
   {
     slug: "disksweep", name: ["DiskSweep", "DiskSweep"], category: ["macOS 디스크 정리", "macOS disk cleanup"],

@@ -9,8 +9,8 @@ const out = (path) => new URL("../out/" + path, import.meta.url);
 const html = (path) => readFile(out(path.replace(/\/?$/, "/") + "index.html"), "utf8");
 const text = (data) => data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
 
-assert.equal(slugs.length, 54);
-assert.equal(new Set(slugs).size, 54);
+assert.equal(slugs.length, 55);
+assert.equal(new Set(slugs).size, 55);
 const utilities = Object.keys(bannerSlots);
 const storeApps = ["sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo", "hushmark", "packready", "moimsettle",
   "hakgisallim", "sociallens", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat", ...utilities];
@@ -35,9 +35,12 @@ const protectedScreens = {
   cleanday: ["오늘·충동 진정·마일스톤·일지 화면", "the Today, urge pause, Milestones or Journal screens"],
   moodpulse: ["체크인·인사이트·달력 화면", "the check-in, Insights or calendar screens"],
   wealthdeck: ["자산 입력·순자산 대시보드 화면", "asset entry or the net worth dashboard"],
+  keythock: ["키보드 확장과 타건 스튜디오·키캡 공방·상용구 화면", "the keyboard extension or the Studio, Workshop or Snippets screens"],
 };
 // Honest-scope statements each new app must keep in its privacy policy (ko, en).
 const honesty = {
+  keythock: [["키 입력을 서버로 보내지 않습니다", "전체 접근을 꺼도 자판 8종", "스위치별 WAV 타건음과 Taptic 진동"],
+    ["never send keystrokes to a server", "With Full Access off", "local switch WAV sounds and switch-specific Taptic feedback"]],
   achemap: [["의학적 진단이나 처방을 제공하지 않습니다"], ["does not provide medical diagnosis"]],
   debtsnow: [["은행이나 카드사 계정에 로그인하거나 연결하지 않습니다", "전문 재무 자문이 아닙니다"], ["never logs in to or connects with bank or card accounts", "not professional financial advice"]],
   cleanswipe: [["클라우드나 회사 서버로 업로드하지 않습니다", "RAM 정리, 배터리 최적화, 바이러스 검사 기능은 없습니다", "‘최근 삭제된 항목’(휴지통)"], ["never uploaded to the cloud", "There is no RAM cleaning, battery boosting or virus scanning", "Recently Deleted album (trash)"]],
@@ -54,6 +57,7 @@ const legacy = ["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", 
   "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"];
 
 let count = 0;
+let termsCount = 0;
 for (const s of slugs) for (const k of policyKindsFor(s)) for (const prefix of ["", "en/"]) {
   const where = prefix + "apps/" + s + "/" + k;
   const data = await html(where);
@@ -69,6 +73,7 @@ for (const s of slugs) for (const k of policyKindsFor(s)) for (const prefix of [
     assert(data.includes('href="' + basePath + "/" + own + '/"'), "Missing policy navigation " + own + " on " + where);
   }
   if (k === "terms") {
+    termsCount++;
     const required = prefix
       ? ["Terms of Use", "free offline", "non-consumable", "Connect is not yet on sale", "monthly", "yearly",
         "automatically renews", "14-day free trial", "first 3 months", "cannot be combined", "paid billing starts",
@@ -181,6 +186,16 @@ for (const [code, pre] of Object.entries(langs)) {
     assert(faq.mainEntity.length === 4, "FAQPage needs 4 questions: " + where);
     assert.equal(app.inLanguage, code);
     assert.equal(faq.inLanguage, code);
+    if (s === "keythock") {
+      const art = basePath + "/apps-art/store/keythock/";
+      assert(hub.includes('src="' + art + "fg-" + code + '.webp"'), "Missing hub card: " + where);
+      for (const shot of code === "ko" ? ["hero", "feature", "snippets"] : ["hero", "feature"]) {
+        assert(data.includes('src="' + art + shot + "-" + code + '.webp"'), "Missing localized " + shot + ": " + where);
+      }
+      const access = { ko: "전체 접근", en: "Full Access", ja: "フルアクセス" };
+      assert(faq.mainEntity.some(q => q.acceptedAnswer.text.includes(access[code]) && q.acceptedAnswer.text.includes("Taptic")), "Missing Full Access explanation: " + where);
+      for (const token of ["{date}", "{time}", "{weekday}"]) assert(text(data).includes(token), "Missing snippet token: " + where);
+    }
     if (utilities.includes(s)) {
       if (bannerScreens[s]) {
         const [ko, en, ja] = bannerScreens[s];
@@ -268,4 +283,6 @@ for (const bot of ["GPTBot", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Goo
 }
 assert(robots.includes("Sitemap: " + site + "sitemap.xml"), "robots.txt must link the sitemap");
 
-console.log(count + " bilingual policy routes for " + slugs.length + " apps, " + legacy.length * 2 + " Korean terms/privacy routes, " + landingCount + " KO/EN/JA landing pages with JSON-LD and hreflang, 3 hubs, llms.txt, sitemap and robots checked.");
+assert.equal(termsCount, 4);
+assert.equal(count - termsCount, slugs.length * 6);
+console.log((count - termsCount) + " bilingual policy routes + " + termsCount + " terms for " + slugs.length + " apps, " + legacy.length * 2 + " Korean terms/privacy routes, " + landingCount + " KO/EN/JA landing pages with JSON-LD and hreflang, 3 hubs, llms.txt, sitemap and robots checked.");
