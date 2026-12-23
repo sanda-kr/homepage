@@ -9,8 +9,8 @@ const out = (path) => new URL("../out/" + path, import.meta.url);
 const html = (path) => readFile(out(path.replace(/\/?$/, "/") + "index.html"), "utf8");
 const text = (data) => data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
 
-assert.equal(slugs.length, 50);
-assert.equal(new Set(slugs).size, 50);
+assert.equal(slugs.length, 54);
+assert.equal(new Set(slugs).size, 54);
 const utilities = Object.keys(bannerSlots);
 const storeApps = ["sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo", "hushmark", "packready", "moimsettle",
   "hakgisallim", "sociallens", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat", ...utilities];
@@ -31,6 +31,10 @@ const protectedScreens = {
   cleanswipe: ["스와이프 정리 화면", "the swipe review screen"],
   linkguard: ["URL·QR 검사 화면", "the URL and QR check screens"],
   framelab: ["벤치마크·반응속도 측정 화면", "benchmark and reaction test screens"],
+  vaultotp: ["인증 코드 금고 화면", "the code vault"],
+  cleanday: ["오늘·충동 진정·마일스톤·일지 화면", "the Today, urge pause, Milestones or Journal screens"],
+  moodpulse: ["체크인·인사이트·달력 화면", "the check-in, Insights or calendar screens"],
+  wealthdeck: ["자산 입력·순자산 대시보드 화면", "asset entry or the net worth dashboard"],
 };
 // Honest-scope statements each new app must keep in its privacy policy (ko, en).
 const honesty = {
@@ -39,6 +43,10 @@ const honesty = {
   cleanswipe: [["클라우드나 회사 서버로 업로드하지 않습니다", "RAM 정리, 배터리 최적화, 바이러스 검사 기능은 없습니다", "‘최근 삭제된 항목’(휴지통)"], ["never uploaded to the cloud", "There is no RAM cleaning, battery boosting or virus scanning", "Recently Deleted album (trash)"]],
   linkguard: [["외부 서버로 보내지 않으며", "모바일 파일 백신이나 악성코드 검사기가 아니며"], ["never sent to an external server", "not an antivirus or malware file scanner"]],
   framelab: [["다른 게임의 FPS를 높이거나 RAM·CPU를 조정하지 않습니다"], ["does not boost FPS in other games or tune RAM or CPU"]],
+  vaultotp: [["서버로 전송하지 않으며 클라우드 백업이나 동기화가 없습니다", "암호화 백업 파일과 암호구는 사용자가 직접 보관하며"], ["never sent to a server, and there is no cloud backup or sync", "You keep the encrypted backup file and its passphrase yourself"]],
+  cleanday: [["의학적 진단이나 중독 치료를 대체하지 않는 개인 자기관리 기록 도구입니다", "비개인화 광고 전용"], ["does not replace medical diagnosis or addiction treatment", "non-personalized ads only"]],
+  moodpulse: [["의학적·심리적 진단이나 치료를 제공하지 않습니다", "인과관계가 아닌 개인 기록 통계입니다", "비개인화 광고 전용"], ["does not provide medical or psychological diagnosis or treatment", "personal statistics, not cause and effect", "non-personalized ads only"]],
+  wealthdeck: [["은행·증권사 계정에 로그인하거나 연결하지 않습니다", "전문 재무·투자 자문이 아닙니다"], ["never logs in to or connects with bank or brokerage accounts", "not professional financial or investment advice"]],
   disksweep: [["외부로 전송하지 않으며", "광고가 없고 광고·분석·오류 수집 SDK를 포함하지 않습니다", "Dry-Run", "macOS 휴지통으로만", "영구 삭제 기능은 없습니다", "아직 판매하지 않으며"],
     ["never transmitted", "no ads and includes no advertising, analytics or crash-reporting SDK", "dry run by default", "only moved to the macOS Trash", "There is no permanent delete", "not on sale yet"]],
 };
