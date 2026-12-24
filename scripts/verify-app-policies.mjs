@@ -9,8 +9,9 @@ const out = (path) => new URL("../out/" + path, import.meta.url);
 const html = (path) => readFile(out(path.replace(/\/?$/, "/") + "index.html"), "utf8");
 const text = (data) => data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
 
-assert.equal(slugs.length, 55);
-assert.equal(new Set(slugs).size, 55);
+assert.equal(slugs.length, 58);
+assert.equal(new Set(slugs).size, 58);
+const galleryExtras = { keythock: "snippets", cueprompt: "editor", sunarc: "places", tapecut: "library" };
 const utilities = Object.keys(bannerSlots);
 const storeApps = ["sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo", "hushmark", "packready", "moimsettle",
   "hakgisallim", "sociallens", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat", ...utilities];
@@ -36,9 +37,15 @@ const protectedScreens = {
   moodpulse: ["체크인·인사이트·달력 화면", "the check-in, Insights or calendar screens"],
   wealthdeck: ["자산 입력·순자산 대시보드 화면", "asset entry or the net worth dashboard"],
   keythock: ["키보드 확장과 타건 스튜디오·키캡 공방·상용구 화면", "the keyboard extension or the Studio, Workshop or Snippets screens"],
+  cueprompt: ["프롬프터·대본 목록·편집 화면", "the Prompter, Scripts or Editor screens"],
+  sunarc: ["오늘·그림자·장소 화면", "the Today, Shadow or Places screens"],
+  tapecut: ["녹음·보관함·편집 화면", "the Record, Library or Trim screens"],
 };
 // Honest-scope statements each new app must keep in its privacy policy (ko, en).
 const honesty = {
+  cueprompt: [["카메라와 마이크를 사용하지 않습니다", "평문으로"], ["uses no camera or microphone", "in plain text"]],
+  sunarc: [["위치 권한을 요청하지 않습니다", "좌표·UTC 시차"], ["requests no location permission", "coordinates, UTC offsets"]],
+  tapecut: [["마이크 권한", "음성은 포함되지 않습니다", "휴지통의 음성"], ["microphone access", "exclude audio", "Audio in Trash"]],
   keythock: [["키 입력을 서버로 보내지 않습니다", "전체 접근을 꺼도 자판 8종", "스위치별 WAV 타건음과 Taptic 진동"],
     ["never send keystrokes to a server", "With Full Access off", "local switch WAV sounds and switch-specific Taptic feedback"]],
   achemap: [["의학적 진단이나 처방을 제공하지 않습니다"], ["does not provide medical diagnosis"]],
@@ -186,12 +193,18 @@ for (const [code, pre] of Object.entries(langs)) {
     assert(faq.mainEntity.length === 4, "FAQPage needs 4 questions: " + where);
     assert.equal(app.inLanguage, code);
     assert.equal(faq.inLanguage, code);
-    if (s === "keythock") {
-      const art = basePath + "/apps-art/store/keythock/";
+    if (galleryExtras[s]) {
+      const art = basePath + "/apps-art/store/" + s + "/";
       assert(hub.includes('src="' + art + "fg-" + code + '.webp"'), "Missing hub card: " + where);
-      for (const shot of code === "ko" ? ["hero", "feature", "snippets"] : ["hero", "feature"]) {
-        assert(data.includes('src="' + art + shot + "-" + code + '.webp"'), "Missing localized " + shot + ": " + where);
+      const fallback = code === "ja" && ["cueprompt", "tapecut"].includes(s);
+      const shots = ["hero-" + code, "feature-" + (fallback ? "en" : code)];
+      if (code === "ko") shots.push(galleryExtras[s] + "-ko");
+      for (const shot of shots) {
+        assert(data.includes('src="' + art + shot + '.webp"'), "Missing " + shot + ": " + where);
       }
+      if (fallback) assert(text(data).includes("2枚目の画像は英語版です"), "Missing language notice: " + where);
+    }
+    if (s === "keythock") {
       const access = { ko: "전체 접근", en: "Full Access", ja: "フルアクセス" };
       assert(faq.mainEntity.some(q => q.acceptedAnswer.text.includes(access[code]) && q.acceptedAnswer.text.includes("Taptic")), "Missing Full Access explanation: " + where);
       for (const token of ["{date}", "{time}", "{weekday}"]) assert(text(data).includes(token), "Missing snippet token: " + where);

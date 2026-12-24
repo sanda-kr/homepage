@@ -36,6 +36,9 @@ export const bannerSlots = {
   moodpulse: "settings-footer-banner",
   wealthdeck: "reports-footer-banner",
   keythock: "settings-footer-banner",
+  cueprompt: "settings-footer-banner",
+  sunarc: "settings-footer-banner",
+  tapecut: "settings-footer-banner",
 };
 
 /** macOS desktop apps: no ads, no ad SDK, one-time license planned. */
@@ -75,6 +78,9 @@ export const bannerScreens = {
   moodpulse: ["설정 화면", "Settings", "設定"],
   wealthdeck: ["플랜(리밸런싱·FIRE) 화면", "the Plan (rebalancing and FIRE) screen", "プラン(リバランス・FIRE)"],
   keythock: ["앱의 설정 화면", "the host app’s Setup screen", "アプリの設定"],
+  cueprompt: ["설정 화면", "Settings", "設定"],
+  sunarc: ["설정 화면", "Settings", "設定"],
+  tapecut: ["설정 화면", "Settings", "設定"],
 };
 
 export const satelliteTools = {
@@ -104,6 +110,9 @@ export const satelliteTools = {
   moodpulse: "mood-checkin",
   wealthdeck: "fire-calculator",
   keythock: "mechanical-keyboard-tester",
+  cueprompt: "teleprompter-online",
+  sunarc: "golden-hour-calculator",
+  tapecut: "audio-wav-trimmer",
 };
 
 export const appSlugs = [
