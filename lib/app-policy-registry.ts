@@ -974,6 +974,20 @@ export const policies: readonly PolicyEntry[] = [
     deletion: ["보관함에서 삭제하면 녹음이 휴지통으로 이동합니다. 휴지통의 음성은 기기에 남아 공간을 차지하며 복원할 수 있습니다. 모든 녹음을 지우려면 필요한 파일을 WAV로 내보낸 뒤 앱 데이터를 지우거나 앱을 삭제하세요. JSON만으로는 음성을 복구할 수 없습니다.",
       "Deleting a recording in Library moves it to Trash. Audio in Trash still occupies storage and can be restored. To erase all recordings, export any takes you want to keep as WAV first, then clear app data or uninstall the app. JSON alone cannot restore audio."],
   }),
+  utilityPolicy({
+    slug: "coredrill", name: "CoreDrill", koName: "코어드릴 (CoreDrill)", category: ["오프라인 땅파기·방치형 게임", "Offline arcade and idle drilling game"],
+    records: ["굴착 깊이·광석·장비·채굴대·연구·환생 기록과 설정", "depth, ores, rig levels, squads, research, prestige and preferences"],
+    data: ["굴착 깊이, 광석, 장비와 연구 단계, 양자 코어, 설정, 마지막 저장 시각을 기기에 보관합니다. 모바일 앱은 SQLite(coredrill.db)를, 웹 미리보기는 브라우저의 로컬 저장소를 사용합니다. 마지막 저장 시각으로 오프라인 굴착량을 계산합니다.",
+      "CoreDrill keeps depth, ores, rig and research levels, Quantum Cores, preferences and the last save time on your device. The mobile app uses SQLite (coredrill.db) and the web preview uses browser local storage. The game uses the last save time to calculate offline progress."],
+    permissions: ["게임 서버나 계정 없이 오프라인으로 플레이합니다. 카메라·마이크·위치 권한은 사용하지 않습니다. 설정에서 내보낸 JSON에는 진행 기록과 설정이 담깁니다. 공유할 곳은 직접 선택하며, 복원 시 교체를 확인하면 기존 진행을 덮어씁니다.",
+      "You can play offline without a game server or account. The game uses no camera, microphone or location access. JSON exports include progress and preferences. You choose where to share them. Confirming a restore replaces the current save."],
+    placement: "settings-footer-banner", screen: ["설정 화면", "Settings", "設定"],
+    protectedScreen: ["굴착·장비·광산·연구 화면", "the Dig, Rig, Mine or Lab screens"],
+    support: ["오프라인 굴착이 멈췄다면 다음 수호자와 설정의 시간 한도를 확인하세요. 광석이 적으면 화물칸에 여유가 있었는지 확인하세요. 기기를 바꾸기 전에 설정에서 ‘저장 내보내기’로 JSON을 보관하고 새 기기에서 ‘저장 복원’을 선택하세요. 구매 복원으로는 게임 진행을 되찾을 수 없습니다.",
+      "If offline digging stops, check for a guardian and review the time limit in Settings. A full Cargo Bay can reduce your haul. Before switching phones, use Export save in Settings and keep the JSON file. Use Restore save on the new phone. Restoring a purchase cannot recover game progress."],
+    deletion: ["설정에서 ‘저장 초기화’를 누르고 ‘지우기’를 선택하면 진행 기록이 지워지고 새 게임이 시작됩니다. 언어 등 환경설정은 유지됩니다. 환경설정까지 지우려면 앱 데이터를 삭제하세요. 웹 미리보기는 브라우저의 해당 사이트 데이터를 지우세요. JSON 백업은 저장한 곳에서 따로 삭제하세요.",
+      "In Settings, choose Reset save and confirm with Erase. This clears progress and starts a new run. Preferences such as language are retained. Clear app data to remove preferences too. For the web preview, clear the site’s data in your browser. Delete JSON backups wherever you stored them."],
+  }),
   {
     slug: "disksweep", name: ["DiskSweep", "DiskSweep"], category: ["macOS 디스크 정리", "macOS disk cleanup"],
     data: [

@@ -39,6 +39,7 @@ export const bannerSlots = {
   cueprompt: "settings-footer-banner",
   sunarc: "settings-footer-banner",
   tapecut: "settings-footer-banner",
+  coredrill: "settings-footer-banner",
 };
 
 /** macOS desktop apps: no ads, no ad SDK, one-time license planned. */
@@ -81,6 +82,7 @@ export const bannerScreens = {
   cueprompt: ["설정 화면", "Settings", "設定"],
   sunarc: ["설정 화면", "Settings", "設定"],
   tapecut: ["설정 화면", "Settings", "設定"],
+  coredrill: ["설정 화면", "Settings", "設定"],
 };
 
 export const satelliteTools = {
@@ -113,6 +115,7 @@ export const satelliteTools = {
   cueprompt: "teleprompter-online",
   sunarc: "golden-hour-calculator",
   tapecut: "audio-wav-trimmer",
+  coredrill: "earth-drill-simulator",
 };
 
 export const appSlugs = [
