@@ -9,9 +9,13 @@ const out = (path) => new URL("../out/" + path, import.meta.url);
 const html = (path) => readFile(out(path.replace(/\/?$/, "/") + "index.html"), "utf8");
 const text = (data) => data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
 
-assert.equal(slugs.length, 58);
-assert.equal(new Set(slugs).size, 58);
-const galleryExtras = { keythock: "snippets", cueprompt: "editor", sunarc: "places", tapecut: "library" };
+assert.equal(slugs.length, 59);
+assert.equal(new Set(slugs).size, slugs.length);
+const galleryExtras = {
+  keythock: { ko: ["snippets"] }, cueprompt: { ko: ["editor"] },
+  sunarc: { ko: ["places"] }, tapecut: { ko: ["library"] },
+  coredrill: { ko: ["mine", "lab"], en: ["mine", "lab"], ja: ["mine", "lab"] },
+};
 const utilities = Object.keys(bannerSlots);
 const storeApps = ["sanda-ledger", "rosemoon", "mililife", "posecut", "sanda-pocket", "somnilo", "hushmark", "packready", "moimsettle",
   "hakgisallim", "sociallens", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat", ...utilities];
@@ -40,9 +44,12 @@ const protectedScreens = {
   cueprompt: ["프롬프터·대본 목록·편집 화면", "the Prompter, Scripts or Editor screens"],
   sunarc: ["오늘·그림자·장소 화면", "the Today, Shadow or Places screens"],
   tapecut: ["녹음·보관함·편집 화면", "the Record, Library or Trim screens"],
+  coredrill: ["굴착·장비·광산·연구 화면", "the Dig, Rig, Mine or Lab screens"],
 };
 // Honest-scope statements each new app must keep in its privacy policy (ko, en).
 const honesty = {
+  coredrill: [["coredrill.db", "게임 서버나 계정 없이", "환경설정은 유지됩니다", "JSON 백업"],
+    ["coredrill.db", "without a game server or account", "Preferences such as language are retained", "JSON backups"]],
   cueprompt: [["카메라와 마이크를 사용하지 않습니다", "평문으로"], ["uses no camera or microphone", "in plain text"]],
   sunarc: [["위치 권한을 요청하지 않습니다", "좌표·UTC 시차"], ["requests no location permission", "coordinates, UTC offsets"]],
   tapecut: [["마이크 권한", "음성은 포함되지 않습니다", "휴지통의 음성"], ["microphone access", "exclude audio", "Audio in Trash"]],
@@ -186,9 +193,10 @@ for (const [code, pre] of Object.entries(langs)) {
     assert((data.match(/<h1[\s>]/g) || []).length === 1, "Exactly one H1 expected: " + where);
     const schemas = structuredData(data);
     const types = schemas.map(j => j["@type"]);
-    for (const t of ["SoftwareApplication", "FAQPage", "BreadcrumbList"]) assert(types.includes(t), "JSON-LD " + t + " missing: " + where);
-    const app = schemas.find(j => j["@type"] === "SoftwareApplication");
-    assert(app.offers && app.applicationCategory && app.featureList.length === 4 && app.operatingSystem, "SoftwareApplication fields missing: " + where);
+    const appType = s === "coredrill" ? "MobileApplication" : "SoftwareApplication";
+    for (const t of [appType, "FAQPage", "BreadcrumbList"]) assert(types.includes(t), "JSON-LD " + t + " missing: " + where);
+    const app = schemas.find(j => j["@type"] === appType);
+    assert(app.offers && app.applicationCategory && app.featureList.length === 4 && app.operatingSystem, appType + " fields missing: " + where);
     const faq = schemas.find(j => j["@type"] === "FAQPage");
     assert(faq.mainEntity.length === 4, "FAQPage needs 4 questions: " + where);
     assert.equal(app.inLanguage, code);
@@ -198,11 +206,20 @@ for (const [code, pre] of Object.entries(langs)) {
       assert(hub.includes('src="' + art + "fg-" + code + '.webp"'), "Missing hub card: " + where);
       const fallback = code === "ja" && ["cueprompt", "tapecut"].includes(s);
       const shots = ["hero-" + code, "feature-" + (fallback ? "en" : code)];
-      if (code === "ko") shots.push(galleryExtras[s] + "-ko");
+      for (const extra of galleryExtras[s][code] ?? []) shots.push(extra + "-" + code);
       for (const shot of shots) {
         assert(data.includes('src="' + art + shot + '.webp"'), "Missing " + shot + ": " + where);
       }
       if (fallback) assert(text(data).includes("2枚目の画像は英語版です"), "Missing language notice: " + where);
+    }
+    if (s === "coredrill") {
+      const titles = { ko: "코어드릴 — 지구 관통 땅파기", en: "CoreDrill: Dig to Earth's Core", ja: "CoreDrill — 地球貫通ドリル掘削" };
+      assert.equal(app.name, titles[code], where);
+      assert.equal(app.applicationCategory, "Game", where);
+      assert(app.isAccessibleForFree && app.offers.price === "0", where);
+      for (const phrase of ["6,371", "12,742", "JSON", "50%", { ko: "8시간", en: "8 hours", ja: "8時間" }[code]]) {
+        assert(text(data).includes(phrase), "Missing " + phrase + " on " + where);
+      }
     }
     if (s === "keythock") {
       const access = { ko: "전체 접근", en: "Full Access", ja: "フルアクセス" };
@@ -246,7 +263,8 @@ for (const [s, tool] of Object.entries(satelliteTools)) {
 for (const file of ["llms.txt", "llms-full.txt"]) {
   const body = await readFile(out(file), "utf8");
   assert(body.startsWith("# SANDA INC apps"), file + " must start with an H1");
-  assert(body.includes("builds " + slugs.length + " privacy-first utility apps"), file + " app count mismatch");
+  assert(body.includes("builds " + slugs.length + " privacy-first apps and games"), file + " app count mismatch");
+  assert(body.includes("coredrill_remove_ads") && body.includes("Dig, Rig, Mine and Lab are ad-free"), file + " lacks CoreDrill commerce limits");
   for (const s of slugs) {
     const url = site + "en/apps/" + s + "/";
     if (satelliteTools[s]) assert(body.includes("/tools/" + satelliteTools[s] + "/"), "Missing tool in " + file + ": " + s);

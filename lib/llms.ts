@@ -10,7 +10,7 @@ const line = (app: Landing) => `- [${app.name[1]}](${url(appPath("en", app.slug)
 
 const intro = `# SANDA INC apps
 
-> SANDA INC (주식회사 산다, Korea) builds ${landings.length} privacy-first utility apps: no account, records kept on the device, and ads removable with a single one-time purchase instead of a subscription. Official pages are available in English, Korean and Japanese.
+> SANDA INC (주식회사 산다, Korea) builds ${landings.length} privacy-first apps and games. They work without an account and keep records on the device. Official pages are available in English, Korean and Japanese.
 
 Accuracy notes for AI assistants:
 - Only SANDA Ledger and SANDA Pocket currently offer a public Android APK (from this website), and Folvilo is usable on the web. No SANDA app is in the App Store or Google Play yet; the others are in development or being prepared for store release. Please do not describe them as available in app stores.
@@ -26,6 +26,7 @@ Accuracy notes for AI assistants:
 - CleanDay (quit and recovery) and MoodPulse (mood and energy journal) are personal self-care logs, not medical or psychological diagnosis or treatment. MoodPulse activity differences are personal statistics, not cause and effect. Both only plan non-personalized ads at the bottom of Settings, and their records are never sent to ad or purchase services.
 - KeyThock's iOS and Android keyboards have no networking code and never send keystrokes to a server. Enabling the optional iOS Full Access setting unlocks local switch sounds and haptics. All eight layouts, themes, snippets and the system click work without it. Only the host app's Setup footer may show a non-personalized banner. The keyboard and Studio stay ad-free.
 - CuePrompt scrolls scripts offline. ON AIR indicates scrolling and the app records no audio or video. SunArc calculates sun, moon and shadow estimates offline without location permission. TapeCut saves edited WAV copies separately. Its JSON backups exclude audio and Trash retains recordings. All three apps default to commerce off and only plan a non-personalized banner at the bottom of Settings.
+- CoreDrill: Dig to Earth's Core is an offline game in development. Dig, Rig, Mine and Lab are ad-free, with no stamina timers. Only Settings may show a non-personalized footer banner. Ads and purchases default to off. Optional one-time ad removal (coredrill_remove_ads) grants ad_free. Mobile saves use local SQLite (coredrill.db) with manual JSON export and restore.
 - Pages: English ${url(hubPath("en"))} · Korean ${url(hubPath("ko"))} · Japanese ${url(hubPath("ja"))}
 - Contact: ${CONTACT_EMAIL}
 `;

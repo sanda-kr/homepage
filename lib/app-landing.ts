@@ -23,7 +23,9 @@ export type Landing = {
   slug: string;
   bundleId?: string;
   name: Tri;
+  title?: Tri;
   category: Tri;
+  schemaType?: "SoftwareApplication" | "MobileApplication";
   schemaCategory: string;
   h1: Tri;
   summary: Tri;
@@ -46,7 +48,7 @@ export type Landing = {
   /** Defaults to iOS and Android (or Web for web apps). */
   os?: string;
   /** Localized labels for apps with additional preview screens. */
-  gallery?: { hero: Tri; feature: Tri; extra?: { file: string; label: Tri }; note: Tri };
+  gallery?: { hero: Tri; feature: Tri; extras?: { file: string; label: Tri }[]; note: Tri };
 };
 
 export const TOOLS_HUB = "https://sanda-kr.github.io/sanda-tools-hub/";
@@ -1691,7 +1693,7 @@ export const landings: readonly Landing[] = [
     gallery: {
       hero: T("타건 스튜디오", "Typing studio", "打鍵スタジオ"),
       feature: T("키캡 공방", "Keycap workshop", "キーキャップ工房"),
-      extra: { file: "snippets", label: T("상용구와 카오모지", "Snippets and kaomoji", "定型文と顔文字") },
+      extras: [{ file: "snippets", label: T("상용구와 카오모지", "Snippets and kaomoji", "定型文と顔文字") }],
       note: browserPreview,
     },
     features: [
@@ -1740,7 +1742,7 @@ export const landings: readonly Landing[] = [
     gallery: {
       hero: T("시선 가이드와 연출 큐", "Eye-line guide and cues", "視線ガイドと演出キュー"),
       feature: T("대본 목록", "Script library", "台本一覧"),
-      extra: { file: "editor", label: T("대본 편집과 예상 시간", "Editor and estimated duration", "台本編集と所要時間の目安") },
+      extras: [{ file: "editor", label: T("대본 편집과 예상 시간", "Editor and estimated duration", "台本編集と所要時間の目安") }],
       note: browserPreview,
     },
     features: [
@@ -1789,7 +1791,7 @@ export const landings: readonly Landing[] = [
     gallery: {
       hero: T("하루 동안의 태양 고도", "The sun’s path over 24 hours", "24時間の太陽高度"),
       feature: T("물체 높이와 그림자 길이", "Object height and shadow length", "物体の高さと影の長さ"),
-      extra: { file: "places", label: T("장소와 촬영 계획", "Places and shoot plans", "場所と撮影計画") },
+      extras: [{ file: "places", label: T("장소와 촬영 계획", "Places and shoot plans", "場所と撮影計画") }],
       note: browserPreview,
     },
     features: [
@@ -1838,7 +1840,7 @@ export const landings: readonly Landing[] = [
     gallery: {
       hero: T("녹음 대기와 샘플 파형", "Recorder with sample waveform", "録音待機とサンプル波形"),
       feature: T("구간 편집과 반복 재생", "Trimming and loop playback", "トリミングと区間リピート"),
-      extra: { file: "library", label: T("녹음 보관함", "Recording library", "録音ライブラリ") },
+      extras: [{ file: "library", label: T("녹음 보관함", "Recording library", "録音ライブラリ") }],
       note: browserPreview,
     },
     features: [
@@ -1873,6 +1875,63 @@ export const landings: readonly Landing[] = [
     ],
     tool: { slug: "audio-wav-trimmer", name: T("WAV 오디오 자르기", "WAV audio trimmer", "WAV音声トリミング") },
     queries: ["offline voice recorder with bookmarks", "trim WAV with fades", "음성 녹음 구간 반복", "ボイスレコーダー チャプター WAV編集"],
+  },
+  {
+    ...offlineUtility("coredrill", "CoreDrill"),
+    name: T("코어드릴", "CoreDrill", "CoreDrill"),
+    title: T("코어드릴 — 지구 관통 땅파기", "CoreDrill: Dig to Earth's Core", "CoreDrill — 地球貫通ドリル掘削"),
+    category: T("오프라인 땅파기·방치형 게임", "Offline arcade and idle drilling game", "オフライン掘削・放置ゲーム"),
+    schemaType: "MobileApplication",
+    schemaCategory: "Game",
+    h1: T("지구 중심을 지나 반대편까지 파고드세요", "Drill to the far side of Earth", "地球の中心を抜けて反対側へ"),
+    summary: T("지표 0m에서 출발해 내핵을 뚫고 6,371km에 이르면 중력이 뒤집힙니다. 오버드라이브를 길게 눌러 가속하고, 과열되기 전에 냉각수를 뿌리며 12,742km 대척점까지 도전하세요.",
+      "Start at 0 m and drill through the inner core. Gravity flips at 6,371 km. Hold Overdrive for speed and vent coolant before the rig overheats on the way to the antipode at 12,742 km.",
+      "地表0mから内核を掘り抜き、6,371kmに達すると重力が反転します。オーバードライブの長押しで加速し、過熱する前に冷却しながら12,742km先の対蹠点を目指しましょう。"),
+    gallery: {
+      hero: T("마그마 리바이어선과의 전투", "Drilling through the Magma Mantle", "重力反転後の掘削"),
+      feature: T("장비 강화와 광석 변환", "Rig upgrades and ore conversion", "装備の強化と鉱石変換"),
+      extras: [
+        { file: "mine", label: T("화물칸과 채굴대", "Cargo Bay and miner squads", "貨物室と採掘隊") },
+        { file: "lab", label: T("유물 기술 연구", "Relic research in the Lab", "遺物テクノロジーの研究") },
+      ],
+      note: browserPreview,
+    },
+    features: [
+      f(T("8개 지층의 수호자", "Eight layers, eight guardians", "8つの地層とガーディアン"),
+        T("자동으로 굴착하는 동안 상자를 열고, 각 지층 끝에서 수호자를 탭해 공격하세요. 강제 광고나 스태미나 대기 없이 플레이할 수 있습니다.",
+          "Open chests as the drill advances automatically. Tap to strike the guardian at the end of each layer. Play without forced ads or stamina timers.",
+          "自動で掘り進む間に宝箱を開け、各地層の最後に現れるガーディアンをタップで攻撃。強制広告もスタミナの回復待ちもありません。")),
+      f(T("광석 20종으로 장비 강화", "Put 20 ores to work", "20種類の鉱石で装備を強化"),
+        T("드릴·엔진·쿨러·커터는 각각 16단계입니다. 재료가 부족하면 광석 변환기로 남는 하위 광석을 한 등급 위의 광석으로 바꾸세요.",
+          "The drill, engine, cooler and cutter each have 16 tiers. Short on a material? Use the Ore Transmuter to trade surplus ore for the next grade.",
+          "ドリル、エンジン、クーラー、カッターは各16段階。素材が足りないときは鉱石変換器で余った鉱石を一つ上の等級に変換できます。")),
+      f(T("자리를 비워도 일하는 채굴대", "Keep eight miner squads busy", "留守中も働く8つの採掘隊"),
+        T("채굴대 8팀을 고용해 광석을 모으세요. 앱을 닫기 전에 화물칸을 비우거나 확장하면 돌아왔을 때 더 많이 담을 수 있습니다.",
+          "Hire squads to haul ore while you’re away. Sell your cargo or expand the Cargo Bay before closing the game to leave room for the next haul.",
+          "採掘隊を雇うと、アプリを閉じている間も鉱石を集めます。出発前に積荷を売るか貨物室を拡張して、次の収穫に備えましょう。")),
+      f(T("양자 코어로 다시 지표에서", "Start a new run with a Quantum Core", "量子コアで地表から再出発"),
+        T("연구 탭에서 파편으로 유물 기술 6종을 강화하세요. 지구 관통 후 양자 코어로 환생하면 연구 레벨과 파편이 남고 굴착 속도와 공격력이 올라갑니다.",
+          "Spend shards on six relic technologies in the Lab. After breaking through, claim a Quantum Core to restart with your research and shards intact, faster drilling and stronger attacks.",
+          "研究で欠片を使って6種類の遺物技術を強化。地球貫通後に量子コアで転生すると、研究レベルと欠片を引き継ぎ、掘削速度と攻撃力が上がります。")),
+    ],
+    vs: T("온라인 접속이 필요한 채굴 게임", "Mining games that require a connection", "常時接続が必要な採掘ゲーム"),
+    compare: [
+      row(T("플레이", "Play", "プレイ"), T("인터넷 없이 모든 지층 굴착", "All layers playable offline", "全地層をオフラインで掘削"), T("인터넷 연결 필요", "Internet required", "インターネット接続が必要")),
+      ACCOUNT_ROW(T("로그인이 필요할 수 있음", "May require login", "ログインが必要な場合がある")),
+      STORAGE_ROW(T("기기 저장과 JSON 백업", "Local save and JSON backup", "端末保存とJSONバックアップ"), T("서버에 저장할 수 있음", "May save to a server", "サーバーに保存する場合がある")),
+    ],
+    faq: [
+      q(T("앱을 닫으면 얼마나 더 파나요?", "How far do I dig while away?", "アプリを閉じても掘り続けますか？"),
+        T("돌아오면 실제로 지난 시간을 기준으로 굴착량을 계산합니다. 처음에는 기본 속도의 50%로 최대 8시간까지 반영하며, 다음 수호자 앞에서 멈춥니다. 연구로 속도와 시간 한도를 높일 수 있습니다.",
+          "When you return, the game calculates progress from elapsed time. You start at 50% of base speed for up to 8 hours. The drill stops at the next guardian. Research can raise both limits.",
+          "再開時に経過時間から掘削量を計算します。初期状態では基本速度の50%で最長8時間進み、次のガーディアンの手前で止まります。研究で速度と上限時間を引き上げられます。")),
+      q(T("기기를 바꿀 때 진행을 어떻게 옮기나요?", "How do I move my save to a new phone?", "機種変更時にセーブを移すには？"),
+        T("게임 서버나 계정 없이 기기에 저장합니다. 기존 기기의 설정에서 ‘저장 내보내기’로 JSON 파일을 만든 뒤 새 기기에서 ‘저장 복원’을 누르세요. 교체를 확인하면 현재 진행을 덮어씁니다.",
+          "Saves stay on your device without an account or game server. In Settings, use Export save to create a JSON file. On the new phone, choose Restore save and select the file. Confirming replaces the current run.",
+          "アカウントやゲームサーバーを使わず端末に保存します。設定の「セーブを書き出す」でJSONファイルを作り、新しい端末で「セーブを復元」から選びます。確認すると現在の進行が置き換わります。")),
+    ],
+    tool: { slug: "earth-drill-simulator", name: T("지구 굴착 시뮬레이터", "Earth drilling simulator", "地球掘削シミュレーター") },
+    queries: ["offline earth drilling game", "idle mining game without forced ads", "오프라인 지구 관통 땅파기 게임", "地球貫通 オフライン 放置ゲーム"],
   },
 ];
 
@@ -1923,8 +1982,8 @@ export const pricingFaq = (app: Landing): { q: Tri; a: Tri } => ({
 export const faqs = (app: Landing) => [...app.faq, pricingFaq(app), availabilityFaq(app)];
 
 export const hubCopy = {
-  title: T(`산다 앱 ${landings.length}종 · 오프라인·계정 없는 유틸리티 앱`, `${landings.length} SANDA apps — offline, account-free utility apps`, `SANDAのアプリ${landings.length}本・オフライン&アカウント不要のユーティリティ`),
-  h1: T("계정 없이, 기기 안에 기록을 남기는 산다 앱", "Utility apps that keep your data on your device", "アカウント不要、記録は端末の中に。SANDAのアプリ"),
+  title: T(`산다 앱 ${landings.length}종 · 계정 없는 오프라인 유틸리티와 게임`, `${landings.length} SANDA apps — offline tools and games without accounts`, `SANDAのアプリ${landings.length}本・オフライン&アカウント不要のツールとゲーム`),
+  h1: T("계정 없이, 기기 안에 기록을 남기는 산다 앱", "Apps and games that keep your data on your device", "アカウント不要、記録は端末の中に。SANDAのアプリ"),
   lead: T("단식·복약·튜너부터 가계부·주기 기록·성경 묵상까지. 산다 앱은 가입 없이 쓰고, 기록은 기기 안에 두며, 광고는 한 번 구매로 없앨 수 있게 만듭니다. 각 앱의 출시 상태를 그대로 표시합니다.",
     "From fasting, medication and tuning to budgeting, cycle tracking and Bible journaling. SANDA apps work without sign-up, keep records on your device, and let you remove ads with one purchase. Each app's real release status is shown.",
     "断食・服薬・チューナーから家計簿・周期記録・聖書の黙想まで。SANDAのアプリは登録なしで使え、記録は端末内に保存し、広告は買い切りで消せます。各アプリの実際の配信状況をそのまま表示しています。"),

@@ -39,7 +39,7 @@ export function appLandingMetadata(lang: Lang, slug: string): Metadata {
   const app = landing(slug);
   if (!app) return {};
   const url = absoluteUrl(appPath(lang, slug));
-  const title = tr(app.name, lang) + " — " + tr(app.h1, lang);
+  const title = app.title ? tr(app.title, lang) : tr(app.name, lang) + " — " + tr(app.h1, lang);
   const description = tr(app.summary, lang);
   return {
     title, description, keywords: app.queries,
@@ -72,19 +72,21 @@ function storeThumb(slug: string, lang: Lang) {
 
 function StoreGallery({ app, lang }: { app: Landing; lang: Lang }) {
   const { hero, feature, wide, featureFallback } = storeShots(app.slug, lang);
-  const extra = app.gallery?.extra;
-  const extraSrc = extra && storeFile(app.slug, extra.file + "-" + lang + ".webp");
+  const extras = app.gallery?.extras ?? [];
   const shots = [
     hero && { src: hero, label: tr(app.gallery?.hero ?? ui.shotHero, lang), lang },
     feature && { src: feature, label: tr(app.gallery?.feature ?? ui.shotFeature, lang), lang: featureFallback ? "en" : lang },
-    extra && extraSrc && { src: extraSrc, label: tr(extra.label, lang), lang },
+    ...extras.map(extra => {
+      const src = storeFile(app.slug, extra.file + "-" + lang + ".webp");
+      return src && { src, label: tr(extra.label, lang), lang };
+    }),
   ].filter((shot): shot is { src: string; label: string; lang: Lang } => !!shot);
   if (!shots.length) return null;
   const name = tr(app.name, lang);
   const [w, h] = wide ? [960, 600] : [640, 1387];
   return <section className={"landing-gallery" + (wide ? " landing-gallery-wide" : "")} aria-labelledby="landing-preview">
     <h2 id="landing-preview">{tr(ui.preview, lang)}</h2>
-    <ul className={shots.length === 3 ? "landing-shots landing-shots-three" : "landing-shots"}>
+    <ul className={"landing-shots landing-shots-" + shots.length}>
       {shots.map((shot, index) => <li key={shot.src}>
         <figure>
           <a href={assetPath(shot.src)} aria-label={name + " " + shot.label + " · " + tr(ui.enlarge, lang)}>
@@ -116,11 +118,11 @@ function softwareSchema(app: Landing, lang: Lang) {
   const free = app.model === "free" || app.model === "license";
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": app.schemaType ?? "SoftwareApplication",
     "@id": url + "#app",
-    name: tr(app.name, lang),
+    name: tr(app.title ?? app.name, lang),
     ...(app.bundleId ? { identifier: app.bundleId } : {}),
-    alternateName: [...new Set(app.name)].filter(n => n !== tr(app.name, lang)),
+    alternateName: [...new Set(app.name)].filter(n => n !== tr(app.title ?? app.name, lang)),
     url,
     description: tr(app.summary, lang),
     applicationCategory: app.schemaCategory,
