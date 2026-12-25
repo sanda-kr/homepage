@@ -1,6 +1,6 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
-import { appSlugs, policyKindsFor } from "./expected-apps.mjs";
+import { appSlugs, policyKindsFor, policySlugs } from "./expected-apps.mjs";
 import { fileURLToPath } from "node:url";
 
 const output = path.resolve(fileURLToPath(new URL("../out/", import.meta.url)));
@@ -13,7 +13,7 @@ const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const criticalRoutes = ["/", "/about/", "/business/", "/contact/", "/notices/",
   "/apps/", "/support/", ...["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready", "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"].flatMap(slug =>
     ["", "terms/", "privacy/"].map(section => `/apps/${slug}/${section}`)),
-  ...appSlugs.flatMap(slug =>
+  ...policySlugs.flatMap(slug =>
     policyKindsFor(slug).flatMap(kind => [`/apps/${slug}/${kind}/`, `/en/apps/${slug}/${kind}/`])),
   "/en/apps/", "/ja/apps/",
   ...appSlugs.flatMap(slug =>
@@ -82,7 +82,9 @@ function localPath(url, canonical = false) {
 async function checkLink(reference, fromRoute, kind) {
   if (!reference || /^(?:data:|blob:|tel:|javascript:)/i.test(reference)) return;
   if (reference.startsWith("mailto:")) {
-    if (reference.split("?")[0] !== `mailto:${email}`) fail(`${fromRoute}: unexpected contact address ${reference}`);
+    const addr = reference.split("?")[0];
+    const allowed = addr === `mailto:${email}` || (fromRoute.includes("/highland/") && addr === "mailto:highland.official.kr@gmail.com");
+    if (!allowed) fail(`${fromRoute}: unexpected contact address ${reference}`);
     return;
   }
   let url;

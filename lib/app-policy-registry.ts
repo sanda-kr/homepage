@@ -31,6 +31,10 @@ export type PolicyEntry = {
 };
 
 export const POLICY_EFFECTIVE: Bi = ["2026년 12월 22일", "December 22, 2026"];
+export const TERMS_EFFECTIVE: Bi = [
+  "2026년 12월 25일 (대표 검토 후 최종 확정·시행)",
+  "December 25, 2026 (Draft pending final review and effective confirmation)",
+];
 
 const BACKUP_IOS: Bi = [
   "Android에서는 앱 데이터를 기기 자동 백업에 포함하지 않습니다. iPhone에서는 기기의 iCloud 또는 컴퓨터 백업 설정에 따라 앱 데이터가 백업에 포함될 수 있습니다.",
@@ -1007,6 +1011,46 @@ export const policies: readonly PolicyEntry[] = [
         "After removing the app, delete ~/Library/Application Support/DiskSweep to erase receipts and settings. Files moved to the Trash remain there until you empty it."],
     ],
   },
+  {
+    slug: "highland", name: ["하이랜드", "Highland"], category: ["프리미엄 소개팅·소셜 클럽", "Curated dating and social club"],
+    data: [
+      ["하이랜드는 현재 무료 사전 가입 신청·심사 단계로 운영되며, 이메일 인증 정보, 프로필 정보, 본인 사진, 선택 제출한 가입 배지(매력·직업·학력·사업·전문 자격·소득·자산 등) 증빙 자료, 신청 상태 및 심사·이의제기 이력을 처리합니다.",
+        "Highland currently operates in a free pre-registration and admission review stage, processing email verification details, profile information, personal photos, optional verification badge documents (appearance, career, education, business, professional license, income, assets, etc.), application status, and review/appeal records."],
+      ["프로필 탐색·호감·매칭·대화 및 유료 결제는 정식 오픈 전까지 제공되지 않으며, 제출 자료는 신청 관리와 심사 목적 범위 내에서만 이용하고 광고·홍보나 타 신청자 공개에 임의로 사용하지 않습니다.",
+        "Profile browsing, likes, matching, messaging, and paid billing are not provided prior to official launch. Submitted materials are used only for application management and admission review and are not used for advertising or shown to other applicants without separate notice and consent."],
+    ],
+    children: [
+      "하이랜드는 만 19세 이상 성인 전용 서비스입니다. 미성년자의 사전 가입 신청, 계정 생성 및 서비스 이용은 엄격히 금지되며 확인 즉시 차단·삭제 조치합니다.",
+      "Highland is strictly for adults aged 19 and older. Pre-registration, account creation, and use by minors are strictly prohibited and immediately blocked and removed upon detection.",
+    ],
+    permissions: [
+      ["이메일 인증, 신청서 저장, 사진·증빙 파일 업로드 및 심사 상태 조회를 위해 서버 통신이 필요합니다. 현재 단계에서는 타 회원 간 채팅이나 위치 추적 기능을 제공하지 않습니다.",
+        "Server communication is required for email verification, saving applications, uploading photos and verification documents, and checking review status. Member-to-member chat and location tracking are not active in the current pre-registration stage."],
+      ["정식 오픈 이후 앱·웹 서비스에서 이용자 생성 콘텐츠(UGC) 신고·차단 기능과 24시간 유해 콘텐츠 대응 기준을 운영하며, 중대한 제재와 계정 정지는 관리자 2인 교차 검토 및 30일 이내 이의제기 절차를 따릅니다.",
+        "Upon full launch, Highland operates in-app reporting and blocking with a 24-hour harmful content response standard. Major sanctions and full account suspensions undergo dual-administrator review with a 30-day appeal process."],
+    ],
+    commerce: {
+      kind: "fixed",
+      text: [
+        ["하이랜드는 광고를 표시하지 않으며 광고 SDK를 포함하지 않습니다. 현재 사전 가입 신청과 심사는 무료이며, 출시 예정 요금제(Free 월 0원, Club 월 49,000원, Select 월 129,000원 및 토큰 상품)는 현재 판매하거나 청구하지 않습니다.",
+          "Highland displays no ads and includes no advertising SDKs. Pre-registration and admission review are free. Planned launch memberships (Free KRW 0/month, Club KRW 49,000/month, Select KRW 129,000/month, and token items) are not currently sold or billed."],
+        ["실제 유료 판매 개시 전 총 결제 금액, 자동 갱신, 해지, 청약철회 및 환불 조건을 사전에 명확히 고지합니다.",
+          "Before commercial paid launch, total pricing, automatic renewal, cancellation, withdrawal, and refund terms will be clearly disclosed in advance."],
+      ],
+    },
+    support: [
+      ["사전 가입 신청 상태와 보완 요청은 같은 이메일로 인증한 신청 페이지에서 확인할 수 있습니다. 제재 통지 후 30일 이내 이의제기가 가능하며(검토 목표 72시간), 문의 시 비밀번호나 타인의 개인정보는 보내지 마세요.",
+        "Check your pre-registration status and document requests on the application page using the same verified email. Sanctions may be appealed within 30 days of notice (72-hour target review). Do not include passwords or third-party personal data in support emails."],
+      ["하이랜드 전용 문의 이메일은 highland.official.kr@gmail.com이며, 주식회사 산다 공식 통합 고객지원(official.sanda.kr@gmail.com)으로도 접수할 수 있습니다.",
+        "Highland's dedicated support address is highland.official.kr@gmail.com, and inquiries are also accepted via SANDA INC's official support address (official.sanda.kr@gmail.com)."],
+    ],
+    deletion: [
+      ["승인 전 사전 가입 신청은 신청 페이지에서 직접 철회할 수 있으며, 승인 후 탈퇴 및 계정·제출 자료 삭제는 highland.official.kr@gmail.com 또는 official.sanda.kr@gmail.com으로 요청할 수 있습니다.",
+        "Before approval, you can withdraw your application directly on the application page. After approval, request account and data deletion by emailing highland.official.kr@gmail.com or official.sanda.kr@gmail.com."],
+      ["관계 법령에 따라 보존 의무가 있는 기록이나 부정 이용·안전 사고 대응을 위해 필요한 최소한의 기록은 법정·고지 기간 보관 후 지체 없이 파기합니다.",
+        "Records required by law or strictly necessary for abuse prevention and safety compliance are retained only for the disclosed statutory period and then promptly destroyed."],
+    ],
+  },
 ];
 
 /** AdMob + RevenueCat 고지. 기본 빌드는 off, 스토어 빌드에서만 켜질 수 있다. */
@@ -1035,13 +1079,12 @@ export const thirdPartyLinks = [
   { href: "https://www.revenuecat.com/privacy", label: ["RevenueCat 개인정보처리방침", "RevenueCat Privacy Policy"] as Bi },
 ];
 
-const standardPolicies = ["privacy", "support", "data-deletion"] as const;
-const connectPolicies = [...standardPolicies, "terms"] as const;
-export type PolicyKind = (typeof connectPolicies)[number];
+const allPolicies = ["terms", "privacy", "support", "data-deletion"] as const;
+export type PolicyKind = (typeof allPolicies)[number];
 export type PolicyLang = "ko" | "en";
 export const byApp = (slug: string) => policies.find(entry => entry.slug === slug);
 export const policyKinds = (slug: string): readonly PolicyKind[] =>
-  byApp(slug)?.connect ? connectPolicies : standardPolicies;
+  byApp(slug) ? allPolicies : [];
 export const isPolicy = (slug: string, value: string): value is PolicyKind =>
   policyKinds(slug).some(kind => kind === value);
 export const policyHref = (lang: PolicyLang, slug: string, kind: PolicyKind) =>

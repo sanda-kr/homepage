@@ -1,16 +1,29 @@
-// Checks bilingual app policies, including Connect terms for Rosemoon and SANDA Ledger,
-// the older Korean terms/privacy documents, showcase links, indexability and the ad/purchase disclosures.
+// Checks bilingual app policies for ALL 60 SANDA apps (59 landing apps + Highland),
+// including 120 bespoke Terms of Use pages, statutory fairness clauses, domain special notices,
+// legacy Korean privacy/alias pages, KO/EN/JA landings, sitemap, llms.txt, and robots.txt.
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
-import { appSlugs as slugs, bannerSlots, bannerScreens, connectApps, desktopApps, policyKindsFor, satelliteTools } from "./expected-apps.mjs";
+import {
+  appSlugs as slugs, bannerSlots, bannerScreens, connectApps, desktopApps,
+  policyDisplayNames, policyKindsFor, policySlugs, satelliteTools, termsDomains, upgradedTermsApps,
+} from "./expected-apps.mjs";
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const out = (path) => new URL("../out/" + path, import.meta.url);
 const html = (path) => readFile(out(path.replace(/\/?$/, "/") + "index.html"), "utf8");
-const text = (data) => data.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
+const text = (data) => data
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/&#x27;|&#39;/g, "'")
+  .replace(/&amp;/g, "&")
+  .replace(/&quot;/g, '"');
 
 assert.equal(slugs.length, 59);
-assert.equal(new Set(slugs).size, slugs.length);
+assert.equal(policySlugs.length, 60);
+assert.equal(new Set(policySlugs).size, 60);
+assert.equal(Object.keys(termsDomains).length, 60);
+assert.equal(Object.keys(policyDisplayNames).length, 60);
+
 const galleryExtras = {
   keythock: { ko: ["snippets"] }, cueprompt: { ko: ["editor"] },
   sunarc: { ko: ["places"] }, tapecut: { ko: ["library"] },
@@ -46,7 +59,6 @@ const protectedScreens = {
   tapecut: ["녹음·보관함·편집 화면", "the Record, Library or Trim screens"],
   coredrill: ["굴착·장비·광산·연구 화면", "the Dig, Rig, Mine or Lab screens"],
 };
-// Honest-scope statements each new app must keep in its privacy policy (ko, en).
 const honesty = {
   coredrill: [["coredrill.db", "게임 서버나 계정 없이", "환경설정은 유지됩니다", "JSON 백업"],
     ["coredrill.db", "without a game server or account", "Preferences such as language are retained", "JSON backups"]],
@@ -66,13 +78,42 @@ const honesty = {
   wealthdeck: [["은행·증권사 계정에 로그인하거나 연결하지 않습니다", "전문 재무·투자 자문이 아닙니다"], ["never logs in to or connects with bank or brokerage accounts", "not professional financial or investment advice"]],
   disksweep: [["외부로 전송하지 않으며", "광고가 없고 광고·분석·오류 수집 SDK를 포함하지 않습니다", "Dry-Run", "macOS 휴지통으로만", "영구 삭제 기능은 없습니다", "아직 판매하지 않으며"],
     ["never transmitted", "no ads and includes no advertising, analytics or crash-reporting SDK", "dry run by default", "only moved to the macOS Trash", "There is no permanent delete", "not on sale yet"]],
+  highland: [["만 19세 이상 성인 전용", "사전 가입 신청", "highland.official.kr@gmail.com"],
+    ["adults aged 19 and older", "pre-registration", "highland.official.kr@gmail.com"]],
 };
 const legacy = ["sanda-fourcut", "sanda-pocket", "sanda-ledger", "hakgisallim", "moimsettle", "packready",
   "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet"];
 
+const domainPatterns = {
+  finance: {
+    ko: /비투자자문|비금융|비세무|비송금|비재무자문|비노무|참고값|참고용/,
+    en: /not a financial|no financial|not payroll|no payment processing|not investment advice|reference|no transfers/i,
+  },
+  health: {
+    ko: /의료기기가 아니|비의료|비수의학|진단|처방|치료/,
+    en: /not a medical|not pediatric|not veterinary|not addiction treatment|not medical|medical diagnosis/i,
+  },
+  media: {
+    ko: /동의|초상권|카메라|녹음|휴지통|WAV|소음 측정기/,
+    en: /consent|portrait|camera|recording|trash|wav|sound meter/i,
+  },
+  social: {
+    ko: /^(?=.*만 19세 이상 성인 전용)(?=.*24시간)(?=.*관리자 2명)(?=.*30일)/s,
+    en: /^(?=.*19 and older)(?=.*24 hours)(?=.*two administrators)(?=.*30 days)/is,
+  },
+  security: {
+    ko: /권한|암호구|비밀번호|백신|Dry-Run|휴지통|전체 접근|공개 API|저작권/,
+    en: /authorized|passphrase|password|antivirus|dry-run|trash|full access|public api|copyright/i,
+  },
+  utility: {
+    ko: /참고|오차|저작권|구매 복원|원본|가상|보안|안전|타이머/,
+    en: /reference|estimate|copyright|restore|original|virtual|safety|timer|tolerance/i,
+  },
+};
+
 let count = 0;
 let termsCount = 0;
-for (const s of slugs) for (const k of policyKindsFor(s)) for (const prefix of ["", "en/"]) {
+for (const s of policySlugs) for (const k of policyKindsFor(s)) for (const prefix of ["", "en/"]) {
   const where = prefix + "apps/" + s + "/" + k;
   const data = await html(where);
   const body = text(data);
@@ -88,16 +129,61 @@ for (const s of slugs) for (const k of policyKindsFor(s)) for (const prefix of [
   }
   if (k === "terms") {
     termsCount++;
-    const required = prefix
-      ? ["Terms of Use", "free offline", "non-consumable", "Connect is not yet on sale", "monthly", "yearly",
-        "automatically renews", "14-day free trial", "first 3 months", "cannot be combined", "paid billing starts",
-        "Apple App Store", "Google Play", "cancel at any time", "refund policy", "Restore purchases",
-        ...(s === "rosemoon" ? ["partner", "medical diagnosis"] : ["shared ledger", "investment advice"])]
-      : ["이용약관", "오프라인", "무료", "비소모성", "Connect는 현재 판매하지 않습니다", "월간", "연간",
-        "자동 갱신", "14일 무료 체험", "첫 3개월", "중복되지 않습니다", "유료 결제", "Apple App Store",
-        "Google Play", "언제든 해지", "환불 정책", "구매 복원",
-        ...(s === "rosemoon" ? ["파트너", "의학적 진단"] : ["공유 장부", "재무 진단"])];
-    for (const phrase of required) assert(body.includes(phrase), "Missing " + phrase + " on " + where);
+    const expectedName = policyDisplayNames[s][prefix ? 1 : 0];
+    const h1Match = data.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    assert(h1Match, "Missing H1 on " + where);
+    const h1Text = text(h1Match[1]);
+    assert(h1Text.includes(expectedName), `H1 app name mismatch on ${where}: expected "${expectedName}", got "${h1Text}"`);
+    assert(body.includes(expectedName), `Body app name mismatch on ${where}`);
+
+    const expectedVersion = upgradedTermsApps.includes(s) ? "v1.1.0" : "v1.0.0";
+    assert(body.includes(expectedVersion), `Missing version ${expectedVersion} on ${where}`);
+    assert(body.includes("2026"), `Missing 2026 effective date on ${where}`);
+    assert(data.includes('class="terms-revision-table"'), `Missing revision history table on ${where}`);
+    assert(data.includes('class="terms-special-notice"'), `Missing domain special notice on ${where}`);
+
+    const requiredCommon = prefix
+      ? [
+          "Terms of Use", "SANDA INC", "주식회사 산다", "official.sanda.kr@gmail.com", "양성철",
+          "7 days", "30 days", "willful misconduct or gross negligence",
+          "Article 17", "Firebase", "separate", "generative AI",
+          "Article 1 (Purpose)", "Article 22 (Effective Date and Revision History)",
+        ]
+      : [
+          "이용약관", "주식회사 산다", "SANDA INC", "official.sanda.kr@gmail.com", "양성철",
+          "7일", "30일", "고의 또는 중대한 과실",
+          "제17조", "Firebase", "별도", "생성형 AI",
+          "제1조 (목적)", "제22조 (시행일 및 개정 이력)",
+        ];
+    for (const phrase of requiredCommon) {
+      assert(body.includes(phrase), `Missing "${phrase}" on ${where}`);
+    }
+    assert(!/\b\d{3}-\d{2}-\d{5}\b/.test(body), `Fabricated business registration number found on ${where}`);
+
+    const domain = termsDomains[s];
+    const domainPattern = domainPatterns[domain][prefix ? "en" : "ko"];
+    assert(domainPattern.test(body), `Missing ${domain} domain special clause on ${where}`);
+
+    if (connectApps.includes(s)) {
+      const connectReq = prefix
+        ? ["non-consumable", "Connect is not yet on sale", "monthly", "yearly",
+          "automatically renews", "14-day free trial", "first 3 months", "cannot be combined", "paid billing starts",
+          "Apple App Store", "Google Play", "cancel at any time", "Restore purchases",
+          ...(s === "rosemoon" ? ["partner", "contraception"] : ["shared ledger", "investment advice"])]
+        : ["비소모성", "Connect는 현재 판매하지 않습니다", "월간", "연간",
+          "자동 갱신", "14일 무료 체험", "첫 3개월", "중복되지 않으며", "유료 결제", "Apple App Store",
+          "Google Play", "언제든 해지", "구매 복원",
+          ...(s === "rosemoon" ? ["파트너", "피임"] : ["공유 장부", "투자"])];
+      for (const phrase of connectReq) assert(body.includes(phrase), `Missing Connect phrase "${phrase}" on ${where}`);
+    }
+
+    if (s === "highland") {
+      assert(data.includes("mailto:highland.official.kr@gmail.com"), "Missing Highland email on " + where);
+      const hlReq = prefix
+        ? ["Founding 100", "KRW 49,000", "KRW 129,000", "not active until official launch"]
+        : ["Founding 100", "49,000원", "129,000원", "정식 오픈 전까지"];
+      for (const phrase of hlReq) assert(body.includes(phrase), `Missing Highland phrase "${phrase}" on ${where}`);
+    }
   }
   if (k === "privacy") {
     if (storeApps.includes(s)) {
@@ -138,11 +224,10 @@ for (const s of slugs) for (const k of policyKindsFor(s)) for (const prefix of [
   }
   if (k === "privacy" && honesty[s]) for (const phrase of honesty[s][prefix ? 1 : 0]) assert(body.includes(phrase), "Missing " + phrase + " on " + where);
   if (k === "privacy" && desktopApps.includes(s)) assert(!/AdMob|RevenueCat|UMP|ad_free/.test(body), "Desktop app must not claim ad SDKs: " + where);
-  if (s === "malsseum-yeobaek") assert(/대한성서공회 1961|Korean Bible Society, 1961/.test(body), "Missing Bible attribution: " + where);
+  if (s === "malsseum-yeobaek") assert(/대한성서공회 1961|대한성서공회, 1961|Korean Bible Society, 1961/.test(body), "Missing Bible attribution: " + where);
   count++;
 }
 
-// Older Korean terms and privacy documents stay published, and AdMob apps no longer claim to be ad-free.
 for (const s of legacy) for (const k of ["terms", "privacy"]) {
   await access(out("apps/" + s + "/" + k + "/index.html"));
   const body = text(await html("apps/" + s + "/" + k));
@@ -152,18 +237,25 @@ for (const s of legacy) for (const k of ["terms", "privacy"]) {
     assert(!/이 버전(에서는|은) 광고 요청(과|,) (스토어|인앱) 결제/.test(body), "Legacy privacy still claims no ads: " + s);
     assert(!/인터넷 권한을 요청하지 않습니다\./.test(body) || s === "hushmark", "Stale no-internet claim: " + s);
   } else {
-    assert(/광고와 구매/.test(body), "Legacy terms lack the ads and purchases section: " + s);
+    assert(/제11조 \(유료 서비스와 인앱결제\)/.test(body), "Legacy terms lack upgraded paid/IAP section: " + s);
+    assert(/제13조 \(청약철회 및 환불\)/.test(body), "Legacy terms lack statutory refund section: " + s);
   }
 }
 for (const s of noCommerce) assert(/광고 요청, 인앱 결제, 분석·오류 수집 도구를 사용하지 않습니다/.test(text(await html("apps/" + s + "/privacy"))), "Ad-free app lost its statement: " + s);
 
+const fourcutTerms = await html("apps/sanda-fourcut/terms");
+assert(fourcutTerms.includes('href="' + basePath + '/apps/posecut/terms/"'), "sanda-fourcut/terms must link to posecut/terms");
+assert(text(fourcutTerms).includes("포즈컷"), "sanda-fourcut/terms must name Posecut");
+
 for (const prefix of ["apps", "apps/en", "en/apps"]) {
   const data = await html(prefix);
   const lang = prefix.includes("en") ? "en/" : "";
-  for (const s of slugs) assert(data.includes('href="' + basePath + "/" + lang + "apps/" + s + '/support/"'), "Missing showcase support link: " + prefix + " → " + s);
+  for (const s of policySlugs) {
+    assert(data.includes('href="' + basePath + "/" + lang + "apps/" + s + '/support/"'), "Missing showcase support link: " + prefix + " → " + s);
+    assert(data.includes('href="' + basePath + "/" + lang + "apps/" + s + '/terms/"'), "Missing showcase terms link: " + prefix + " → " + s);
+  }
 }
 
-// KO / EN / JA hubs and landing pages: hreflang, H1, structured data, store CTA and tool links.
 const langs = { ko: "", en: "en/", ja: "ja/" };
 const site = "https://sanda-kr.github.io/homepage/";
 const structuredData = (data) => [...data.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
@@ -247,6 +339,8 @@ for (const [code, pre] of Object.entries(langs)) {
       assert(!/href="https?:\/\/(apps\.apple\.com|play\.google\.com)\//.test(data), where);
     }
     for (const target of policyKindsFor(s)) assert(data.includes('href="' + basePath + "/" + policyPrefix + "apps/" + s + "/" + target + '/"'), "Landing lacks " + target + ": " + where);
+    assert(data.includes('href="' + basePath + "/apps/" + s + '/terms/"'), "Landing lacks KO terms: " + where);
+    assert(data.includes('href="' + basePath + "/en/apps/" + s + '/terms/"'), "Landing lacks EN terms: " + where);
     assert(data.includes("https://sanda-kr.github.io/sanda-tools-hub/"), "Landing lacks the tools hub link: " + where);
     const body = text(data);
     assert(!/(App Store|Google Play)(에서|で)? ?(available|출시됨|配信中)|Available on the App Store|Get it on Google Play/i.test(body), "Unreleased app must not claim store availability: " + where);
@@ -254,6 +348,11 @@ for (const [code, pre] of Object.entries(langs)) {
     landingCount++;
   }
 }
+
+const highlandProject = await html("projects/highland");
+assert(highlandProject.includes('href="' + basePath + '/apps/highland/terms/"'), "projects/highland lacks KO terms");
+assert(highlandProject.includes('href="' + basePath + '/en/apps/highland/terms/"'), "projects/highland lacks EN terms");
+
 for (const [s, tool] of Object.entries(satelliteTools)) {
   for (const [code, pre] of Object.entries(langs)) {
     const tools = "https://sanda-kr.github.io/sanda-tools-hub/" + (code === "en" ? "" : code + "/") + "tools/" + tool + "/";
@@ -273,7 +372,12 @@ for (const file of ["llms.txt", "llms-full.txt"]) {
       if (utilities.includes(s)) assert(body.includes("App identifier: kr.sanda." + s + "\n"), "Missing identifier for " + s);
       for (const pre of Object.values(langs)) assert(body.includes(site + pre + "apps/" + s + "/"), "Missing localized link for " + pre + s);
       for (const kind of policyKindsFor(s)) assert(body.includes(url + kind + "/"), "Missing policy link for " + s + "/" + kind);
+      assert(body.includes(site + "apps/" + s + "/terms/"), "Missing KO terms link in llms-full.txt for " + s);
     }
+  }
+  if (file === "llms-full.txt") {
+    assert(body.includes(site + "apps/highland/terms/"), "Missing Highland KO terms in llms-full.txt");
+    assert(body.includes(site + "en/apps/highland/terms/"), "Missing Highland EN terms in llms-full.txt");
   }
   assert(!/is (now )?available (on|in) the (App Store|Google Play)/i.test(body), file + " must not claim store availability");
 }
@@ -293,7 +397,7 @@ for (const [, entry] of sitemap.matchAll(/<url>(.*?)<\/url>/gs)) {
   assert(!sitemapEntries.has(loc), "Duplicate sitemap URL: " + loc);
   sitemapEntries.set(loc, entry);
 }
-for (const s of slugs) for (const k of policyKindsFor(s)) {
+for (const s of policySlugs) for (const k of policyKindsFor(s)) {
   const path = "apps/" + s + "/" + k + "/";
   for (const prefix of ["", "en/"]) {
     const loc = site + prefix + path;
@@ -304,9 +408,6 @@ for (const s of slugs) for (const k of policyKindsFor(s)) {
     }
   }
 }
-for (const s of slugs) {
-  assert.equal(sitemapEntries.has(site + "en/apps/" + s + "/terms/"), connectApps.includes(s), "Unexpected terms scope: " + s);
-}
 const robots = await readFile(out("robots.txt"), "utf8");
 assert(/Allow: \//.test(robots) && !/Disallow:/.test(robots), "robots.txt must not block app pages");
 for (const bot of ["GPTBot", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Google-Extended"]) {
@@ -314,6 +415,6 @@ for (const bot of ["GPTBot", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Goo
 }
 assert(robots.includes("Sitemap: " + site + "sitemap.xml"), "robots.txt must link the sitemap");
 
-assert.equal(termsCount, 4);
-assert.equal(count - termsCount, slugs.length * 6);
-console.log((count - termsCount) + " bilingual policy routes + " + termsCount + " terms for " + slugs.length + " apps, " + legacy.length * 2 + " Korean terms/privacy routes, " + landingCount + " KO/EN/JA landing pages with JSON-LD and hreflang, 3 hubs, llms.txt, sitemap and robots checked.");
+assert.equal(termsCount, 120);
+assert.equal(count, policySlugs.length * 8);
+console.log(`Verified ${count} bilingual policy routes (${termsCount} Terms pages for all ${policySlugs.length} apps + sanda-fourcut/terms alias), ${legacy.length * 2} legacy Korean routes, ${landingCount} KO/EN/JA landing pages, 3 hubs, llms.txt, sitemap and robots.`);

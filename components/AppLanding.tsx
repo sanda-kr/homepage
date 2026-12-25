@@ -250,7 +250,12 @@ export function AppLandingPage({ lang, slug, children }: { lang: Lang; slug: str
     </section>
 
     <nav className="landing-policies" aria-label={name + " " + tr(ui.support, lang)}>
-      {isPolicy(slug, "terms") && <Link href={policyHref(pl, slug, "terms")}>{tr(ui.terms, lang)}</Link>}
+      {isPolicy(slug, "terms") && <>
+        <Link href={policyHref(pl, slug, "terms")}>{tr(ui.terms, lang)}</Link>
+        <Link href={policyHref(pl === "ko" ? "en" : "ko", slug, "terms")} hrefLang={pl === "ko" ? "en" : "ko"} lang={pl === "ko" ? "en" : "ko"}>
+          {pl === "ko" ? "Terms of Use (EN)" : "이용약관 (KO)"}
+        </Link>
+      </>}
       <Link href={policyHref(pl, slug, "privacy")}>{tr(ui.privacy, lang)}</Link>
       <Link href={policyHref(pl, slug, "support")}>{tr(ui.support, lang)}</Link>
       <Link href={policyHref(pl, slug, "data-deletion")}>{tr(ui.deletion, lang)}</Link>
