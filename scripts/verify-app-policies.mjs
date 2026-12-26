@@ -144,13 +144,15 @@ for (const s of policySlugs) for (const k of policyKindsFor(s)) for (const prefi
 
     const requiredCommon = prefix
       ? [
-          "Terms of Use", "SANDA INC", "주식회사 산다", "official.sanda.kr@gmail.com", "양성철",
+          "Terms of Use", "SANDA INC", "주식회사 산다", "official.sanda.kr@gmail.com", "신성옥",
+          "744-81-03974", "171711-0020580", "경상북도 포항시 북구 장량주택로3번길 6, 3층 301호(양덕동, 쉼하우스)",
           "7 days", "30 days", "willful misconduct or gross negligence",
           "Article 17", "Firebase", "separate", "generative AI",
           "Article 1 (Purpose)", "Article 22 (Effective Date and Revision History)",
         ]
       : [
-          "이용약관", "주식회사 산다", "SANDA INC", "official.sanda.kr@gmail.com", "양성철",
+          "이용약관", "주식회사 산다", "SANDA INC", "official.sanda.kr@gmail.com", "신성옥",
+          "744-81-03974", "171711-0020580", "경상북도 포항시 북구 장량주택로3번길 6, 3층 301호(양덕동, 쉼하우스)",
           "7일", "30일", "고의 또는 중대한 과실",
           "제17조", "Firebase", "별도", "생성형 AI",
           "제1조 (목적)", "제22조 (시행일 및 개정 이력)",
@@ -158,7 +160,16 @@ for (const s of policySlugs) for (const k of policyKindsFor(s)) for (const prefi
     for (const phrase of requiredCommon) {
       assert(body.includes(phrase), `Missing "${phrase}" on ${where}`);
     }
-    assert(!/\b\d{3}-\d{2}-\d{5}\b/.test(body), `Fabricated business registration number found on ${where}`);
+    assert(!body.includes("양성철"), `Stale representative name found on ${where}`);
+    const bizNos = [...body.matchAll(/\b\d{3}-\d{2}-\d{5}\b/g)].map(m => m[0]);
+    assert(bizNos.length > 0 && bizNos.every(n => n === "744-81-03974"), `Unexpected business registration number(s) ${bizNos.join(", ")} on ${where}`);
+    assert(!/제20\d{2}-[가-힣]+-\d{4}호/.test(body), `Fabricated mail-order registration number found on ${where}`);
+    assert(!/\b0\d{1,2}-\d{3,4}-\d{4}\b/.test(body), `Fabricated telephone number found on ${where}`);
+    assert(!/고지하거나 시험 사용|or provided trial\/preview use/i.test(body), `Disjunctive digital withdrawal exception wording found on ${where}`);
+    if (s === "highland" && prefix) {
+      assert(!/within 24 hours of confirmed/i.test(body), `Highland EN 24h clock must start on receipt, not confirmation: ${where}`);
+      assert(/within 24 hours of receipt of a report/i.test(body), `Highland EN 24h clock-on-receipt wording missing: ${where}`);
+    }
 
     const domain = termsDomains[s];
     const domainPattern = domainPatterns[domain][prefix ? "en" : "ko"];

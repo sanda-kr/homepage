@@ -1026,8 +1026,8 @@ export const policies: readonly PolicyEntry[] = [
     permissions: [
       ["이메일 인증, 신청서 저장, 사진·증빙 파일 업로드 및 심사 상태 조회를 위해 서버 통신이 필요합니다. 현재 단계에서는 타 회원 간 채팅이나 위치 추적 기능을 제공하지 않습니다.",
         "Server communication is required for email verification, saving applications, uploading photos and verification documents, and checking review status. Member-to-member chat and location tracking are not active in the current pre-registration stage."],
-      ["정식 오픈 이후 앱·웹 서비스에서 이용자 생성 콘텐츠(UGC) 신고·차단 기능과 24시간 유해 콘텐츠 대응 기준을 운영하며, 중대한 제재와 계정 정지는 관리자 2인 교차 검토 및 30일 이내 이의제기 절차를 따릅니다.",
-        "Upon full launch, Highland operates in-app reporting and blocking with a 24-hour harmful content response standard. Major sanctions and full account suspensions undergo dual-administrator review with a 30-day appeal process."],
+      ["정식 오픈 이후 앱·웹 서비스에서 이용자 생성 콘텐츠(UGC) 신고·차단 기능과 신고 접수 후 24시간 이내 유해 콘텐츠 대응 기준을 운영하며, 중대한 제재와 계정 정지는 관리자 2인 교차 검토 및 30일 이내 이의제기 절차를 따릅니다.",
+        "Upon full launch, Highland operates in-app reporting and blocking with a harmful content response standard within 24 hours of receipt of a report. Major sanctions and full account suspensions undergo dual-administrator review with a 30-day appeal process."],
     ],
     commerce: {
       kind: "fixed",

@@ -5,7 +5,19 @@
  * E-Commerce Consumer Protection Act (전자상거래법 제17조), Apple App Store & Google Play rules.
  */
 import { byApp, policyHref, TERMS_EFFECTIVE, type Bi, type PolicyLang } from "@/lib/app-policy-registry";
-import { COMPANY_LEGAL_NAME, COMPANY_NAME, CONTACT_EMAIL } from "@/lib/site";
+import {
+  COMPANY_ADDRESS_EN,
+  COMPANY_ADDRESS_KO,
+  COMPANY_BUSINESS_REG_NO,
+  COMPANY_CORP_REG_NO,
+  COMPANY_LEGAL_NAME,
+  COMPANY_NAME,
+  COMPANY_OPENING_DATE_EN,
+  COMPANY_OPENING_DATE_KO,
+  COMPANY_REPRESENTATIVE_EN,
+  COMPANY_REPRESENTATIVE_KO,
+  CONTACT_EMAIL,
+} from "@/lib/site";
 import { TERMS_PROFILES_GROUP_1 } from "@/lib/app-terms-data-1";
 import { TERMS_PROFILES_GROUP_2 } from "@/lib/app-terms-data-2";
 
@@ -251,12 +263,12 @@ export function buildTermsDocument(slug: string, lang: PolicyLang): TermsDocumen
         ? en
           ? [
               `Applicants may withdraw their application at any time before approval on the application page, and approved members may request account termination and deletion via highland.official.kr@gmail.com or ${CONTACT_EMAIL}.`,
-              `Where impersonation, photo theft, harassment, minor access, harmful UGC, or policy abuse is confirmed, Highland may remove content, revoke admission, or suspend/terminate the account within 24 hours of a report (in compliance with Apple Guideline 1.2 and Google Play Child Safety Standards).`,
+              `Upon receiving a report (or detecting via monitoring) of impersonation, photo theft, harassment, minor access, harmful UGC, or policy abuse, Highland commits as an operational safety standard to review the matter and remove violating content, revoke admission, or suspend/terminate the account within 24 hours of receipt of the report (supporting Apple Guideline 1.2 and Google Play Child Safety Standards).`,
               `Major sanctions and full account suspensions are reviewed independently by two administrators. Affected users are notified and may submit an appeal with supporting evidence within 30 days (target review window: 72 hours).`,
             ]
           : [
               `신청자는 승인 전 신청 페이지에서 언제든 사전 가입 신청을 철회할 수 있으며, 승인 후에는 highland.official.kr@gmail.com 또는 ${CONTACT_EMAIL}을 통해 회원 탈퇴 및 계정 삭제를 요청할 수 있습니다.`,
-              `타인 사칭, 사진 도용, 괴롭힘, 미성년자 이용, 유해 콘텐츠(UGC) 게시 또는 운영 정책 악용이 확인되는 경우, 회사는 신고 접수 후 24시간 이내 콘텐츠 삭제, 승인 취소, 이용 제한 또는 계정 정지 조치를 할 수 있습니다(Apple 심사 지침 1.2 및 Google Play 안전 기준 준수).`,
+              `타인 사칭, 사진 도용, 괴롭힘, 미성년자 이용, 유해 콘텐츠(UGC) 게시 또는 운영 정책 악용에 관한 신고가 접수되거나 모니터링으로 탐지된 경우, 회사는 운영 안전 기준에 따라 신고 접수 시점으로부터 24시간 이내에 검토하고 위반이 확인된 콘텐츠의 삭제, 승인 취소, 이용 제한 또는 계정 정지 조치를 이행합니다(Apple 심사 지침 1.2 및 Google Play 아동 안전 기준 반영).`,
               `중대한 제재와 전체 계정 정지는 서로 다른 관리자 2명이 교차 검토합니다. 조치 결과는 통지하며, 이용자는 통지일로부터 30일 이내에 새 근거를 첨부하여 이의제기할 수 있습니다(검토 목표: 72시간).`,
             ]
         : en
@@ -404,20 +416,24 @@ export function buildTermsDocument(slug: string, lang: PolicyLang): TermsDocumen
       title: en ? "Article 21 (Business Information and Customer Support)" : "제21조 (사업자 정보 및 고객지원)",
       paragraphs: en
         ? [
-            `Legal entity: ${COMPANY_NAME} (${COMPANY_LEGAL_NAME}, incorporated December 14, 2026).`,
-            `Representative: Yang Seong-cheol (양성철 — subject to final corporate registry confirmation prior to commercial launch).`,
+            `Legal entity: ${COMPANY_NAME} (${COMPANY_LEGAL_NAME}, corporate business operator; opening date: ${COMPANY_OPENING_DATE_EN}).`,
+            `Representative: ${COMPANY_REPRESENTATIVE_EN} (${COMPANY_REPRESENTATIVE_KO}).`,
+            `Business registration number: ${COMPANY_BUSINESS_REG_NO} · Corporate registration number: ${COMPANY_CORP_REG_NO}.`,
+            `Registered business address: ${COMPANY_ADDRESS_EN} (${COMPANY_ADDRESS_KO}).`,
             profile.supportEmailExtra
               ? `Official support emails: ${CONTACT_EMAIL} (SANDA INC general support) and ${profile.supportEmailExtra} (Highland dedicated support).`
               : `Official support email: ${CONTACT_EMAIL}.`,
-            `Pending statutory e-commerce disclosures: Business registration number, mail-order business registration number, registered business address, and representative telephone number are currently being finalized and will be published on this page prior to commercial paid launch.`,
+            `Pending statutory e-commerce disclosures: Mail-order business registration number (Pending registration — will be published upon filing) and customer-support telephone number (Pending confirmation — will be published prior to commercial paid launch).`,
           ]
         : [
-            `상호(법인명): ${COMPANY_LEGAL_NAME} (${COMPANY_NAME}, 2026년 12월 14일 법인 설립).`,
-            `대표자: 양성철 (법인 등기 최종 확인 대상).`,
+            `상호(법인명): ${COMPANY_LEGAL_NAME} (${COMPANY_NAME}, 법인사업자 · 개업연월일: ${COMPANY_OPENING_DATE_KO}).`,
+            `대표자: ${COMPANY_REPRESENTATIVE_KO}.`,
+            `사업자등록번호: ${COMPANY_BUSINESS_REG_NO} · 법인등록번호: ${COMPANY_CORP_REG_NO}.`,
+            `사업장(본점) 소재지: ${COMPANY_ADDRESS_KO}.`,
             profile.supportEmailExtra
               ? `공식 고객지원 이메일: ${CONTACT_EMAIL} (주식회사 산다 통합 고객지원) · ${profile.supportEmailExtra} (하이랜드 전용 문의).`
               : `공식 고객지원 이메일: ${CONTACT_EMAIL}.`,
-            `전자상거래법상 미확정 사업자 정보 안내: 사업자등록번호, 통신판매업 신고번호, 사업장 소재지 및 대표 전화번호는 현재 확인·등록 절차가 진행 중이며, 유료 상용 판매를 개시하기 전에 본 약관 및 홈페이지에 정확히 확정·공개합니다.`,
+            `확정 후 게시 예정 항목: 통신판매업 신고번호(신고 진행 중, 확정 후 게시) 및 고객센터 대표 전화번호(확정 후 유료 상용 판매 개시 전 게시).`,
           ],
     },
     {
@@ -643,15 +659,15 @@ function buildArticle13Paragraphs(
   }
   return en
     ? [
-        `Statutory 7-day right of withdrawal: Under Article 17(1) of Korea's Act on the Consumer Protection in Electronic Commerce (전자상거래법 제17조 제1항), a user who purchases paid digital content or an in-app item may withdraw the order within 7 days from the date of purchase or provision.`,
-        `Statutory digital-content exception: Under Article 17(2)(5) and Article 17(6) of the same Act, where the provision of digital content has already commenced after the Company clearly disclosed this restriction in advance (or provided trial/preview use), withdrawal may be restricted for the portion already provided — except where the content differs from the description or fails to operate due to defects attributable to the Company (never a blanket “no refunds under any circumstances” rule).`,
+        `Statutory 7-day right of withdrawal: Under Article 17(1) of Korea's Act on the Consumer Protection in Electronic Commerce (전자상거래법 제17조 제1항), a user who purchases paid digital content or an in-app item may withdraw the order within 7 days from the date of receiving the written contract confirmation (or from the date the content is supplied or its provision commences, if later).`,
+        `Statutory digital-content exception (cumulative requirements): Under Article 17(2)(5), the proviso to Article 17(6), and Article 21-2 of the Enforcement Decree of the same Act, withdrawal may be restricted solely for the portion of digital content whose provision has already commenced only where the Company both (i) clearly discloses the withdrawal restriction in advance where consumers can readily see it and (ii) takes statutory measures so withdrawal rights are not impeded (such as providing free-tier/preview use, partial/temporary access, or required pre-purchase information) with the user's prior notice and confirmation. For divisible digital content, withdrawal remains available for any portion whose provision has not yet commenced. Where the content differs from its display or advertisement, is performed differently from the contract (Article 17(3)), or fails to operate due to defects attributable to the Company, statutory withdrawal and refund rights apply — never a blanket “no refunds under any circumstances” rule.`,
         hasStoreIap
           ? `Store refund channel & restoration: Because store purchases for ${appName} are billed by the Apple App Store or Google Play, refund requests are submitted through the store where you paid in accordance with that store's refund process and applicable consumer law. If a duplicate charge or technical defect prevents entitlement activation, contact ${CONTACT_EMAIL} with your purchase date and store receipt reference (never send full card numbers).`
           : `Planned paid launch refunds: No charges are collected today. Once paid sales begin for ${appName}, refunds and statutory withdrawals will be processed transparently in accordance with Article 17 of Korea's E-Commerce Act and the official payment channel's refund procedures.`,
       ]
     : [
-        `7일 이내 청약철회권 보장: 이용자는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제1항에 따라 유료 디지털콘텐츠 또는 인앱 상품의 구매 계약일 또는 제공 개시일로부터 7일 이내에 청약철회(환불)를 요청할 수 있습니다.`,
-        `디지털콘텐츠 제공 개시 예외(법정 요건 준수): 같은 법 제17조 제2항 제5호 및 제17조 제6항에 따라, 회사가 청약철회 제한 사실을 사전에 명확히 고지하거나 시험 사용(무료 기능·체험)을 제공한 상태에서 디지털콘텐츠의 제공이 개시된 경우에는 이미 제공이 개시된 부분에 한하여 청약철회가 제한될 수 있습니다. 다만 상품 내용이 표시·광고와 다르거나 회사의 귀책사유로 정상 제공되지 않은 경우에는 법령에 따라 청약철회 및 환불이 가능하며, 회사는 법정 권리를 배제하는 ‘무조건 환불 불가’ 정책을 적용하지 않습니다.`,
+        `7일 이내 청약철회권 보장: 이용자는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제1항에 따라 계약내용에 관한 서면을 받은 날(그 서면을 받은 때보다 재화 등의 공급이 늦게 이루어진 경우에는 공급받거나 공급이 시작된 날)로부터 7일 이내에 유료 디지털콘텐츠 또는 인앱 상품의 청약철회(환불)를 요청할 수 있습니다.`,
+        `디지털콘텐츠 제공 개시 시 청약철회 제한 요건(법정 결합 요건 준수): 같은 법 제17조 제2항 제5호, 제17조 제6항 단서 및 같은 법 시행령 제21조의2에 따라, 회사가 결제 전 소비자가 쉽게 알 수 있는 곳에 청약철회 제한 사실을 사전에 명확히 고지하고(필수) 시험 사용(무료 기능·미리보기) 제공, 한시적·일부 이용 제공 또는 상품·거래조건 정보 제공 등 법정 조치를 함께 이행하여 이용자의 사전 확인·동의를 받은 상태에서 디지털콘텐츠의 제공이 개시된 경우에 한하여 이미 제공이 개시된 부분의 청약철회가 제한될 수 있습니다. 가분적 디지털콘텐츠로 구성된 계약의 경우 제공이 개시되지 않은 부분에 대해서는 청약철회가 가능하며, 상품 내용이 표시·광고와 다르거나 계약 내용과 다르게 이행된 경우(제17조 제3항) 또는 회사의 귀책사유로 정상 제공되지 않은 경우에는 법정 기간 내에 청약철회 및 환불이 가능합니다. 회사는 법정 권리를 배제하는 ‘무조건 환불 불가’ 정책을 적용하지 않습니다.`,
         hasStoreIap
           ? `스토어 환불 절차 및 지원: ${appName}의 인앱결제는 Apple App Store 또는 Google Play를 통해 결제되므로 환불 신청은 결제한 스토어의 공식 환불 절차 및 관계 법령에 따라 처리됩니다. 중복 결제나 구매 권한 미적용 등 기술적 오류가 발생한 경우 결제일과 주문번호(카드 번호 제외)를 적어 ${CONTACT_EMAIL}로 문의해 주세요.`
           : `상용 출시 전 안내: 현재 ${appName}은 유료 결제를 받지 않습니다. 향후 유료 판매 개시 시 「전자상거래법」 제17조와 공식 결제 수단의 환불 절차에 따라 투명하게 청약철회 및 환불을 지원합니다.`,

@@ -1812,8 +1812,8 @@ export const TERMS_PROFILES_GROUP_1: Record<string, TermsProfile> = {
     domainSpecialClauses: [
       ["가입 심사·배지 인증 및 승인 재량: 계정 생성·자료 업로드·초대 코드·예정 구독만으로 승인이 보장되지 않으며, 본인·만 19세 이상 연령 및 신청 배지 1개 이상 실제 인증을 충족해야 합니다. 중대한 제재·계정 정지는 서로 다른 관리자 2명이 교차 검토하며 통지 후 30일 이내 이의제기(검토 목표 72시간)를 보장합니다.",
         "Admission screening & dual-admin appeals: Uploading documents, invite codes, or planned plans never guarantee approval; identity, 19+ age, and at least one verified badge are required. Major sanctions undergo dual-admin review with a 30-day appeal window (72-hour target review)."],
-      ["인앱 신고·차단 및 24시간 유해 콘텐츠 대응(Apple 1.2 / Google Play 아동 안전): 정식 오픈 시 인앱 신고·차단 및 콘텐츠 필터를 제공하며, 유해 콘텐츠·괴롭힘·아동 안전 위반 신고는 접수 후 24시간 이내 삭제·이용 정지 등 필요한 조치를 이행하고 미성년자 이용을 원천 차단합니다.",
-        "In-app report/block & 24h UGC enforcement (Apple 1.2 / Google Play Child Safety): At launch, Highland provides content filtering and in-app reporting/blocking, enforcing removal and ejection within 24 hours of confirmed harmful/abusive content and strictly prohibiting minors (under 19)."],
+      ["인앱 신고·차단 및 신고 접수 후 24시간 이내 유해 콘텐츠 대응(운영 안전 기준 · Apple 1.2 / Google Play 아동 안전 반영): 정식 오픈 시 인앱 신고·차단 및 콘텐츠 필터를 제공하며, 유해 콘텐츠·괴롭힘·아동 안전 위반 신고는 신고 접수 후 24시간 이내에 검토 및 삭제·이용 정지 등 필요한 조치를 이행하는 것을 운영 원칙으로 하고 미성년자 이용을 원천 차단합니다.",
+        "In-app report/block & 24h UGC response commitment (aligning with Apple 1.2 / Google Play Child Safety): At launch, Highland provides content filtering and in-app reporting/blocking, committing to review and enforce removal or account ejection within 24 hours of receipt of a report for harmful, abusive, or policy-violating content, and strictly prohibiting minors (under 19)."],
       ["이용자 간 분쟁 및 오프라인 모임 안전: 회사는 이용자 간 개인적 만남·대화의 진실성이나 결과를 보증하지 않으며, 오프라인 모임의 참가비·정원·안전 및 취소 조건은 행사별 별도 안내를 따릅니다(다만 회사의 고의·중과실 책임은 법령상 면제되지 않습니다).",
         "Member interactions & offline gatherings: SANDA does not guarantee outcomes of member interactions; offline gathering fees, capacity, safety rules, and cancellation terms are governed by separate per-event notices (without limiting SANDA's statutory liability for willful misconduct or gross negligence)."],
     ],
