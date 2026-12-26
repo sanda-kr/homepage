@@ -46,9 +46,7 @@ export const bannerSlots = {
 export const desktopApps = ["disksweep"];
 
 export const connectApps = ["rosemoon", "sanda-ledger"];
-export const policyKindsFor = slug => [
-  "privacy", "support", "data-deletion", ...(connectApps.includes(slug) ? ["terms"] : []),
-];
+export const policyKindsFor = () => ["terms", "privacy", "support", "data-deletion"];
 
 export const bannerScreens = {
   cradlelog: ["설정 화면", "Settings", "設定"],
@@ -123,3 +121,93 @@ export const appSlugs = [
   "rosemoon", "packready", "moimsettle", "hakgisallim", "malsseum-yeobaek", "fastwell", "dosedock", "tunebeat",
   ...Object.keys(bannerSlots), ...desktopApps,
 ];
+
+/** All 60 apps with full bilingual policy suites (59 landing apps + Highland). */
+export const policySlugs = [...appSlugs, "highland"];
+
+/** The 13 apps whose existing terms were upgraded to v1.1.0; the other 47 start at v1.0.0. */
+export const upgradedTermsApps = [
+  "highland", "rosemoon", "sanda-ledger", "sanda-pocket", "hakgisallim", "moimsettle",
+  "packready", "mililife", "rowdoro", "somnilo", "posecut", "hushmark", "nuvipet",
+];
+
+export const termsDomains = {
+  "sanda-ledger": "finance", hakgisallim: "finance", moimsettle: "finance", subradar: "finance",
+  shiftflow: "finance", billcraft: "finance", debtsnow: "finance", timebill: "finance", wealthdeck: "finance",
+  rosemoon: "health", somnilo: "health", fastwell: "health", dosedock: "health", cradlelog: "health",
+  pacebreath: "health", macrodock: "health", ironset: "health", cufflog: "health", hydrocup: "health",
+  achemap: "health", cleanday: "health", moodpulse: "health", pawcare: "health", tempohiit: "health",
+  posecut: "media", hushmark: "media", cleanswipe: "media", tapecut: "media", cueprompt: "media",
+  highland: "social",
+  rowdoro: "security", vaultotp: "security", passdeck: "security", linkguard: "security",
+  disksweep: "security", keythock: "security", sociallens: "security", "sanda-pocket": "security",
+  mililife: "utility", packready: "utility", "malsseum-yeobaek": "utility", tunebeat: "utility",
+  milevault: "utility", streakgrid: "utility", unitcraft: "utility", levelkit: "utility",
+  freshshelf: "utility", taskforge: "utility", recallgrid: "utility", leafkeep: "utility",
+  pagepace: "utility", brewratio: "utility", packgram: "utility", keepsafe: "utility",
+  bakescale: "utility", framelab: "utility", sunarc: "utility", folvilo: "utility",
+  nuvipet: "utility", coredrill: "utility",
+};
+
+export const policyDisplayNames = {
+  mililife: ["밀리라이프", "MiliLife"],
+  rowdoro: ["Rowdoro", "Rowdoro"],
+  somnilo: ["Somnilo", "Somnilo"],
+  posecut: ["포즈컷", "Posecut"],
+  hushmark: ["Hushmark", "Hushmark"],
+  nuvipet: ["Nuvipet", "Nuvipet"],
+  "sanda-ledger": ["산다가계부", "SANDA Ledger"],
+  "sanda-pocket": ["산다포켓", "SANDA Pocket"],
+  sociallens: ["SocialLens", "SocialLens"],
+  folvilo: ["Folvilo", "Folvilo"],
+  rosemoon: ["로즈문", "Rosemoon"],
+  packready: ["짐챙김", "Packready"],
+  moimsettle: ["모임정산", "Moimsettle"],
+  hakgisallim: ["학기살림", "Hakgisallim"],
+  "malsseum-yeobaek": ["말씀여백", "Malsseum Yeobaek"],
+  fastwell: ["FastWell", "FastWell"],
+  dosedock: ["DoseDock", "DoseDock"],
+  tunebeat: ["TuneBeat", "TuneBeat"],
+  milevault: ["MileVault", "MileVault"],
+  streakgrid: ["StreakGrid", "StreakGrid"],
+  passdeck: ["PassDeck", "PassDeck"],
+  tempohiit: ["TempoHIIT", "TempoHIIT"],
+  subradar: ["SubRadar", "SubRadar"],
+  unitcraft: ["UnitCraft", "UnitCraft"],
+  levelkit: ["LevelKit", "LevelKit"],
+  shiftflow: ["ShiftFlow", "ShiftFlow"],
+  cradlelog: ["CradleLog", "CradleLog"],
+  pawcare: ["PawCare", "PawCare"],
+  freshshelf: ["FreshShelf", "FreshShelf"],
+  pacebreath: ["PaceBreath", "PaceBreath"],
+  taskforge: ["TaskForge", "TaskForge"],
+  macrodock: ["MacroDock", "MacroDock"],
+  ironset: ["IronSet", "IronSet"],
+  recallgrid: ["RecallGrid", "RecallGrid"],
+  billcraft: ["BillCraft", "BillCraft"],
+  cufflog: ["CuffLog", "CuffLog"],
+  leafkeep: ["LeafKeep", "LeafKeep"],
+  pagepace: ["PagePace", "PagePace"],
+  hydrocup: ["HydroCup", "HydroCup"],
+  achemap: ["AcheMap", "AcheMap"],
+  brewratio: ["BrewRatio", "BrewRatio"],
+  packgram: ["PackGram", "PackGram"],
+  debtsnow: ["DebtSnow", "DebtSnow"],
+  timebill: ["TimeBill", "TimeBill"],
+  keepsafe: ["KeepSafe", "KeepSafe"],
+  bakescale: ["BakeScale", "BakeScale"],
+  cleanswipe: ["CleanSwipe", "CleanSwipe"],
+  linkguard: ["LinkGuard", "LinkGuard"],
+  framelab: ["FrameLab", "FrameLab"],
+  vaultotp: ["VaultOTP", "VaultOTP"],
+  cleanday: ["CleanDay", "CleanDay"],
+  moodpulse: ["MoodPulse", "MoodPulse"],
+  wealthdeck: ["WealthDeck", "WealthDeck"],
+  keythock: ["KeyThock (키톡 기계식 키보드)", "KeyThock"],
+  cueprompt: ["CuePrompt", "CuePrompt"],
+  sunarc: ["SunArc", "SunArc"],
+  tapecut: ["TapeCut", "TapeCut"],
+  coredrill: ["코어드릴 (CoreDrill)", "CoreDrill"],
+  disksweep: ["DiskSweep", "DiskSweep"],
+  highland: ["하이랜드", "Highland"],
+};
