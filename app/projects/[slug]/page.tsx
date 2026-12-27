@@ -183,6 +183,16 @@ export default async function BrandStoryPage({ params }: Props) {
           <section className="shell project-note" aria-labelledby="project-note-title">
             <h2 className="project-section-label" id="project-note-title">서비스 안내</h2>
             <p>{story.note}</p>
+            {item.id === "highland" && (
+              <p>
+                정책 및 약관:{" "}
+                <Link href="/apps/highland/terms/">이용약관</Link> ·{" "}
+                <Link href="/en/apps/highland/terms/" hrefLang="en" lang="en">Terms of Use (EN)</Link> ·{" "}
+                <Link href="/apps/highland/privacy/">개인정보 처리방침</Link> ·{" "}
+                <Link href="/apps/highland/support/">고객지원</Link> ·{" "}
+                <Link href="/apps/highland/data-deletion/">데이터 삭제 안내</Link>
+              </p>
+            )}
           </section>
 
           <section className="section related-projects" aria-labelledby="related-title">

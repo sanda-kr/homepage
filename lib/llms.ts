@@ -67,7 +67,7 @@ ${app.bundleId ? `- App identifier: ${app.bundleId}\n` : ""}- Status: ${statusTe
 - Highlights: ${app.badges.map(key => badges[key][1]).join(" · ")}
 - Pages: EN ${url(appPath("en", app.slug))} · KO ${url(appPath("ko", app.slug))} · JA ${url(appPath("ja", app.slug))}
 - Search phrases: ${app.queries.join(" · ")}
-- Policies: ${policyKinds(app.slug).map(kind => policyLabels[kind][1] + " " + url(policyHref("en", app.slug, kind))).join(" · ")}
+- Policies: ${policyKinds(app.slug).map(kind => policyLabels[kind][1] + " " + url(policyHref("en", app.slug, kind))).join(" · ")} · Terms (KO) ${url(policyHref("ko", app.slug, "terms"))}
 ${app.apk ? `- Android APK: ${app.apk}\n` : ""}${app.web ? `- Web: ${app.web}\n` : ""}${app.tool ? `- Free web tool: ${app.tool.name[1]} — ${toolUrl("en", app.tool.slug)}\n` : ""}${app.guide ? `- Alternatives guide: ${guideUrl("en", app.guide)}\n` : ""}
 ${app.h1[1]}
 
@@ -90,5 +90,12 @@ The comparison column describes common structures in the category, not a specifi
 ${faq}
 `;
   });
-  return `${intro}\n${sections.join("\n")}`;
+  const highlandSection = `## Highland (하이랜드)
+
+- Category: Curated dating and social club · 프리미엄 소개팅·소셜 클럽
+- Status: Free pre-registration and admission review stage (19+ adults only; no browsing, matching, chat or paid billing live yet)
+- Project page: ${url("/projects/highland/")}
+- Policies: ${policyKinds("highland").map(kind => policyLabels[kind][1] + " " + url(policyHref("en", "highland", kind))).join(" · ")} · Terms (KO) ${url(policyHref("ko", "highland", "terms"))}
+`;
+  return `${intro}\n${sections.join("\n")}\n${highlandSection}`;
 }

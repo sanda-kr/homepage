@@ -43,12 +43,15 @@ export default async function Policy({params}:Props) {
   const extra = policyApp(raw.slug);
   if (extra && (raw.policy === 'terms' || raw.policy === 'privacy')) return <PolicyAppDocument app={extra} policy={raw.policy}/>;
   const {app,policy,title,path}=await details(params);
+  if (app.slug === 'sanda-fourcut' && policy === 'terms') {
+    return <AppPolicy lang="ko" slug="posecut" kind="terms" alias={{ name: "산다네컷", targetHref: "/apps/posecut/terms/", targetName: "포즈컷" }} />;
+  }
   const bilingual = policy === 'privacy' && Boolean(byApp(app.slug));
   // sanda-fourcut is the earlier internal name of Posecut (same bundle kr.sanda.fourcut).
   const commerce = storeCommerce(app.slug === 'sanda-fourcut' ? 'posecut' : app.slug);
   const thirdParty = <ul>{thirdPartyLinks.map(link => <li key={link.href}><a href={link.href} rel="noopener">{link.label[0]}</a></li>)}</ul>;
   return <article className="mobile-policy"><Link className="mobile-back" href={path}>← {app.name}</Link>
-    <h1>{title}</h1>{bilingual && <><Link href={policyHref('en',app.slug,'privacy')} hrefLang="en" lang="en">English</Link><PolicyLinks lang="ko" slug={app.slug} current="privacy"/></>}<p>{app.name} {'download' in app ? app.version : '비공개 개발판'} · 2026년 12월 22일 시행</p>
+    <h1>{title}</h1>{bilingual ? <><Link href={policyHref('en',app.slug,'privacy')} hrefLang="en" lang="en">English</Link><PolicyLinks lang="ko" slug={app.slug} current="privacy"/></> : app.slug === 'sanda-fourcut' && <nav className="policy-card-links" aria-label="산다네컷 정책"><Link href="/apps/sanda-fourcut/terms/">이용약관</Link><Link aria-current="page" href="/apps/sanda-fourcut/privacy/">개인정보 처리방침</Link><Link href="/apps/posecut/terms/">포즈컷 이용약관</Link><Link href="/apps/posecut/support/">고객지원</Link><Link href="/apps/posecut/data-deletion/">데이터 삭제 안내</Link></nav>}<p>{app.name} {'download' in app ? app.version : '비공개 개발판'} · 2026년 12월 22일 시행</p>
     {app.slug === 'sanda-fourcut' && policy === 'privacy' ? <>
       <h2>사진 촬영과 편집</h2><p>카메라 권한을 허용하면 네컷에 사용할 사진을 촬영합니다. 기기의 사진 선택기를 통해 직접 고른 사진도 사용할 수 있습니다. 촬영본과 편집용 사본, 밝기·색감 처리는 기기 안에서 관리합니다. 회사 서버로 사진을 전송하거나 얼굴 인식 프로필을 만들지 않습니다.</p>
       <h2>사진 저장과 공유</h2><p>저장을 선택하면 완성한 JPEG가 기기의 사진 보관함에 추가됩니다. 공유를 선택하면 기기의 공유 메뉴에서 직접 고른 앱에 완성 사진을 전달합니다. 기기의 사진 백업·동기화 설정과 공유 대상 서비스의 정책이 각 사본에 적용됩니다.</p>
