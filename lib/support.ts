@@ -1,5 +1,6 @@
 import { mobileApps } from "@/lib/mobile-apps";
 import { policyApps } from "@/lib/app-policies";
+import { policies } from "@/lib/app-policy-registry";
 import { showcase } from "@/lib/app-showcase";
 
 export type SupportApp = { slug: string; name: string; pages: boolean };
@@ -10,6 +11,7 @@ export const supportApps: SupportApp[] = (() => {
   const add = (slug: string, name: string, pages: boolean) => { if (!list.some(a => a.slug === slug)) list.push({ slug, name, pages }); };
   mobileApps.forEach(a => add(a.slug, a.name, true));
   policyApps.forEach(a => add(a.slug, a.name, true));
+  policies.forEach(a => add(a.slug, a.name[0], a.slug !== "highland"));
   showcase.forEach(a => add(a.slug, a.name[0], false));
   add("homepage", "산다 홈페이지", false);
   add("other", "기타", false);
